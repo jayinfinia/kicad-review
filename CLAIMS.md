@@ -19,7 +19,7 @@ Boards exported with KiCad 7.0.11 (development and first held-out) and 10.0.9 (f
 | 9 | 65 of 65 on the first held-out set after fixes | VERIFIED, but a tuned score. Do not present as held-out. | same as 1 | `benchmarks/tuned_boards/` |
 | 10 | 110 of 123 on the fresh boards after the pull-up work | VERIFIED, but a tuned score. Do not present as held-out. | same as 1 | `benchmarks/tuned_boards/pullup_work_fresh_rules.json` |
 | 11 | Optional Claude review pass | IMPLEMENTED | `llm.py`, tested with a fake client only | none |
-| 12 | A true false-positive rate | PROPOSED | needs each clean-board finding checked against datasheets | none |
+| 12 | 75% of the 185 clean-board findings on the GitLab boards are false alarms (138 false, 31 real, 16 unclear) | **NEEDS HUMAN VALIDATION**. AI judgments, not an independent check. | `benchmarks/clean_findings/judge.py` | `benchmarks/clean_findings/judged_findings.csv` |
 
 ## Who did what
 
