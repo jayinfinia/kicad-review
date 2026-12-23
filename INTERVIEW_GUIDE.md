@@ -9,7 +9,7 @@ the command, then explain any difference out loud. If you can't, that is the par
 line stuck low. This tool reads the schematic and flags them before the board is made.
 
 **30 seconds: cover these points in your own words.** The problem. Why connection rules alone miss things.
-What the voltage solver adds. 67% to 84% on unseen boards. What it is still bad at.
+What the voltage solver adds. 64% to 83% on unseen boards. What it is still bad at.
 
 **90 seconds: add these.** How faults are planted. Why there is a fresh board set. Why 100% was not a number
 you could quote. What the clean-board count says.
@@ -49,7 +49,7 @@ part not in the database falls back to limits inferred from its supply pins.
 ## Do these yourself before claiming the project
 
 1. Choose one fresh-board miss in `benchmarks/fresh/improved_rules.json` and explain it from the netlist.
-   Suggested: `jetson_agx_thor_baseboard__pullup_wrong_rail__10`, a reset pull-up moved to 20 V.
+   Suggested: `jetson_agx_thor_baseboard__pullup_wrong_rail__10`, a reset pull-up moved to 20 V. This was missed, then fixed. Find out what the solver saw before and after.
 2. Add a part to `parts.json` from a datasheet you read yourself, with a test.
 3. Write a new fault type in `seed_bugs.py`. Predict the recall before you run it.
 4. Take one board and check every clean-board finding against datasheets. Report a real false-positive rate.
@@ -60,11 +60,14 @@ part not in the database falls back to limits inferred from its supply pins.
 - **A result that could not be regenerated.** The first-look result was committed with later code. Lesson:
   commit the code, then score, then change it.
 - **A score that did not transfer.** Pull-up detection was 100% on tuned boards and 50% on fresh ones.
+  Fixing the fresh boards took them to 64%, but the next unseen set reached only 46%. Be ready to explain why.
+- **A silent parsing failure.** The solver ran without error on boards where it had read no resistors at all.
+  How would you make a tool notice that by itself?
 - **A fix that hid faults.** The first version of the stacked-supply rule stopped reporting a missing
   decoupling fault on BitAxe. The seeded regression caught it. The rule now applies only to supplies that
   nothing external feeds.
 - **Slow on large boards.** Profiling showed the same neighbourhood search repeated for every pin of a net,
-  and millions of regex calls to classify parts. Caching by net and by part took checks from 3.9 s to 0.36 s.
+  and millions of regex calls to classify parts. Caching by net and by part fixed it. Reading more resistors later gave some of the time back.
 
 ## Questions to practise
 
@@ -94,7 +97,7 @@ Evaluation
 17. How could the seeder and the rules share a blind spot?
 18. How would you measure a true false-positive rate?
 19. What does strict recall add?
-20. What did you change after seeing the fresh results, and why does the answer matter?
+20. What did you change after seeing the fresh results, and why did that call for the GitLab boards?
 
 Design and extension
 

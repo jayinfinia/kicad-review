@@ -29,7 +29,26 @@ See `benchmarks/PROTOCOL.md` for the rules, which were committed (`f8c056e`) bef
 - 18 of the 20 misses are pull-up bugs. The other two are LED resistors on CM5 Minima.
 - Strict recall, where the finding must also have the right category, is 102/123.
 
-The fresh set's misses have now been read, so it can't give another clean number for future changes.
+The fresh set's misses were then read and used for the pull-up work, so it is now a tuned set.
+
+## Pull-up work
+
+Causes found on the fresh boards, and what was done:
+
+| Cause | Effect | Fix |
+|---|---|---|
+| Values inside part names (`R_10k_0402`, `R0402_4K7_1%`) not parsed | Solver had no resistors on three of seven boards | Parse tokens with an explicit unit |
+| KiCad 10 writes pin names as `~{RESET}_1` | Name rules that end in `$` silently failed | Strip the number when the library name confirms it |
+| Do-not-populate parts treated as fitted | Alternative straps looked like real ones | Drop unfitted two-pin parts before analysis |
+| 0R links ignored | Nets behind them looked floating | Treat as shorts |
+| Any IC pin with LED in its name taken as an LED driver | Missing LED resistors not reported | Require an actual driver part |
+
+Seven of the 13 fresh variants still missed edit a part that is not fitted, so nothing on the assembled board changes.
+They are still counted as misses.
+
+Result on the unseen GitLab set (`benchmarks/PROTOCOL_PULLUPS.md`, committed as `80ef48c`; code scored at `de5079b`):
+pull-up faults 27/72 to 33/72, all faults 189/238 to 198/238, clean-board findings 197 to 185. The gain is
+real but small, and pull-up faults remain the weak spot. The GitLab set is now spent too.
 
 ## Weak points in the evaluation
 
@@ -38,7 +57,7 @@ The fresh set's misses have now been read, so it can't give another clean number
 - **Matching is lenient.** A finding counts if it names an affected part or net.
 - **Some labels are doubtful.** One held-out variant was already excluded. Among the fresh misses, the
   DisplayPort AUX and op-amp bias variants look doubtful too. None was removed.
-- **Few boards.** Seven boards, with the Jetson board supplying many of the pull-up variants.
+- **Few boards.** Seven fresh and fifteen GitLab boards. Several GitLab boards are hobby projects.
 - **The LLM pass has never been evaluated.** No claim should mention it as a result.
 - **Netlist only.** Placement, routing and PCB geometry are not checked. No SPICE simulation, no hardware.
 
@@ -50,4 +69,5 @@ The fresh set's misses have now been read, so it can't give another clean number
    test points no longer count as drivers or connectors, GPIO pins are not reported as victims of their own
    net, quad-SPI data lines, differential pairs, I2S versus I2C, LED sinks, SD buses, named USB rails,
    stacked core supplies, TVS arrays, mistyped gate drivers, unused connector contacts.
-4. `CLAIMS.md`, `INTERVIEW_GUIDE.md`, this audit, and a GitHub Actions test run.
+4. Pull-up fixes described above, with `tests/test_pullup_fixes.py`.
+5. `CLAIMS.md`, `INTERVIEW_GUIDE.md`, this audit, and a GitHub Actions test run.

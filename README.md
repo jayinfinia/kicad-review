@@ -146,53 +146,74 @@ boards. The 54/66 first-look score cannot be regenerated. The code that produced
 was committed, and the nearest committed version scores 52/66 on the same variants. The 38/66
 structural-only score reproduces exactly. Details are in [docs/LARP_AUDIT.md](docs/LARP_AUDIT.md).
 
-### Fresh boards: the number to quote
+### Unseen boards: the numbers to quote
 
-Seven more boards were set aside in a [protocol](benchmarks/PROTOCOL.md) committed before the analyser ran
-on them: CM5 Minima, a Jetson AGX Thor baseboard, a multichannel mixer, One Air Max, RoyalBlue54L Feather,
-the Tiny Tapeout demo board and VME WREN (71 to 1,507 parts, 123 seeded variants).
+Two more board sets were chosen, and their scoring rules committed, before the analyser ran on them.
 
-| On boards the rules never saw | Detected | 95% interval |
+- **GitLab set** ([protocol](benchmarks/PROTOCOL_PULLUPS.md)): fifteen boards from public GitLab projects,
+  238 seeded variants. This is the clean score for the current code.
+- **Fresh set** ([protocol](benchmarks/PROTOCOL.md)): seven KiCad 10 demo boards, 123 variants. It gave a
+  clean score for the earlier code. Its misses were then used to fix the pull-up checks, so it is now tuned.
+
+| GitLab boards, current code | Detected | 95% interval |
 |---|---|---|
-| Structural rules only | 83/123 (67%) | 59% to 75% |
-| **Full analysis** | **103/123 (84%)** | 76% to 89% |
+| Structural rules only | 152/238 (64%) | 58% to 70% |
+| **Full analysis** | **198/238 (83%)** | 78% to 87% |
+| Pull-up faults only | 33/72 (46%) | 35% to 57% |
+| All other faults | 165/166 (99%) | 97% to 100% |
 
-| Full analysis, by bug family | Fresh boards | Tuned held-out boards |
+The fresh set gave a similar picture for the earlier code: 103/123 (84%) overall, 18/36 (50%) on pull-ups.
+
+### Did the pull-up work help?
+
+Some, but much less on new boards than on the ones it was tuned on.
+
+| Pull-up faults detected | Before | After |
 |---|---|---|
-| Pull-up bugs (removed, flipped, wrong rail) | 18/36 (50%) | 17/17 (100%) |
-| All other bug types | 85/87 (98%) | 48/48 (100%) |
+| Fresh boards (tuned on) | 18/36 (50%) | 23/36 (64%) |
+| **GitLab boards (unseen)** | **27/72 (38%)** | **33/72 (46%)** |
 
-Pull-up review is where the tuning did not carry over: 100% on the boards it was tuned on, 50% on new ones.
-Some fresh misses may be seeding artefacts (for example, a flipped bias resistor on a DisplayPort AUX line).
-They all count as misses here.
+On the GitLab boards it found six pull-up faults the old version missed and lost none (exact McNemar test,
+p = 0.03, treating variants as independent). Over all faults the count went from 189 to 198. One was lost:
+the seeder cut an input that hung on a resistor marked do-not-fit, and the tool now reports that input as
+floating on the unmodified board too.
 
-These intervals treat variants as independent. Several variants share a board, so the real uncertainty is
-wider. "Precision of new findings" in the result files is also a weak metric, because each variant differs
-from its clean board by one bug, so almost any new finding will point at it. Clean-board findings are the
-better measure of noise.
+What was wrong: resistor values inside part names (`R_10k_0402`) were not read, so the solver saw no
+resistors on three of the seven fresh boards. KiCad 10 appends the pin number to pin names, which broke name
+matching. Parts marked do-not-populate were treated as fitted.
+
+What is still missed on the GitLab boards: 17 of the 39 misses involve an IC pin that the netlist leaves
+unnamed, so the tool can't tell what level it needs. Several others are analogue bias resistors on op-amp
+inputs, which the seeder counts as pull-ups. Reading the solver's output shows it usually has the right
+voltage. The gap is in knowing what the pin needs.
+
+The intervals treat variants as independent. Several share a board, so the real uncertainty is wider.
+"Precision of new findings" in the result files is a weak metric, because each variant differs from its
+clean board by one fault and almost any new finding will point at it.
 
 ### False positives on unmodified designs
 
-Every warning or error on a board with no planted bug, before and after the noise work on this branch:
+Every warning or error on a board with no planted fault:
 
-| Boards | Before | After | Seeded-bug recall |
+| Boards | Original tool | After noise fixes | After pull-up work |
 |---|---|---|---|
-| Development (8) | 24 | 18 | unchanged, 130/130 |
-| First held-out (10) | 78 | 38 | unchanged, 65/65 |
-| **Fresh (7), never tuned on** | **93** | **76** | unchanged, 103/123 |
+| Development (8) | 24 | 18 | 18 |
+| First held-out (10) | 78 | 38 | 37 |
+| Fresh (7) | 93 | 76 (unseen at that point) | 77 |
+| **GitLab (15), unseen** | not run | **197** | **185** |
 
-The rules were adjusted on the first two rows only. The drop is about half on the tuned held-out boards but
-18% on fresh ones, and 76 findings on seven boards is still too many. They are an upper bound on false positives, not a count of
-them: nobody has checked each one against a datasheet. Two changes trade something away: an SD bus with no
-pull-ups at all is now `info` instead of a warning, and ESP32 GPIO0 is trusted to its internal pull-up.
+185 findings on fifteen boards is too many. One large carrier board accounts for 74. These are upper bounds on
+false positives, not counts of them: nobody has checked each one against a datasheet. Part of the later drop
+comes from grouping: a control level or floating gate repeated across a net or a numbered array is now one
+finding that names every part. An SD bus with no pull-ups at all is `info`, and ESP32 GPIO0 is trusted to its
+internal pull-up.
 
 ### Run time
 
-Parsing plus checks, median of five trials per board, on one 2.1 GHz Xeon core (`benchmarks/runtime_*.json`):
-VME WREN, the largest at 1,507 parts, went from 6.2 s to 2.5 s, and the median board from 119 ms to 51 ms.
-The rule checks alone on VME WREN went from 3.9 s to 0.36 s. The speed-up commit left every finding
-identical. The later noise fixes are included in the "after" times. KiCad's own netlist export and Python
-start-up are not included.
+Parsing plus checks, median of five trials per board, on a 2.1 GHz Xeon (`benchmarks/runtime_*.json`): VME WREN,
+the largest at 1,507 parts, went from 7.1 s with the original code to 3.6 s. The rule checks alone went from 5.0 s to
+0.7 s. The Jetson board did not get faster (about 1.0 s both times), because its resistors are now solved.
+KiCad's netlist export and Python start-up are not included.
 
 ### LLM results: not run yet
 
@@ -222,9 +243,11 @@ sudo apt install kicad kicad-demos            # KiCad 7+, only needed for .kicad
 examples/export_kicad_demos.sh                # -> examples/netlists/*.net
 examples/export_heldout.sh                    # -> examples/heldout_netlists/*.net
 examples/export_fresh.sh                      # -> examples/fresh_netlists/*.net (needs KiCad 10)
+examples/export_gitlab.sh                     # -> examples/gitlab_netlists/*.net (git only)
 python eval/seed_bugs.py examples/netlists/*.net -o eval/variants_test --seed 42
 python eval/seed_bugs.py examples/heldout_netlists/*.net -o eval/variants_heldout --seed 1
 python eval/seed_bugs.py examples/fresh_netlists/*.net -o eval/variants_fresh --seed 1 --per-type 12
+python eval/seed_bugs.py examples/gitlab_netlists/*.net -o eval/variants_gitlab --seed 1 --per-type 24
 python eval/run_eval.py --variants eval/variants_heldout --mode rules         # full deterministic analysis
 python eval/run_eval.py --variants eval/variants_heldout --mode rules-basic   # structural rules only
 pytest
@@ -233,9 +256,9 @@ pytest
 ## Next steps
 
 - Run the LLM and hybrid evals and add the numbers above.
-- Work on pull-up detection, then score it on another untouched set. The fresh set has now been looked at.
-- Check the 76 clean-board findings on the fresh set against datasheets, to turn the upper bound into a real
-  false-positive rate.
+- Infer pin needs for old symbols with unnamed pins, from the part number. Score it on a new board set: both
+  unseen sets have now been looked at.
+- Check the clean-board findings against datasheets, to turn the upper bound into a real false-positive rate.
 - Grow the parts DB, ideally by extracting pin constraints from datasheet PDFs.
 - Give Claude datasheet excerpts for the parts on the board instead of relying on memory.
 - Add PCB-level checks from `.kicad_pcb` (decoupling cap distance to pin, return paths).
