@@ -7,3 +7,4 @@ eval/variants*/
 eval/results_*.json
 examples/heldout_netlists/
 examples/fresh_netlists/
+examples/gitlab_netlists/
