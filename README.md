@@ -141,29 +141,58 @@ Two sets of source designs:
 resistor on an RS-485 B line from +3.3 V to +5 V, but RS-485 pins are rated −7 V to +12 V, so that is
 not a defect. Counting it as a miss gives 65/66.
 
-**Read the numbers this way.** 82% is the honest held-out figure: the rules had never seen those
-designs. Getting to 100% meant looking at the 12 misses and adding general rules for them: the power-on
-board state, gate checks, SDIO and RS-485 bias, regulator feedback dividers, resistor networks, KiCad 5
-pin types, and connector detection from footprints. No rule names a specific design, net or reference.
-Still, the 100% has now been tuned on every design here. A fresh set of designs is the only way to get a
-new clean number. Structural-only scores on the two dev splits are 62% and 60%.
+**Read the numbers this way.** The 65/65 above is tuned: the rules were fixed after looking at those
+boards. The 54/66 first-look score cannot be regenerated. The code that produced it was changed before it
+was committed, and the nearest committed version scores 52/66 on the same variants. The 38/66
+structural-only score reproduces exactly. Details are in [docs/LARP_AUDIT.md](docs/LARP_AUDIT.md).
 
-The seeder is part of the result too. Early versions planted "bugs" that were not defects. For example,
-a resistor on a net that a push-pull output already drives isn't a pull-up, and pulling an idle-low
-signal down is harmless. `seed_bugs.py` now skips those sites, so the variant counts differ slightly
-from earlier runs.
+### Fresh boards: the number to quote
+
+Seven more boards were set aside in a [protocol](benchmarks/PROTOCOL.md) committed before the analyser ran
+on them: CM5 Minima, a Jetson AGX Thor baseboard, a multichannel mixer, One Air Max, RoyalBlue54L Feather,
+the Tiny Tapeout demo board and VME WREN (71 to 1,507 parts, 123 seeded variants).
+
+| On boards the rules never saw | Detected | 95% interval |
+|---|---|---|
+| Structural rules only | 83/123 (67%) | 59% to 75% |
+| **Full analysis** | **103/123 (84%)** | 76% to 89% |
+
+| Full analysis, by bug family | Fresh boards | Tuned held-out boards |
+|---|---|---|
+| Pull-up bugs (removed, flipped, wrong rail) | 18/36 (50%) | 17/17 (100%) |
+| All other bug types | 85/87 (98%) | 48/48 (100%) |
+
+Pull-up review is where the tuning did not carry over: 100% on the boards it was tuned on, 50% on new ones.
+Some fresh misses may be seeding artefacts (for example, a flipped bias resistor on a DisplayPort AUX line).
+They all count as misses here.
+
+These intervals treat variants as independent. Several variants share a board, so the real uncertainty is
+wider. "Precision of new findings" in the result files is also a weak metric, because each variant differs
+from its clean board by one bug, so almost any new finding will point at it. Clean-board findings are the
+better measure of noise.
 
 ### False positives on unmodified designs
 
-The full analysis reports warnings and errors on designs that, as far as anyone knows, work: 24 across
-the eight KiCad demos and 78 across the ten held-out boards. These are not scored, because some are real
-review comments (a 74HC input left floating, an I²C bus with no pull-up on this sheet, an SD card bus
-missing its CMD/DAT pull-ups). Others are false positives. On the held-out boards, 40 are floating-input
-findings, and 30 of them are on the four HackRF boards. Another 12 are SD-card pull-up warnings on HackRF
-and the MCH2022 badge. Those boards ship and work, so the controller probably supplies the pull-ups
-internally (not checked against the datasheets). This
-noise is the main weakness, and it is the job the LLM pass is meant for: dismissing findings that need
-part knowledge.
+Every warning or error on a board with no planted bug, before and after the noise work on this branch:
+
+| Boards | Before | After | Seeded-bug recall |
+|---|---|---|---|
+| Development (8) | 24 | 18 | unchanged, 130/130 |
+| First held-out (10) | 78 | 38 | unchanged, 65/65 |
+| **Fresh (7), never tuned on** | **93** | **76** | unchanged, 103/123 |
+
+The rules were adjusted on the first two rows only. The drop is about half on the tuned held-out boards but
+18% on fresh ones, and 76 findings on seven boards is still too many. They are an upper bound on false positives, not a count of
+them: nobody has checked each one against a datasheet. Two changes trade something away: an SD bus with no
+pull-ups at all is now `info` instead of a warning, and ESP32 GPIO0 is trusted to its internal pull-up.
+
+### Run time
+
+Parsing plus checks, median of five trials per board, on one 2.1 GHz Xeon core (`benchmarks/runtime_*.json`):
+VME WREN, the largest at 1,507 parts, went from 6.2 s to 2.5 s, and the median board from 119 ms to 51 ms.
+The rule checks alone on VME WREN went from 3.9 s to 0.36 s. The speed-up commit left every finding
+identical. The later noise fixes are included in the "after" times. KiCad's own netlist export and Python
+start-up are not included.
 
 ### LLM results: not run yet
 
@@ -192,8 +221,10 @@ pip install -e .[dev]
 sudo apt install kicad kicad-demos            # KiCad 7+, only needed for .kicad_sch input and the eval
 examples/export_kicad_demos.sh                # -> examples/netlists/*.net
 examples/export_heldout.sh                    # -> examples/heldout_netlists/*.net
+examples/export_fresh.sh                      # -> examples/fresh_netlists/*.net (needs KiCad 10)
 python eval/seed_bugs.py examples/netlists/*.net -o eval/variants_test --seed 42
 python eval/seed_bugs.py examples/heldout_netlists/*.net -o eval/variants_heldout --seed 1
+python eval/seed_bugs.py examples/fresh_netlists/*.net -o eval/variants_fresh --seed 1 --per-type 12
 python eval/run_eval.py --variants eval/variants_heldout --mode rules         # full deterministic analysis
 python eval/run_eval.py --variants eval/variants_heldout --mode rules-basic   # structural rules only
 pytest
@@ -202,8 +233,9 @@ pytest
 ## Next steps
 
 - Run the LLM and hybrid evals and add the numbers above.
-- Score a second, untouched held-out set (KiCad 8/9 projects need a newer kicad-cli).
-- Cut the floating-input noise by modelling FPGA/CPLD I/O banks.
+- Work on pull-up detection, then score it on another untouched set. The fresh set has now been looked at.
+- Check the 76 clean-board findings on the fresh set against datasheets, to turn the upper bound into a real
+  false-positive rate.
 - Grow the parts DB, ideally by extracting pin constraints from datasheet PDFs.
 - Give Claude datasheet excerpts for the parts on the board instead of relying on memory.
 - Add PCB-level checks from `.kicad_pcb` (decoupling cap distance to pin, return paths).

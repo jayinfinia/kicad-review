@@ -1,0 +1,813 @@
+{
+  "summary": "## Results: mode=rules-basic, min severity=warning\n\n| Bug type | Variants | Detected | Recall | Unrelated new findings |\n|---|---|---|---|---|\n| remove_decoupling | 6 | 6 | 100% | 0 |\n| float_input | 6 | 6 | 100% | 0 |\n| float_power_pin | 6 | 6 | 100% | 0 |\n| supply_to_ground | 6 | 6 | 100% | 0 |\n| rail_typo | 6 | 6 | 100% | 0 |\n| remove_pullup | 6 | 2 | 33% | 0 |\n| pullup_to_ground | 6 | 0 | 0% | 0 |\n| pullup_wrong_rail | 5 | 0 | 0% | 0 |\n| cap_undervoltage | 6 | 6 | 100% | 0 |\n| short_led_resistor | 6 | 0 | 0% | 0 |\n| remove_crystal_caps | 6 | 0 | 0% | 0 |\n| **all** | **65** | **38** | **58%** | **0** |\n\n1 variant(s) excluded after hand review as not real defects (eval/label_audit.json). Raw score including them: 38/66 (58%).\n\nPrecision of new findings (point at the seeded bug): 100% (44 of 44)\n\nFindings on the unmodified designs (not scored; may be real issues or false positives): Ottercast_OtterCastAudioV2_OtterCastAudioV2 4, badgeteam_mch2022-badge-hardware_mch2022 3, cardonabits_haxo-hw_haxophone001 1, hackrf_marzipan 7, hackrf_neapolitan 4, hackrf_one 4, hackrf_operacake 0, scottbez1_splitflap_sensor_smd 2, skot_bitaxe_bitaxeUltra 7, stack-chan_stack-chan_m5-pantilt 0",
+  "rows": [
+    {
+      "id": "hackrf_operacake__remove_decoupling__0",
+      "bug": "remove_decoupling",
+      "detail": "removed all decoupling caps C23, C24, C25, C26, C27, C28, C29, C30, C31, C32, C33, C34, C35 on VCC",
+      "detected": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "missing-decoupling: No capacitor from VCC to ground; IC(s) U10, U11, U12, U13, U14, U15, U16, U4, U5, U6, U7, U8, U9 have no decoupling on this rail"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "Ottercast_OtterCastAudioV2_OtterCastAudioV2__remove_decoupling__1",
+      "bug": "remove_decoupling",
+      "detail": "removed all decoupling caps C1, C21, C23, C38, C62, C66, C72, C73, C74, C76, C79, C95 on +3V3",
+      "detected": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "missing-decoupling: No capacitor from +3V3 to ground; IC(s) U1, U7 have no decoupling on this rail"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "hackrf_neapolitan__remove_decoupling__2",
+      "bug": "remove_decoupling",
+      "detail": "removed all decoupling caps C88 on Net-(C88-Pad1)",
+      "detected": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "missing-decoupling: No capacitor from Net-(C88-Pad1) to ground; IC(s) U17 have no decoupling on this rail"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "skot_bitaxe_bitaxeUltra__remove_decoupling__3",
+      "bug": "remove_decoupling",
+      "detail": "removed all decoupling caps C10, C11, C13, C46, C47, C7, C9 on /VDD",
+      "detected": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "missing-decoupling: No capacitor from /VDD to ground; IC(s) U14 have no decoupling on this rail"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "hackrf_one__remove_decoupling__4",
+      "bug": "remove_decoupling",
+      "detail": "removed all decoupling caps C1, C113, C119, C120, C121, C122, C123, C124, C128, C129, C130, C131, C132, C133, C134, C135, C137, C138, C139, C140, C141, C142, C144, C148, C149, C150, C153, C154, C167, C2, C88 on VCC",
+      "detected": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "missing-decoupling: No capacitor from VCC to ground; IC(s) U17, U18, U19, U20, U23, U24, U4 have no decoupling on this rail"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "badgeteam_mch2022-badge-hardware_mch2022__remove_decoupling__5",
+      "bug": "remove_decoupling",
+      "detail": "removed all decoupling caps C58, C7, C8 on +1V1",
+      "detected": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "missing-decoupling: No capacitor from +1V1 to ground; IC(s) U3 have no decoupling on this rail"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "hackrf_marzipan__float_input__0",
+      "bug": "float_input",
+      "detail": "disconnected input U17.47/TXENABLE from TXENABLE",
+      "detected": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "floating-input: U17 (MAX2837) input pin(s) left floating (no net, no no-connect flag): U17.3/B5, U17.6/B4, U17.8/B3, U17.9/B2, U17.12/B1, U17.33/B7, U17.34/B6, U17.40/RXHP, U17.47/TXENABLE"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "hackrf_neapolitan__float_input__1",
+      "bug": "float_input",
+      "detail": "disconnected input U17.15/SCLK from SSP0_SCK",
+      "detected": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "floating-input: U17 (MAX2837) input pin(s) left floating (no net, no no-connect flag): U17.3/B5, U17.6/B4, U17.8/B3, U17.9/B2, U17.12/B1, U17.15/SCLK, U17.33/B7, U17.34/B6, U17.40/RXHP"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "stack-chan_stack-chan_m5-pantilt__float_input__2",
+      "bug": "float_input",
+      "detail": "disconnected input U1.2/~{RE} from Net-(Q2-C)",
+      "detected": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "floating-input: U1 (MAX3485) input pin(s) left floating (no net, no no-connect flag): U1.2/~{RE}"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "skot_bitaxe_bitaxeUltra__float_input__3",
+      "bug": "float_input",
+      "detail": "disconnected input U10.2/SCL from /SCL",
+      "detected": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "floating-input: U10 (DS4432U+) input pin(s) left floating (no net, no no-connect flag): U10.2/SCL"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "badgeteam_mch2022-badge-hardware_mch2022__float_input__4",
+      "bug": "float_input",
+      "detail": "disconnected input U4.5/- from Net-(U4B--)",
+      "detected": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "floating-input: U4 (D2822M) input pin(s) left floating (no net, no no-connect flag): U4.5/-"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "hackrf_one__float_input__5",
+      "bug": "float_input",
+      "detail": "disconnected input U23.30/TMS/SWDIO from /mcu/usb/power/TMS",
+      "detected": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "floating-input: U23 (LPC4320FBD144) input pin(s) left floating (no net, no no-connect flag): U23.30/TMS/SWDIO"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "hackrf_one__float_power_pin__0",
+      "bug": "float_power_pin",
+      "detail": "disconnected supply pin U23.137/VDDA from VCC",
+      "detected": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "unconnected-power-pin: U23 (LPC4320FBD144) power pin(s) not connected: U23.137/VDDA"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "badgeteam_mch2022-badge-hardware_mch2022__float_power_pin__1",
+      "bug": "float_power_pin",
+      "detail": "disconnected supply pin U7.2/VDD from +3V3",
+      "detected": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "unconnected-power-pin: U7 (ESP32-WROVER) power pin(s) not connected: U7.2/VDD"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "hackrf_operacake__float_power_pin__2",
+      "bug": "float_power_pin",
+      "detail": "disconnected supply pin U8.5/VCC from VCC",
+      "detected": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "unconnected-power-pin: U8 (74AHC1G08) power pin(s) not connected: U8.5/VCC"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "skot_bitaxe_bitaxeUltra__float_power_pin__3",
+      "bug": "float_power_pin",
+      "detail": "disconnected supply pin U14.2/VDD2_0 from /BM1366/VDD2_0",
+      "detected": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "unconnected-power-pin: U14 (BM1366_mode1) power pin(s) not connected: U14.2/VDD2_0"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "Ottercast_OtterCastAudioV2_OtterCastAudioV2__float_power_pin__4",
+      "bug": "float_power_pin",
+      "detail": "disconnected supply pin U7.22/VDD_IO from +3V3",
+      "detected": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "unconnected-power-pin: U7 (AP6236) power pin(s) not connected: U7.22/VDD_IO"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "hackrf_neapolitan__float_power_pin__5",
+      "bug": "float_power_pin",
+      "detail": "disconnected supply pin U19.14/VDDOD from VCC",
+      "detected": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "unconnected-power-pin: U19 (SI5351C) power pin(s) not connected: U19.14/VDDOD"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "hackrf_operacake__supply_to_ground__0",
+      "bug": "supply_to_ground",
+      "detail": "supply pin U10.5/VCC moved from VCC to GND",
+      "detected": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "supply-pin-on-ground: U10.5/VCC looks like a supply pin but is tied to ground net GND"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "hackrf_one__supply_to_ground__1",
+      "bug": "supply_to_ground",
+      "detail": "supply pin U18.39/VDD moved from VAA to GND",
+      "detected": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "supply-pin-on-ground: U18.39/VDD looks like a supply pin but is tied to ground net GND"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "stack-chan_stack-chan_m5-pantilt__supply_to_ground__2",
+      "bug": "supply_to_ground",
+      "detail": "supply pin U1.8/VCC moved from +3V3 to GND",
+      "detected": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "supply-pin-on-ground: U1.8/VCC looks like a supply pin but is tied to ground net GND"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "scottbez1_splitflap_sensor_smd__supply_to_ground__3",
+      "bug": "supply_to_ground",
+      "detail": "supply pin U1.1/VCC moved from VDD to GND",
+      "detected": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "supply-pin-on-ground: U1.1/VCC looks like a supply pin but is tied to ground net GND"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "hackrf_neapolitan__supply_to_ground__4",
+      "bug": "supply_to_ground",
+      "detail": "supply pin U17.41/VCCRXFL moved from VAA to GND",
+      "detected": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "supply-pin-on-ground: U17.41/VCCRXFL looks like a supply pin but is tied to ground net GND"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "badgeteam_mch2022-badge-hardware_mch2022__supply_to_ground__5",
+      "bug": "supply_to_ground",
+      "detail": "supply pin U6.8/VDD moved from +3V3 to GND",
+      "detected": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "supply-pin-on-ground: U6.8/VDD looks like a supply pin but is tied to ground net GND"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "hackrf_marzipan__rail_typo__0",
+      "bug": "rail_typo",
+      "detail": "U19 supply pins moved from VCC to misspelled rail VCC1",
+      "detected": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "missing-decoupling: No capacitor from VCC1 to ground; IC(s) U19 have no decoupling on this rail"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "hackrf_operacake__rail_typo__1",
+      "bug": "rail_typo",
+      "detail": "U10 supply pins moved from VCC to misspelled rail VCC1",
+      "detected": true,
+      "excluded": null,
+      "new_findings": 2,
+      "unrelated_new": 0,
+      "matched": [
+        "missing-decoupling: No capacitor from VCC1 to ground; IC(s) U10 have no decoupling on this rail",
+        "single-pin-rail: Supply net VCC1 connects only to U10.5/VCC; check for a misspelled power label"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "skot_bitaxe_bitaxeUltra__rail_typo__2",
+      "bug": "rail_typo",
+      "detail": "U10 supply pins moved from /3V3 to misspelled rail /3V3_",
+      "detected": true,
+      "excluded": null,
+      "new_findings": 3,
+      "unrelated_new": 0,
+      "matched": [
+        "unconnected-power-pin: U10 (DS4432U+) power pin(s) not connected: U10.8/VCC",
+        "missing-decoupling: No capacitor from /3V3_ to ground; IC(s) U10 have no decoupling on this rail",
+        "undriven-supply: Supply pin(s) U10.8/VCC on net /3V3_ with nothing that could supply it"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "hackrf_one__rail_typo__3",
+      "bug": "rail_typo",
+      "detail": "U1 supply pins moved from VAA to misspelled rail VAA_",
+      "detected": true,
+      "excluded": null,
+      "new_findings": 2,
+      "unrelated_new": 0,
+      "matched": [
+        "missing-decoupling: No capacitor from VAA_ to ground; IC(s) U1 have no decoupling on this rail",
+        "single-pin-rail: Supply net VAA_ connects only to U1.1/VDD; check for a misspelled power label"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "Ottercast_OtterCastAudioV2_OtterCastAudioV2__rail_typo__4",
+      "bug": "rail_typo",
+      "detail": "U7 supply pins moved from +3V3 to misspelled rail +3.3V",
+      "detected": true,
+      "excluded": null,
+      "new_findings": 2,
+      "unrelated_new": 0,
+      "matched": [
+        "missing-decoupling: No capacitor from +3.3V to ground; IC(s) U7 have no decoupling on this rail",
+        "split-rail: Rails +3.3V, +3V3 all look like 3.3 V but are separate nets; if they should be the same supply, one side is not powered"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "scottbez1_splitflap_sensor_smd__rail_typo__5",
+      "bug": "rail_typo",
+      "detail": "U1 supply pins moved from VDD to misspelled rail VDD1",
+      "detected": true,
+      "excluded": null,
+      "new_findings": 2,
+      "unrelated_new": 0,
+      "matched": [
+        "missing-decoupling: No capacitor from VDD1 to ground; IC(s) U1 have no decoupling on this rail",
+        "single-pin-rail: Supply net VDD1 connects only to U1.1/VCC; check for a misspelled power label"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "badgeteam_mch2022-badge-hardware_mch2022__remove_pullup__0",
+      "bug": "remove_pullup",
+      "detail": "removed pull-up R47 (Net-(U8-RESET) to +3V3)",
+      "detected": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "reset-floating: Reset input(s) U8.11/RESET on Net-(U8-RESET) have no pull-up and no driver"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "cardonabits_haxo-hw_haxophone001__remove_pullup__1",
+      "bug": "remove_pullup",
+      "detail": "removed pull-up R2 (SCL to +3.3V)",
+      "detected": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "i2c-missing-pullup: I2C line SCL has no pull-up resistor to a supply"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "hackrf_marzipan__remove_pullup__2",
+      "bug": "remove_pullup",
+      "detail": "removed pull-up R66 (/mcu/usb/power/TCK to VCC)",
+      "detected": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "stack-chan_stack-chan_m5-pantilt__remove_pullup__3",
+      "bug": "remove_pullup",
+      "detail": "removed pull-up R6 (/TTL to +3V3)",
+      "detected": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "hackrf_neapolitan__remove_pullup__4",
+      "bug": "remove_pullup",
+      "detail": "removed pull-up R29 (!RX_AMP_PWR to VAA)",
+      "detected": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "Ottercast_OtterCastAudioV2_OtterCastAudioV2__remove_pullup__5",
+      "bug": "remove_pullup",
+      "detail": "removed pull-up R64 (WL_SDIO_D3 to +3V3)",
+      "detected": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "hackrf_one__pullup_to_ground__0",
+      "bug": "pullup_to_ground",
+      "detail": "pull-up R11 on !VAA_ENABLE re-tied from VCC to GND (now a pull-down)",
+      "detected": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "hackrf_operacake__pullup_to_ground__1",
+      "bug": "pullup_to_ground",
+      "detail": "pull-up R11 on /!OE re-tied from VCC to GND (now a pull-down)",
+      "detected": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "hackrf_marzipan__pullup_to_ground__2",
+      "bug": "pullup_to_ground",
+      "detail": "pull-up R5 on MIXER_RESETX re-tied from VCC to GND (now a pull-down)",
+      "detected": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "hackrf_neapolitan__pullup_to_ground__3",
+      "bug": "pullup_to_ground",
+      "detail": "pull-up R11 on !VAA_ENABLE re-tied from VCC to GND (now a pull-down)",
+      "detected": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "badgeteam_mch2022-badge-hardware_mch2022__pullup_to_ground__4",
+      "bug": "pullup_to_ground",
+      "detail": "pull-up R19 on /ESP32/LCD_RESET re-tied from +3V3 to GND (now a pull-down)",
+      "detected": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "Ottercast_OtterCastAudioV2_OtterCastAudioV2__pullup_to_ground__5",
+      "bug": "pullup_to_ground",
+      "detail": "pull-up R13 on SDC0_DET# re-tied from +3V3 to GND (now a pull-down)",
+      "detected": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "cardonabits_haxo-hw_haxophone001__pullup_wrong_rail__0",
+      "bug": "pullup_wrong_rail",
+      "detail": "pull-up R2 on SCL moved from +3.3V to higher rail +5V",
+      "detected": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "stack-chan_stack-chan_m5-pantilt__pullup_wrong_rail__1",
+      "bug": "pullup_wrong_rail",
+      "detail": "pull-up R8 on Net-(U1-B) moved from +3V3 to higher rail +5V",
+      "detected": false,
+      "excluded": "R8 biases the RS-485 B line of a MAX3485. RS-485 A/B pins are rated for a -7 V to +12 V common-mode range, so biasing to +5 V instead of +3.3 V is not an over-voltage defect.",
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "Ottercast_OtterCastAudioV2_OtterCastAudioV2__pullup_wrong_rail__2",
+      "bug": "pullup_wrong_rail",
+      "detail": "pull-up R10 on SDC0_CLK moved from +3V3 to higher rail +5V",
+      "detected": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "badgeteam_mch2022-badge-hardware_mch2022__pullup_wrong_rail__3",
+      "bug": "pullup_wrong_rail",
+      "detail": "pull-up R61 on /POWER/FB12 moved from +1V2 to higher rail +3V3",
+      "detected": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "cardonabits_haxo-hw_haxophone001__pullup_wrong_rail__4",
+      "bug": "pullup_wrong_rail",
+      "detail": "pull-up R1 on SDA moved from +3.3V to higher rail +5V",
+      "detected": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "stack-chan_stack-chan_m5-pantilt__pullup_wrong_rail__5",
+      "bug": "pullup_wrong_rail",
+      "detail": "pull-up R6 on /TTL moved from +3V3 to higher rail +5V",
+      "detected": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "badgeteam_mch2022-badge-hardware_mch2022__cap_undervoltage__0",
+      "bug": "cap_undervoltage",
+      "detail": "C59 voltage rating set to 2.5 V on +3V3",
+      "detected": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "cap-overvoltage: C59 (100n 2.5V) rated 2.5 V sits on +3V3 (3.3 V)"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "Ottercast_OtterCastAudioV2_OtterCastAudioV2__cap_undervoltage__1",
+      "bug": "cap_undervoltage",
+      "detail": "C26 voltage rating set to 1.8 V on +3.0VA",
+      "detected": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "cap-overvoltage: C26 (10u 1.8V) rated 1.8 V sits on +3.0VA (3 V)"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "stack-chan_stack-chan_m5-pantilt__cap_undervoltage__2",
+      "bug": "cap_undervoltage",
+      "detail": "C5 voltage rating set to 2.5 V on +3V3",
+      "detected": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "cap-overvoltage: C5 (0.1u 2.5V) rated 2.5 V sits on +3V3 (3.3 V)"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "cardonabits_haxo-hw_haxophone001__cap_undervoltage__3",
+      "bug": "cap_undervoltage",
+      "detail": "C3 voltage rating set to 4 V on +5V",
+      "detected": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "cap-overvoltage: C3 (10uF 4V) rated 4 V sits on +5V (5 V)"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "skot_bitaxe_bitaxeUltra__cap_undervoltage__4",
+      "bug": "cap_undervoltage",
+      "detail": "C52 voltage rating set to 2.5 V on /3V3",
+      "detected": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "cap-overvoltage: C52 (0.1uF 2.5V) rated 2.5 V sits on /3V3 (3.3 V)"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "badgeteam_mch2022-badge-hardware_mch2022__cap_undervoltage__5",
+      "bug": "cap_undervoltage",
+      "detail": "C26 voltage rating set to 2.5 V on +3V3",
+      "detected": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "cap-overvoltage: C26 (100n 2.5V) rated 2.5 V sits on +3V3 (3.3 V)"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "Ottercast_OtterCastAudioV2_OtterCastAudioV2__short_led_resistor__0",
+      "bug": "short_led_resistor",
+      "detail": "series resistor R3 of LED D1 replaced by a wire (Net-(D1-A) merged into GPIO_LED1)",
+      "detected": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "scottbez1_splitflap_sensor_smd__short_led_resistor__1",
+      "bug": "short_led_resistor",
+      "detail": "series resistor R1 of LED D1 replaced by a wire (Net-(D1-A) merged into Net-(JP1-B))",
+      "detected": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "hackrf_marzipan__short_led_resistor__2",
+      "bug": "short_led_resistor",
+      "detail": "series resistor R73 of LED D5 replaced by a wire (Net-(D5-Pad2) merged into /mcu/usb/power/LED2)",
+      "detected": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "hackrf_one__short_led_resistor__3",
+      "bug": "short_led_resistor",
+      "detail": "series resistor R73 of LED D5 replaced by a wire (Net-(D5-A) merged into /mcu/usb/power/LED2)",
+      "detected": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "hackrf_neapolitan__short_led_resistor__4",
+      "bug": "short_led_resistor",
+      "detail": "series resistor R74 of LED D6 replaced by a wire (Net-(D6-Pad2) merged into /mcu/usb/power/LED3)",
+      "detected": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "Ottercast_OtterCastAudioV2_OtterCastAudioV2__short_led_resistor__5",
+      "bug": "short_led_resistor",
+      "detail": "series resistor R14 of LED D3 replaced by a wire (Net-(D3-A) merged into +5V)",
+      "detected": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "hackrf_neapolitan__remove_crystal_caps__0",
+      "bug": "remove_crystal_caps",
+      "detail": "removed crystal X1 load capacitors C169, C170",
+      "detected": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "skot_bitaxe_bitaxeUltra__remove_crystal_caps__1",
+      "bug": "remove_crystal_caps",
+      "detail": "removed crystal Y1 load capacitors C30, C31",
+      "detected": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "Ottercast_OtterCastAudioV2_OtterCastAudioV2__remove_crystal_caps__2",
+      "bug": "remove_crystal_caps",
+      "detail": "removed crystal Y3 load capacitors C93, C94",
+      "detected": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "hackrf_one__remove_crystal_caps__3",
+      "bug": "remove_crystal_caps",
+      "detail": "removed crystal X2 load capacitors C157, C158",
+      "detected": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "hackrf_marzipan__remove_crystal_caps__4",
+      "bug": "remove_crystal_caps",
+      "detail": "removed crystal X1 load capacitors C169, C170",
+      "detected": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "badgeteam_mch2022-badge-hardware_mch2022__remove_crystal_caps__5",
+      "bug": "remove_crystal_caps",
+      "detail": "removed crystal Y2 load capacitors C10, C9",
+      "detected": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    }
+  ]
+}
