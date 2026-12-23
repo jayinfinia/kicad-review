@@ -85,6 +85,38 @@ def is_connector(c: Component) -> bool:
     return _is_connector(c.prefix, c.lib, c.part, c.footprint)
 
 
+def is_test_point(c: Component) -> bool:
+    """A probe pad. Connector-like in the parts list, but it never drives or biases a net."""
+    return c.prefix == "TP" or bool(re.search(r"test_?-?point", f"{c.part} {c.value} {c.footprint}", re.I))
+
+
+def is_led(c: Component) -> bool:
+    return c.prefix == "LED" or bool(re.search(r"(^|[_\-\s:])(RGB_?)?LED([_\-\s:]|$)", f"{c.part} {c.value} {c.footprint}", re.I))
+
+
+def is_clamp(c: Component) -> bool:
+    """ESD/TVS protection array: has a VCC pin, but draws no switching current that needs decoupling."""
+    return bool(re.search(r"(^|[^A-Z])(TVS|ESD)([^A-Z]|$)|USBLC6|PRTR5V0|SP05\d\d", f"{c.value} {c.part} {c.description}", re.I))
+
+
+def is_supply_net(d: Design, net: str | None) -> bool:
+    """A supply by name, or by function: some part's power pin sits on it (switched rails such as PWR_SDCARD)."""
+    if not net or is_ground(net) or is_unconnected(net):
+        return False
+    return is_power(net) or any(p.base_type in ("power_in", "power_out") for p in d.pins_on(net))
+
+
+def is_differential(c: Component, pin: Pin) -> bool:
+    """True for the negative half of a differential pair (TXBBI-/TXBBI+, CLK_N/CLK_P), whose '-' or '_N'
+    is not an active-low mark."""
+    name = pin.name or ""
+    for neg, poss in (("-", ("+",)), ("_N", ("_P",)), ("_n", ("_p",))):
+        if name.endswith(neg):
+            stem = name[: -len(neg)]
+            return any((q.name or "") == stem + pos for q in c.pins.values() for pos in poss)
+    return False
+
+
 def is_ic(c: Component) -> bool:
     if is_connector(c):
         return False

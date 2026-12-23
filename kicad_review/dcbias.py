@@ -78,18 +78,22 @@ def fixed_voltage(net: str) -> tuple[float | None, bool]:
 _NONLINEAR_PREFIXES = ("Q", "T", "D", "F", "LED", "ZD", "VR", "K", "RV", "TR")
 
 
+GATE_DRIVE_PIN = re.compile(r"^(HDRV|LDRV|DRVH|DRVL|DH|DL|HO|LO|GATE\w*|GH|GL|UG|LG|TG|BG|OUT\w*|VOUT|SW)$", re.I)
+
+
 def can_drive(comp, p, standalone: bool = False, d=None) -> bool:
     """Could this pin set the net's level? Outputs obviously; also IC pins whose library type is
     passive/unspecified (common for FPGAs and old symbols), transistors, diodes, fuses, and
     (unless the board is considered on its own) connectors."""
-    from .analysis import is_ic
+    from .analysis import is_ic, is_test_point
+    if is_test_point(comp):
+        return False
     if comp.prefix.startswith("Q") or comp.prefix == "T":
         # A transistor's control terminal is a load, not a source.
         if re.match(r"^(G|GATE|B|BASE)$", p.name or p.num or "", re.I) or re.match(r"^(G|B)$", p.num or "") \
                 or p.base_type == "input":
             return False
-    if is_ic(comp) and re.match(r"^(HDRV|LDRV|DRVH|DRVL|DH|DL|HO|LO|GATE\w*|GH|GL|UG|LG|TG|BG|OUT\w*|VOUT|SW)$",
-                                 p.name or "", re.I):
+    if is_ic(comp) and GATE_DRIVE_PIN.match(p.name or ""):
         return True  # gate-driver / output pins mistyped as inputs in the symbol library
     if standalone:
         # Power-on reset state: MCU/FPGA I/O (bidirectional, tri-state, open-drain, unconfigured

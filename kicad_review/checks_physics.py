@@ -11,8 +11,8 @@ from __future__ import annotations
 import re
 
 from . import dcbias, parts
-from .analysis import (is_capacitor, is_connector, is_ground, is_ic, is_power, is_resistor, is_unconnected,
-                       other_pin, parse_value, rail_voltage)
+from .analysis import (is_capacitor, is_connector, is_differential, is_ground, is_ic, is_power, is_resistor, is_unconnected,
+                       is_supply_net, is_test_point, other_pin, parse_value, rail_voltage)
 from .checks import Finding
 from .netlist import Component, Design, Pin
 
@@ -23,8 +23,26 @@ ANALOG_PIN = re.compile(r"(ADC|AIN|VREF|REF|FB|SENSE|REXT|ISET|RSET|COMP|OSC|XTA
 CONFIG_PIN = re.compile(r"(MODE|BOOT|CFG|CONF|SEL|STRAP|TEST|CLKMOD|^M[0-2]$|^EN$|ENABLE|ADDR|^A[0-2]$|"
                         r"WP|HOLD|PROG|INIT|PD$|PWDN|SLEEP|STBY|_EN$|^EN_|ENABLE|^TCK$|^TCK/|SWCLK|SWDCLK)", re.I)
 # TCK/SWCLK are listed but not TMS/TDI/TRST: IEEE 1149.1 requires internal pull-ups on those, not on TCK.
+# A general-purpose I/O pin (P4_5, PUC3, GPIO4, IO15) that is not also a strap or interrupt input. In reset it is
+# high-Z and nothing depends on its level; if its net floats, the receiving pin is the one to report.
+_GPIO = re.compile(r"^(P\d+[_.]\d+|P[A-Z]{1,2}\d+|GPIO_?\d+|IO_?\d+)$", re.I)
+_STRAP = re.compile(r"(BOOT|MODE|STRAP|CFG|TCK|SWCLK|RESET|RST|PROG|IRQ|NMI|WAKE)", re.I)
+# Quad-SPI flash: WP and HOLD double as data lines IO2/IO3, driven by the controller in quad mode.
+_QSPI_DATA = re.compile(r"(Q?SPI\w*|SIO|SF|FLASH)\w*(IO|SD|SIO|D|DATA)_?[23]$", re.I)
 _REG_IN = re.compile(r"^(V?CC5|VIN|VBUS|IN|VI|5V\w*|VCC_?5V?|VBAT|HV)$", re.I)
 _CORE = re.compile(r"(CORE|INT|18|1V8|1V2|12$|PLL|VCAP|DD_?1V|VDDA)", re.I)
+
+
+def _is_gpio(p: Pin) -> bool:
+    names = re.split(r"[/]", (p.name or "").replace("~{", "").replace("}", ""))
+    return any(_GPIO.match(n) for n in names) and not _STRAP.search(p.name or "")
+
+
+def _is_quad_data(d: Design, p: Pin) -> bool:
+    if not re.search(r"(WP|HOLD|IO[23])", p.name or "", re.I):
+        return False
+    names = [p.net.rsplit("/", 1)[-1]] + [q.name or "" for q in d.pins_on(p.net) if q.ref != p.ref]
+    return any(_QSPI_DATA.search(n) for n in names)
 
 
 def _primary_name(p: Pin) -> str:
@@ -81,7 +99,8 @@ def _offboard(d: Design, net: str) -> str:
     """Jumpers/connectors in the net's resistive neighbourhood, for 'with X open/unplugged' wording."""
     from .dcbias import is_jumper
     refs = sorted({p.ref for p in d.pins_on(net) if d.components.get(p.ref)
-                   and (is_jumper(d.components[p.ref]) or is_connector(d.components[p.ref]))})
+                   and (is_jumper(d.components[p.ref]) or is_connector(d.components[p.ref]))
+                   and not is_test_point(d.components[p.ref])})
     return ", ".join(refs)
 
 
@@ -94,6 +113,9 @@ def _pin_findings(d: Design, c: Component, p: Pin, b: dcbias.Bias, entry: dict, 
     others = b.driven_by_other(p)
     internal_pu = parts.pin_matches(entry.get("internal_pullups"), p.name)
     if b.volts is None:
+        if (p.base_type == "bidirectional" and _is_gpio(p)) or _is_quad_data(d, p) or is_differential(c, p) \
+                or dcbias.GATE_DRIVE_PIN.match(p.name or ""):
+            return out
         # Floating: no resistive path to any rail and nothing else drives it. Inputs with a capacitor on
         # the net are AC-coupled or charge-pump/timing pins, biased inside the part: skip them. On the
         # board-on-its-own pass, only configuration-type pins count (signal inputs from a cable are fine).
@@ -111,7 +133,7 @@ def _pin_findings(d: Design, c: Component, p: Pin, b: dcbias.Bias, entry: dict, 
         return out
     named_net = not p.net.rsplit("/", 1)[-1].startswith("Net-(")
     leafname = p.net.rsplit("/", 1)[-1]
-    pin_low = ACTIVE_LOW.search(_primary_name(p))
+    pin_low = ACTIVE_LOW.search(_primary_name(p)) and not is_differential(c, p)
     net_low = named_net and ACTIVE_LOW.search(leafname)
     # Pin-name polarity applies to inputs and bidirectional pins (IRQ lines); polarity taken from the net
     # name only to true inputs (a GPIO driving a RESET net is the source, not the victim).
@@ -199,7 +221,9 @@ def check_bias(d: Design, bias: dict[str, dcbias.Bias], alone: dict[str, dcbias.
             fa = _pin_findings(d, c, p, b, entry, vmax, why, "")
             ba = alone.get(p.net)
             st = " at power-on (I/O high-Z" + (f", {ext} open/unplugged)" if ext else ")")
-            fb = _pin_findings(d, c, p, ba, entry, vmax, why, st) if (ba is not None and ext) else []
+            fb = _pin_findings(d, c, p, ba, entry, vmax, why, st) if ba is not None else []
+            if not ext:  # no jumper or header: only a level the board's own resistors set is worth reporting
+                fb = [f for f in fb if f.rule == "active-low-asserted"]
             ra, rb = {f.rule for f in fa}, {f.rule for f in fb}
             found = [f for f in fa if f.rule != "active-low-asserted" or not ext or "active-low-asserted" in rb]
             found += [f for f in fb if f.rule not in ra and not (f.rule == "active-low-asserted" and ra)]
@@ -218,7 +242,7 @@ def _offboard_island(d: Design, net: str) -> str:
                 for p2 in d.pins_on(o.net):
                     c2 = d.components.get(p2.ref)
                     from .dcbias import is_jumper
-                    if c2 and (is_connector(c2) or is_jumper(c2)) and c2 is not comp:
+                    if c2 and (is_connector(c2) or is_jumper(c2)) and c2 is not comp and not is_test_point(c2):
                         refs.add(c2.ref)
             if comp.prefix in ("JP", "W", "SJ"):
                 refs.add(comp.ref)
@@ -399,20 +423,31 @@ _SDIO = re.compile(r"(SDIO|SD|MMC|EMMC)\w*_?(D(AT)?[0-3]|CMD)$|^(DAT[0-3]|CMD)$"
 
 
 def check_sdio(d: Design, bias: dict[str, dcbias.Bias]) -> list[Finding]:
-    """SD/SDIO/eMMC CMD and DAT lines need pull-ups (SD spec: 10k-100k), like I2C."""
-    out = []
+    """SD/SDIO/eMMC CMD and DAT lines need pull-ups (SD spec: 10k-100k), like I2C. Many controllers have them
+    built in, so a bus with no external pull-up at all is reported as info. A bus where some lines have one
+    and others don't is a warning: the designer meant to fit them and missed one."""
+    lines = []  # (net, ICs on it, has pull-up)
     for n, net in d.nets.items():
         if is_unconnected(n) or is_power(n) or is_ground(n):
             continue
         names = [n.rsplit("/", 1)[-1]] + [q.name or "" for q in net.nodes]
-        if not any(_SDIO.search(x) for x in names) or not any(is_ic(d.components[q.ref]) for q in net.nodes):
+        ics = frozenset(q.ref for q in net.nodes if is_ic(d.components[q.ref]))
+        if not any(_SDIO.search(x) for x in names) or not ics:
             continue
-        ups = [q for q in net.nodes if is_resistor(d.components[q.ref])
-               and is_power((other_pin(d.components[q.ref], q) or q).net)]
-        if not ups:
-            out.append(Finding("sdio-missing-pullup", "pullup", "warning",
-                               f"SD/SDIO line {n} has no pull-up (the SD spec requires 10k-100k on CMD and DAT0-3)",
-                               refs=sorted({q.ref for q in net.nodes if is_ic(d.components[q.ref])}), nets=[n]))
+        up = any(is_resistor(d.components[q.ref])
+                 and is_supply_net(d, (other_pin(d.components[q.ref], q) or q).net) for q in net.nodes)
+        lines.append((n, ics, up))
+    out = []
+    for n, ics, up in lines:
+        if up:
+            continue
+        partial = any(u for _, other, u in lines if other & ics)
+        out.append(Finding("sdio-missing-pullup", "pullup", "warning" if partial else "info",
+                           f"SD/SDIO line {n} has no pull-up "
+                           + ("although other lines of the same bus do" if partial else
+                              "and neither does the rest of the bus: check that the controller has them built in")
+                           + " (the SD spec requires 10k-100k on CMD and DAT0-3)",
+                           refs=sorted(ics), nets=[n]))
     return out
 
 

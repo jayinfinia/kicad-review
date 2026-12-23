@@ -14,9 +14,11 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import os
 import sys
 import time
 from collections import defaultdict
+from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -44,6 +46,11 @@ def findings_for(path: str, mode: str, model: str | None, cache: dict):
         fs = [f for f in fs if f.severity != "info" or f.source == "llm"]  # dismissed rule findings drop out
     cache[key] = (fs, usage)
     return fs, usage
+
+
+def _rule_findings(job):
+    path, mode = job
+    return findings_for(path, mode, None, {})
 
 
 def fkey(f):
@@ -83,6 +90,7 @@ def main(argv=None):
     ap.add_argument("--limit", type=int, default=0, help="first N per bug type (LLM runs cost money)")
     ap.add_argument("--min-severity", choices=["error", "warning", "info"], default="warning")
     ap.add_argument("-o", "--out", default=None)
+    ap.add_argument("--jobs", type=int, default=os.cpu_count() or 1, help="processes for the rule modes")
     a = ap.parse_args(argv)
     sev_ok = {"error": {"error"}, "warning": {"error", "warning"}, "info": {"error", "warning", "info"}}[a.min_severity]
 
@@ -96,6 +104,11 @@ def main(argv=None):
     cache, rows = {}, []
     tokens = defaultdict(int)
     t0 = time.time()
+    if a.mode.startswith("rules") and a.jobs > 1:
+        paths = sorted({m["clean"] for m in manifest} | {str(Path(a.variants) / f"{m['id']}.net") for m in manifest})
+        with ProcessPoolExecutor(a.jobs) as pool:
+            for path, res in zip(paths, pool.map(_rule_findings, [(p, a.mode) for p in paths])):
+                cache[(path, a.mode)] = res
     for m in manifest:
         base, u0 = findings_for(m["clean"], a.mode, a.model, cache)
         var, u1 = findings_for(str(Path(a.variants) / f"{m['id']}.net"), a.mode, a.model, cache)
