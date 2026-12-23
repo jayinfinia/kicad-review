@@ -1,7 +1,8 @@
 """Attach a verdict to every warning and error on the unmodified GitLab boards, and tally them.
 
 The verdicts were written by an AI (Claude) from the netlist and the cited sources. No person has checked them.
-Usage: python benchmarks/clean_findings/judge.py     (needs examples/export_gitlab.sh first)
+Usage: python benchmarks/clean_findings/judge.py CHECKOUT_OF_95b9eb0     (needs examples/export_gitlab.sh first)
+The verdicts are about that version of the analyser; later versions report fewer findings.
 Fails if a finding has no verdict or a verdict matches no finding, so it can't drift from the analyser silently.
 """
 import csv
@@ -11,8 +12,10 @@ from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT))
-sys.path.insert(0, str(ROOT / "eval"))
+if len(sys.argv) != 2:
+    sys.exit(__doc__)
+sys.path.insert(0, sys.argv[1])
+sys.path.insert(0, str(Path(sys.argv[1]) / "eval"))
 from kicad_review.checks import run_all  # noqa: E402
 from kicad_review.netlist import load  # noqa: E402
 from run_eval import wilson  # noqa: E402

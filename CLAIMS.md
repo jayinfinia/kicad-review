@@ -4,12 +4,12 @@ Only VERIFIED rows may be used as measured results. Status: PROPOSED, IMPLEMENTE
 NEEDS HUMAN VALIDATION.
 
 Environment for all runs dated 2026-12-23: Python 3.13.18, numpy 2.5.5, Linux, Intel Xeon 2.1 GHz, 4 cores.
-Boards exported with KiCad 7.0.11 (development and first held-out) and 10.0.9 (fresh). The GitLab boards use the netlists their authors committed.
+Boards exported with KiCad 7.0.11 (development and first held-out) and 10.0.9 (fresh). The first GitLab set uses the netlists its authors committed; the second is exported with 10.0.9.
 
 | # | Claim | Status | Code and tests | Artifact |
 |---|---|---|---|---|
-| 1 | Detects 198 of 238 seeded faults (83%, 95% interval 78% to 87%) on fifteen boards never used for tuning | VERIFIED | `kicad_review/`, `eval/run_eval.py` | `benchmarks/gitlab/after_rules.json` (commit `de5079b`) |
-| 2 | Structural rules alone detect 152 of 238 (64%) on the same boards | VERIFIED | `checks.py` | `benchmarks/gitlab/after_rules-basic.json` |
+| 1 | Detected 198 of 238 seeded faults (83%, 95% interval 78% to 87%) on fifteen boards, unseen at the time | VERIFIED for commit `de5079b`. These boards are now tuned on. | `kicad_review/`, `eval/run_eval.py` | `benchmarks/gitlab/after_rules.json` (commit `de5079b`) |
+| 2 | Structural rules alone detected 152 of 238 (64%) on the same boards | VERIFIED for commit `de5079b` | `checks.py` | `benchmarks/gitlab/after_rules-basic.json` |
 | 3 | Structural rules detect 38 of 66 on the first held-out set | VERIFIED | `checks.py` | `benchmarks/reproduction/heldout_3d2fce7_rules-basic.json` |
 | 4 | Full analysis detected 54 of 66 on first look | **NEEDS HUMAN VALIDATION** | Code that produced it was never committed; nearest commit gives 52 of 66 | `benchmarks/reproduction/` |
 | 5 | Pull-up faults on the unseen GitLab boards: 27 of 72 before the pull-up work, 33 of 72 (46%) after | VERIFIED | `dcbias.py`, `analysis.py`, `tests/test_pullup_fixes.py` | `benchmarks/gitlab/before_rules.json`, `after_rules.json` |
@@ -20,25 +20,29 @@ Boards exported with KiCad 7.0.11 (development and first held-out) and 10.0.9 (f
 | 10 | 110 of 123 on the fresh boards after the pull-up work | VERIFIED, but a tuned score. Do not present as held-out. | same as 1 | `benchmarks/tuned_boards/pullup_work_fresh_rules.json` |
 | 11 | Optional Claude review pass | IMPLEMENTED | `llm.py`, tested with a fake client only | none |
 | 12 | 75% of the 185 clean-board findings on the GitLab boards are false alarms (138 false, 31 real, 16 unclear) | **NEEDS HUMAN VALIDATION**. AI judgments, not an independent check. | `benchmarks/clean_findings/judge.py` | `benchmarks/clean_findings/judged_findings.csv` |
+| 13 | Detects 234 of 262 seeded faults (89%, 95% interval 85% to 93%) on 42 boards never used for tuning | VERIFIED. Current code. Not a gain over row 1: the previous code gets 237 on these boards. | `kicad_review/`, `eval/run_eval.py`, `benchmarks/PROTOCOL_FALSE_ALARMS.md` | `benchmarks/gitlab2/after_rules.json` (commit `097bec5`) |
+| 14 | Structural rules alone detect 157 of 262 (60%) on the same boards | VERIFIED | `checks.py` | `benchmarks/gitlab2/after_rules-basic.json` |
+| 15 | False-alarm work: warnings on 42 unseen boards 254 to 240 (6% fewer), faults caught 237 to 234 | VERIFIED. A small effect: report it as such. | `tests/test_false_alarms.py` | `benchmarks/gitlab2/before_rules.json`, `after_rules.json` |
+| 16 | The same work on the boards it was tuned on: warnings 185 to 50, faults caught 198 of 238 both times | VERIFIED, but a tuned score. Never quote it without row 15. | same | `benchmarks/tuned_boards/false_alarm_work_gitlab_rules.json` |
 
 ## Who did what
 
-AI agents wrote the protocol, fresh-board evaluation, noise fixes, speed-up, tests and documents on this
-branch. The original tool's commits are under Jay's name; how much of that was written by hand is for Jay to
+AI agents wrote the protocols, evaluations on new boards, noise and false-alarm fixes, speed-up, tests and
+documents added since 23 December 2026. The original tool's commits are under Jay's name; how much of that was written by hand is for Jay to
 state. Before using these bullets, Jay should be able to do the exercises in `INTERVIEW_GUIDE.md` unaided,
 and should review the clean-board findings on at least one board by hand.
 
 ## Resume bullets (every number is from a VERIFIED row)
 
-1. Built a Python tool that reviews circuit-board schematics for wiring mistakes before manufacturing; it caught 83% of 238 planted faults on fifteen open-source boards it had never seen. (1)
-2. Raised fault detection from 64% to 83% over connectivity rules alone by solving each board's resistor network for the idle voltage of every net. (1, 2)
+1. Built a Python tool that reviews circuit-board schematics for wiring mistakes before manufacturing; it caught 89% of 262 planted faults on 42 open-source boards it had never seen. (13)
+2. Raised fault detection from 60% to 89% over connectivity rules alone by solving each board's resistor network for the idle voltage of every net. (13, 14)
 3. Implemented a DC nodal-analysis solver in NumPy that models boards both as drawn and at power-on reset, exposing floating gates and resets held in the wrong state. (IMPLEMENTED, no number)
-4. Committed evaluation protocols before testing, so detection was measured on boards kept apart from rule development, with 95% confidence intervals. (1)
+4. Committed evaluation protocols before testing, so detection was measured on boards kept apart from rule development, with 95% confidence intervals. (13)
 5. Traced missed pull-up faults to unread resistor values, renamed pins in KiCad 10 and unfitted parts; the fixes raised detection of those faults from 38% to 46% on unseen boards. (5)
 6. Halved analysis time on a 1,507-part board, from 7.1 s to 3.6 s, by profiling and replacing the parser and repeated lookups. (8)
-7. Designed a fault-injection framework with 11 fault types that mutates real KiCad netlists and records ground truth for automated scoring. (1)
-8. Encoded datasheet limits for sixteen part families as a JSON database, so voltage and strap violations are reported with their source. (IMPLEMENTED, no number)
-9. Showed through held-out testing that pull-up detection fell from 100% on tuned boards to under 50% on new ones, and documented the causes. (5, 9)
+7. Designed a fault-injection framework with 11 fault types that mutates real KiCad netlists and records ground truth for automated scoring. (13)
+8. Encoded datasheet limits for 28 part families as a JSON database, so voltage and strap violations are reported with their source. (IMPLEMENTED, no number)
+9. Showed through held-out testing that a noise fix that removed 73% of warnings on tuned boards removed only 6% on new ones, and reported the smaller number. (15, 16)
 10. Added a command-line exit code so design reviews can fail a CI build when an error is found. (IMPLEMENTED, no number)
 
 | Role | Bullets |

@@ -9,7 +9,7 @@ the command, then explain any difference out loud. If you can't, that is the par
 line stuck low. This tool reads the schematic and flags them before the board is made.
 
 **30 seconds: cover these points in your own words.** The problem. Why connection rules alone miss things.
-What the voltage solver adds. 64% to 83% on unseen boards. What it is still bad at.
+What the voltage solver adds. 60% to 89% on unseen boards. What it is still bad at.
 
 **90 seconds: add these.** How faults are planted. Why there is a fresh board set. Why 100% was not a number
 you could quote. What the clean-board count says.
@@ -108,3 +108,5 @@ Design and extension
 25. How does this compare with KiCad's built-in ERC?
 26. How should an LLM's dismissal of a finding be checked?
 27. Where would you put this in a hardware team's release process?
+28. The false-alarm fixes removed 73% of warnings on the boards they came from. Predict the figure for new boards, then
+    look it up in the README. Why the gap, and how would you pick boards to learn from next time?
