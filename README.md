@@ -203,7 +203,8 @@ Every warning or error on a board with no planted fault:
 | **GitLab (15), unseen** | not run | **197** | **185** |
 
 185 findings on fifteen boards is too many. One large carrier board accounts for 74. These are upper bounds on
-false positives, not counts of them: nobody has checked each one against a datasheet. Part of the later drop
+false positives, not counts of them. An AI review of the 185 ([details](benchmarks/clean_findings/README.md)) called
+138 false alarms, 31 real and 16 unclear. No person has checked those verdicts yet. Part of the later drop
 comes from grouping: a control level or floating gate repeated across a net or a numbered array is now one
 finding that names every part. An SD bus with no pull-ups at all is `info`, and ESP32 GPIO0 is trusted to its
 internal pull-up.
@@ -258,7 +259,7 @@ pytest
 - Run the LLM and hybrid evals and add the numbers above.
 - Infer pin needs for old symbols with unnamed pins, from the part number. Score it on a new board set: both
   unseen sets have now been looked at.
-- Check the clean-board findings against datasheets, to turn the upper bound into a real false-positive rate.
+- Have a person check the clean-board verdicts, then fix the common false alarms and score them on a new board set.
 - Grow the parts DB, ideally by extracting pin constraints from datasheet PDFs.
 - Give Claude datasheet excerpts for the parts on the board instead of relying on memory.
 - Add PCB-level checks from `.kicad_pcb` (decoupling cap distance to pin, return paths).

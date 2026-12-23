@@ -1,0 +1,90 @@
+board,rule,match,verdict,defect,evidence,reason,source
+aprs_micronode,floating-input,U3 ,unclear,,reasoning,GPS module RX left open; needs the module datasheet to know if RX has a pull-up.,
+aprs_micronode,floating-signal-input,/tnc_tx ,false,,netlist,Driven by the modem module. Its symbol types every pin as an input.,
+aprs_micronode,floating-signal-input,/sw[12] ,unclear,,reasoning,Button to ground with no resistor. Fine only if the firmware turns on the internal pull-up.,
+aprs_micronode,floating-signal-input,/pd ,false,,netlist,Driven by a modem module pin. Its symbol types every pin as an input.,
+aprs_micronode,undriven-input-net,/pd ,false,,netlist,Same net: a modem module pin drives it.,
+aprs_micronode,i2c-missing-pullup,/pd ,false,,netlist,Not I2C. A pin named scl is used as a plain output for power-down.,
+aprs_micronode,open-drain-no-pullup,/ptt ,unclear,,datasheet,Radio datasheet does not say whether PTT has a pull-up inside.,https://www.dorji.com/docs/data/DRA818U.pdf
+biere,floating-input,U2 ,real,ESP-07 enable and reset have no pull-up,datasheet,ESP-07 enable and reset both left open. Enable must be high to run and no internal pull-up is documented for this module.,https://deepbluembedded.com/esp-07-pinout-datasheet-schematic/ ; https://docs.rs-online.com/1fa3/A700000008746889.pdf
+biere,floating-signal-input,U11\.,false,,netlist,"Mains input of a power module, fed through the line filter.",
+biere,missing-decoupling,/PHASE,false,,netlist,The rail is mains live feeding relay contacts.,
+carrier,floating-input,U1 ,false,,datasheet,Leaving the address pin open is one of the listed address settings.,https://mouser.com/datasheet/2/167/pim400_ds-3401778.pdf
+carrier,floating-input,\(TPS3895\),false,,datasheet,Delay capacitor is optional: the formula gives 40 us with none. The datasheet page does not state the open case outright.,https://www.ti.com/document-viewer/TPS3895/datasheet/pin_configuration_and_functions
+carrier,floating-input,\(Si5344\),false,,datasheet,Select pins have internal pulls. Unused clock inputs can be disabled and left open.,https://www.farnell.com/datasheets/2674273.pdf
+carrier,floating-input,U203 ,false,,datasheet,RGMII pins unused in SGMII mode; each has an internal pull-down.,https://www.ti.com/document-viewer/lit/html/SNLS504F/GUID-C0FD6FC8-97C2-47FD-B252-E778CC3E63AD
+carrier,floating-input,\(Si53301\),false,,datasheet,Three-level pins may be left floating; output enables have pull-ups.,https://dtsheet.com/doc/1771245/si53301
+carrier,floating-input,U3 ,unclear,,datasheet,"Datasheet says SENSE(-) should always be tied to VO(-), but the sense pins exist only on one ordering option and the exact option is not in the netlist.",https://www.omnionpower.com/assets/pdfs/windchill/data-sheet/qbvw033a0b_ds.pdf
+carrier,floating-input,U401 ,false,,datasheet,REFCLKP to VCC with REFCLKN open is the documented no-reference setup.,https://wcm-cce.cldnet.analog.com/media/en/technical-documentation/data-sheets/ADN2814.pdf
+carrier,floating-input,U403 ,false,,datasheet,"Reset pair is biased low through its internal 50 ohm termination pins, which the board ties to 0.6 V and 1.8 V.",https://www.onsemi.com/pdf/datasheet/nb7v52m-d.pdf
+carrier,floating-input,U404 ,false,,datasheet,EN has a 25k pull-up and defaults on; VREF-AC is an output; VT is a termination tap.,https://docs.rs-online.com/f8e5/0900766b80adde13.pdf
+carrier,unconnected-power-pin,U13 ,false,,netlist,Module connector contacts. Three are named NC (not connected) and one is an I/O typed as power by mistake.,
+carrier,unconnected-power-pin,U203 ,false,,datasheet,Datasheet: no external supply required; leave unconnected when unused.,https://www.ti.com/document-viewer/lit/html/SNLS504F/GUID-C0FD6FC8-97C2-47FD-B252-E778CC3E63AD
+carrier,unconnected-power-pin,\(Si53301\),false,,datasheet,Vref is an output and may be left unconnected with differential clocks.,https://dtsheet.com/doc/1771245/si53301
+carrier,missing-decoupling,48V_RET,false,,netlist,"Isolated 48 V side: capacitors sit between the two 48 V rails, not to logic ground.",
+carrier,missing-decoupling,C13[35],false,,netlist,"Isolated 48 V side: capacitors sit between the two input rails, not to logic ground.",
+carrier,missing-decoupling,U203-Pad,false,,datasheet,"Pin is meant to be left unconnected, so it needs no capacitor.",https://www.ti.com/document-viewer/lit/html/SNLS504F/GUID-C0FD6FC8-97C2-47FD-B252-E778CC3E63AD
+carrier,missing-decoupling,U2[68]-Pad17,false,,datasheet,Unused reference output.,https://dtsheet.com/doc/1771245/si53301
+carrier,feedback-wrong-rail,LT1764A,false,,netlist,Fixed regulator sensing its own output. The named rail is the same supply after a 0.05 ohm current shunt.,
+carrier,supply-pin-on-ground,PWR_RET,false,,netlist,"PWR_RET is a power return, which is ground.",
+carrier,undriven-supply,U203,false,,datasheet,Pin is meant to be left unconnected.,https://www.ti.com/document-viewer/lit/html/SNLS504F/GUID-C0FD6FC8-97C2-47FD-B252-E778CC3E63AD
+carrier,undriven-supply,U2[68]\.17,false,,datasheet,Unused reference output.,https://dtsheet.com/doc/1771245/si53301
+carrier,feedback-open-top,LTM4622,false,,datasheet,The top resistor (60.4k) is inside the module.,https://www.analog.com/media/en/knowledge-bundles/ltm4622.md
+carrier,i2c-missing-pullup,SENSE_,false,,netlist,"Pull-ups are present in a resistor array whose reference starts with U, so the tool took it for a chip.",
+carrier,i2c-missing-pullup,SWITCH_LED,false,,netlist,Not I2C: a serial data output into a level translator.,
+carrier,floating-input,Y1 ,false,,netlist,The oscillator is marked do-not-populate.,
+carrier,floating-input,Y2 ,false,,datasheet,OE has an internal 17k resistor.,https://www.skyworksinc.com/-/media/SkyWorks/SL/documents/public/data-sheets/Si590-591.pdf
+carrier,floating-signal-input,\.17/RST,false,,datasheet,Reset pin is pulled up internally.,https://www.farnell.com/datasheets/2674273.pdf
+carrier,reset-floating,\.17/RST,false,,datasheet,Reset pin is pulled up internally.,https://www.farnell.com/datasheets/2674273.pdf
+carrier,reset-floating,U203,false,,datasheet,"Driven through a 0 ohm link by the management controller, and has an internal pull-up.",https://www.ti.com/document-viewer/lit/html/SNLS504F/GUID-C0FD6FC8-97C2-47FD-B252-E778CC3E63AD
+carrier,active-low-indeterminate,IN_1_N,false,,netlist,"Current monitor sense input. _N means negative, not active-low.",
+carrier,active-low-indeterminate,U402,false,,netlist,"Differential receiver input. _N means negative, not active-low.",
+driveway_gate,floating-input,U2 ,false,,reasoning,"Arduino board: reset has a pull-up on the board, RAW is an alternative supply input.",
+driveway_gate,floating-input,U3 ,false,,reasoning,"DIO1 to DIO3 are status lines from the radio, typed as inputs in the symbol.",
+driveway_gate,floating-signal-input,/(lora_cs|mosi|miso|sck|led1|led2|lora_rst) ,false,,netlist,Driven by the Arduino or the radio. Both symbols type every pin as an input.,
+driveway_gate,floating-signal-input,/sw[12] ,unclear,,reasoning,Button to ground with no resistor. Fine only if the firmware turns on the internal pull-up.,
+driveway_gate,floating-signal-input,/a[01] ,false,,netlist,Spare GPIO brought out to a header.,
+driveway_gate,undriven-input-net,.,false,,netlist,Driven by the Arduino or the radio. Both symbols type every pin as an input.,
+driveway_gate,gate-floating-at-reset,.,unclear,,reasoning,"Relay transistor bases have no pull-down. Pin leakage is probably too small to pull a relay in, but that was not calculated from datasheets.",
+driveway_gate,reset-floating,.,false,,netlist,Driven by an Arduino pin whose symbol types it as an input.,
+f7_flightcontroller,gate-floating-at-reset,.,unclear,,reasoning,"Buzzer transistor base has no pull-down. Pin leakage is probably too small to matter, but that was not calculated from datasheets.",
+jp8_voice,floating-input,IC(16|17|23) ,real,4053 control inputs left open,datasheet,"CMOS switch control inputs, including inhibit, left open. TI says to tie unused inputs to VDD or VSS.",https://ti.com/lit/gpn/cd4053b
+jp8_voice,floating-input,IC(19|21|24|29|30|33|37|40|5) ,real,unused op-amp halves left open,datasheet,Second half of a dual op-amp left open. TI says floating unused inputs behave unpredictably. Low impact.,https://ti.com/lit/pdf/sboa204
+jp8_voice,unconnected-power-pin,IC(16|17|23),real,4053 VEE not connected,datasheet,The 4053 negative supply pin (VEE) goes nowhere. It is a required supply pin.,https://ti.com/lit/gpn/cd4053b
+jp8_voice,missing-decoupling,IC(16|17|23),real,4053 VEE not connected,datasheet,The 4053 negative supply pin (VEE) goes nowhere. It is a required supply pin.,https://ti.com/lit/gpn/cd4053b
+jp8_voice,undriven-supply,IC(16|17|23),real,4053 VEE not connected,datasheet,The 4053 negative supply pin (VEE) goes nowhere. It is a required supply pin.,https://ti.com/lit/gpn/cd4053b
+jp8_voice,thin-decoupling,\+15v,real,too few capacitors on +15 V,datasheet,17 chips share 5 capacitors on +15 V. TI recommends 0.1 uF per supply pin on the 4053. Low impact.,https://ti.com/lit/gpn/cd4053b
+jp8_voice,thin-decoupling,^-15v,real,too few capacitors on -15 V,reasoning,13 op-amps share 6 capacitors on -15 V. Usual practice is one each. Low impact.,
+lora_motion_sensor,floating-signal-input,.,false,,datasheet,A 1M pull-up on the sensor board keeps it enabled when the jumper is open.,https://github.com/jdesbonnet/RCWL-0516
+morfeas_rpi_hat,floating-input,.,false,,datasheet,Unused RS-232 receiver input has an internal 5k pull-down.,"https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/2911/SP3222E, SP3232E.pdf"
+morfeas_rpi_hat,bias-overvoltage,.,false,,datasheet,OUT is an open-drain high-voltage output rated to 65 V. The tool assumed its 3.3 V supply sets the limit.,https://wcm-cce.cldnet.analog.com/media/en/technical-documentation/data-sheets/MAX9611-MAX9612.pdf
+multispeq_main,floating-input,U14 ,unclear,,datasheet,Four unused ADC inputs. The datasheet has no instruction that I could find.,
+multispeq_main,floating-input,U16 ,false,,reasoning,PG and CHG are status outputs for LEDs marked do-not-install; the third pin is NC.,
+multispeq_main,floating-input,U7 ,false,,reasoning,RDY/BSY is an output.,
+multispeq_main,bias-overvoltage,.,false,,datasheet,Digital pins on this processor accept up to 5.5 V.,https://www.pjrc.com/teensy/K20P64M72SF1.pdf
+multispeq_main,floating-signal-input,RESET_B,false,,datasheet,Reset pin has an internal pull-up; NXP staff advise against adding one outside.,https://community.nxp.com/t5/Kinetis-Microcontrollers/Reset-pin-recommendations-for-Kinetis-devices/tac-p/1100287
+multispeq_main,crystal-no-load-caps,.,false,,datasheet,The oscillator has integrated load capacitors that firmware can switch on.,https://www.pjrc.com/teensy/K20P64M72SF1.pdf
+picodvi,floating-signal-input,SWCLK,false,,datasheet,SWCLK has a pull-up at reset.,https://docs.dirba.io/rp2040/05-electrical-and-mechanical/
+pixie,unconnected-power-pin,.,false,,netlist,An unused serial pin typed as power by mistake in the symbol.,
+pixie,missing-decoupling,\+3V3,unclear,,reasoning,"The named module supplies this rail and carries its own capacitors, but the LM324 on it has none.",
+pixie,missing-decoupling,Pad20,false,,netlist,An unused serial pin typed as power by mistake in the symbol.,
+pixie,undriven-supply,.,false,,netlist,An unused serial pin typed as power by mistake in the symbol.,
+plango,floating-input,U2 ,false,,datasheet,RESET# may be left unconnected; inputs have 75k pull-ups.,https://cdn.sparkfun.com/assets/5/5/4/6/d/FT230X_Datasheet.pdf
+plango,floating-input,U4 ,false,,reasoning,"Unused GPIO, ADC and flash pins on a module.",
+plango,floating-input,U5 ,false,,datasheet,Charger takes power from either USB or DC; this board uses USB. The page does not state the open-DC case outright.,https://www.omo-ic.com/pdf/574502/MAX1551EZK-T/P4-P6.html
+plango,floating-signal-input,SCLK-TFT,false,,netlist,"Clock output of the ESP32, typed as an input in the symbol.",
+plango,undriven-input-net,.,false,,netlist,"Clock output of the ESP32, typed as an input in the symbol.",
+plango,missing-decoupling,from 3V3 ,real,no capacitor on the 3.3 V rail,netlist,No capacitor at all on the 3.3 V rail: neither at the regulator output nor at the ESP32.,
+plango,missing-decoupling,from VIO ,real,no capacitor on FT230X 3V3OUT,datasheet,FT230X requires an external capacitor on its 3V3OUT pin.,https://cdn.sparkfun.com/assets/5/5/4/6/d/FT230X_Datasheet.pdf
+plango,i2c-missing-pullup,.,unclear,,netlist,"No pull-ups on this net. A second bus with pull-ups ends at another header, so a cable may join them.",
+plango,thin-decoupling,.,unclear,,reasoning,Four capacitors for five chips is borderline.,
+plango,active-low-indeterminate,.,unclear,,reasoning,3.3 V into a display board supplied from 5 V. Depends on the display board logic level.,
+power_electronics_ii,floating-input,.,false,,datasheet,Datasheet: leave NTC unconnected if not used.,https://www.analog.com/media/en/knowledge-bundles/3652fe.md
+power_electronics_ii,feedback-wrong-rail,IC1 ,false,,netlist,The named rail is the same supply after the inductor and a 0.05 ohm current shunt.,
+power_electronics_ii,feedback-wrong-rail,U1 ,false,,datasheet,"SENSE is the charge current sense pin, wired to its shunt as documented.",https://www.analog.com/media/en/knowledge-bundles/3652fe.md
+rp2040_dev,floating-signal-input,/OVCUR,real,over-current line has no pull-up,datasheet,"The power switch flag is open-drain and the hub datasheet lists no pull-up on its over-current input, so nothing pulls the line high.",https://static.chipdip.ru/lib/877/DOC030877898.pdf ; https://akizukidenshi.com/goodsaffix/CH217.pdf
+rp2040_dev,undriven-input-net,/OVCUR,real,over-current line has no pull-up,datasheet,"The power switch flag is open-drain and the hub datasheet lists no pull-up on its over-current input, so nothing pulls the line high.",https://static.chipdip.ru/lib/877/DOC030877898.pdf ; https://akizukidenshi.com/goodsaffix/CH217.pdf
+rp2040_dev,bias-overvoltage,.,real,5 V on RP2040 pins,datasheet,"HDMI I2C is pulled to 5 V and wired straight to the RP2040, whose limit is I/O supply + 0.5 V.",https://docs.dirba.io/rp2040/05-electrical-and-mechanical/
+rp2040_dev,floating-signal-input,SWCLK,false,,datasheet,SWCLK has a pull-up at reset.,https://docs.dirba.io/rp2040/05-electrical-and-mechanical/
+rp2040_dev,gate-floating-at-reset,.,false,,datasheet,GPIO21 has a pull-down at reset.,https://docs.dirba.io/rp2040/05-electrical-and-mechanical/
+ulp_lora,floating-signal-input,.,unclear,,reasoning,LoRa module reset with no resistor. I could not open the datasheet section on reset.,
