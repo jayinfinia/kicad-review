@@ -25,6 +25,7 @@ Boards exported with KiCad 7.0.11 (development and first held-out) and 10.0.9 (f
 | 15 | False-alarm work: warnings on 42 unseen boards 254 to 240 (6% fewer), faults caught 237 to 234 | VERIFIED. A small effect: report it as such. | `tests/test_false_alarms.py` | `benchmarks/gitlab2/before_rules.json`, `after_rules.json` |
 | 16 | The same work on the boards it was tuned on: warnings 185 to 50, faults caught 198 of 238 both times | VERIFIED, but a tuned score. Never quote it without row 15. | same | `benchmarks/tuned_boards/false_alarm_work_gitlab_rules.json` |
 | 17 | Of 49 randomly drawn warnings on unseen boards, 31 (63%) are false alarms, 13 real, 5 unclear | **NEEDS HUMAN VALIDATION**. AI judgments, small sample. | `benchmarks/warning_sample/sample.py`, `tally.py` | `benchmarks/warning_sample/verdicts.csv` |
+| 18 | Open-drain rule fix: no warnings removed on 21 unread boards (120 before and after), 25 of 120 on the boards it came from | VERIFIED, a negative result. The first version wrongly removed nine and was corrected after scoring. | `tests/test_open_drain.py` | `benchmarks/open_drain/` |
 
 ## Who did what
 
