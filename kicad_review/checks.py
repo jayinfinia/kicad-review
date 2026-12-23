@@ -323,10 +323,12 @@ def _needs_pullup(d: Design, net: str) -> bool:
                 return False
             if n == net and p.base_type == "open_collector":
                 if _LOAD_DRIVER.search(f"{c.value} {c.part} {c.description}") \
-                        and not any(is_ic(d.components[q.ref]) for q in d.pins_on(net) if q.ref != p.ref and q.ref in d.components):
+                        and all(is_connector(d.components[q.ref]) for q in d.pins_on(net)
+                                if q.ref != p.ref and q.ref in d.components):
                     return False  # a relay or motor driver whose output leaves the board
                 continue
-            readers |= is_ic(c) or is_connector(c) or c.prefix in ("Q", "T", "M", "D", "SW", "JP")
+            # Any part but a resistor or capacitor. Asking for a known chip prefix would miss one named STM1.
+            readers |= not (is_resistor(c) or is_capacitor(c))
     return readers
 
 

@@ -20,6 +20,7 @@ GATE = ("Q1", "PMOS", [("G", "input", "G"), ("D", "passive", "D"), ("S", "passiv
 
 @pytest.mark.parametrize("parts", [
     [READER],
+    [("STM1", "MCU", [("PB10", "input", "N")])],            # a chip whose reference is not U or IC
     [READER, two("C1", "1n", "N", "GND")],
     [header("J1", "N")],
     [res("R1", "N", "G", "1k"), GATE],
