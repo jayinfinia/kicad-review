@@ -282,6 +282,54 @@ def _sinks_led(d: Design, net: str) -> bool:
     return any(is_led(d.components[p.ref]) for m in near for p in d.pins_on(m) if p.ref in d.components)
 
 
+_LOAD_NAME = re.compile(r"motor|stepper|relay|solenoid|coil|valve|buzzer|(^|[^A-Z])fan([^A-Z]|$)", re.I)
+_LOAD_DRIVER = re.compile(r"ULN2\d{3}|ULQ2\d{3}|TBD62\d{3}|TPIC6\w+|darlington", re.I)
+
+
+def _reaches_supply(d: Design, net: str, hops: int = 3) -> bool:
+    """A path of resistors and inductors leads from the net to a supply, so the net is pulled up already."""
+    seen, edge = {net}, [net]
+    for _ in range(hops):
+        step = []
+        for n in edge:
+            for p in d.pins_on(n):
+                c = d.components.get(p.ref)
+                if not c or len(c.pins) != 2 or not (is_resistor(c) or c.prefix in ("L", "FB")):
+                    continue
+                o = other_pin(c, p)
+                if not o or not o.net or o.net in seen or is_ground(o.net):
+                    continue
+                if is_supply_net(d, o.net):
+                    return True
+                seen.add(o.net)
+                step.append(o.net)
+        edge = step
+    return False
+
+
+def _needs_pullup(d: Design, net: str) -> bool:
+    """An open-drain output needs a pull-up only if something reads its voltage: another chip, a transistor or a
+    plug, directly or behind a resistor. A coil on the net, or a plug for one, is a load and not a reader."""
+    if _reaches_supply(d, net):
+        return False
+    nets = {net} | {far for _, _, far in _resistors_to(d, net) if far and not is_ground(far)}
+    readers = False
+    for n in nets:
+        for p in d.pins_on(n):
+            c = d.components.get(p.ref)
+            if not c or is_test_point(c):
+                continue
+            if n == net and (c.prefix in ("L", "K", "M") or _LOAD_NAME.search(f"{c.value} {c.part}")):
+                return False
+            if n == net and p.base_type == "open_collector":
+                if _LOAD_DRIVER.search(f"{c.value} {c.part} {c.description}") \
+                        and not any(is_ic(d.components[q.ref]) for q in d.pins_on(net) if q.ref != p.ref and q.ref in d.components):
+                    return False  # a relay or motor driver whose output leaves the board
+                continue
+            readers |= is_ic(c) or is_connector(c) or c.prefix in ("Q", "T", "M", "D", "SW", "JP")
+    return readers
+
+
 def check_pullups(d: Design) -> list[Finding]:
     out = []
     for n, net in d.nets.items():
@@ -307,7 +355,7 @@ def check_pullups(d: Design) -> list[Finding]:
         # Pull-up to a too-high rail and active-low pins held low: see checks_physics (DC bias solve).
 
         oc = [p for p in net.nodes if p.base_type == "open_collector"]
-        if oc and not ups and not _sinks_led(d, n) and not any(p.base_type in ("open_emitter", "output", "power_out") for p in net.nodes):
+        if oc and not ups and not _sinks_led(d, n) and _needs_pullup(d, n) and not any(p.base_type in ("open_emitter", "output", "power_out") for p in net.nodes):
             out.append(Finding("open-drain-no-pullup", "pullup", "warning",
                                f"Open-drain/collector output(s) {', '.join(p.label() for p in oc)} on {n} "
                                "have no pull-up resistor",
