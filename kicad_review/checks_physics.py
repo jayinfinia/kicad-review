@@ -16,7 +16,7 @@ from .analysis import (is_capacitor, is_connector, is_differential, is_ground, i
 from .checks import Finding
 from .netlist import Component, Design, Pin
 
-ACTIVE_LOW = re.compile(r"(^~|^/|^!|^n[A-Z]|^N(RST|RESET|CS|OE|WE|EN|IRQ|INT|MI|WR|RD|SS|PD)|#$|_[Nn]$|_B$|-$|^N_|"
+ACTIVE_LOW = re.compile(r"(^~|^/|^!|^n(?!RF|PM|V)[A-Z]|^N(RST|RESET|CS|OE|WE|EN|IRQ|INT|MI|WR|RD|SS|PD)|#$|_[Nn]$|_B$|-$|^N_|"
                         r"(RESET|RST|CS|EN|OE)X$|(^|_)(RESET|RST|NRST|XRES)$)")
 ANALOG_PIN = re.compile(r"(ADC|AIN|VREF|REF|FB|SENSE|REXT|ISET|RSET|COMP|OSC|XTAL|XI|XO|CLKIN|IN[+-]|^[+-]$|BIAS|"
                         r"CAP|TRIM|ADJ|THR|TRIG|DIS|CV|HV|ANA)", re.I)
@@ -123,9 +123,11 @@ def _pin_findings(d: Design, c: Component, p: Pin, b: dcbias.Bias, entry: dict, 
         ac = any(d.components.get(q.ref) and (is_capacitor(d.components[q.ref]) or is_resistor(d.components[q.ref])
                                                or d.components[q.ref].prefix in ("L", "FB", "RN", "RR", "RP"))
                  for q in d.pins_on(p.net) if q is not p)
+        translator = re.match(r"^[AB]\d$", p.name or "") and {"A1", "B1"} <= {q.name for q in c.pins.values()}
         cfg = ACTIVE_LOW.search(_primary_name(p)) or CONFIG_PIN.search(_primary_name(p)) \
             or (not p.net.rsplit("/", 1)[-1].startswith("Net-(") and CONFIG_PIN.search(p.net.rsplit("/", 1)[-1]))
         if (p.base_type == "input" or (p.base_type == "bidirectional" and cfg)) and not others \
+                and not (translator and p.base_type == "bidirectional") \
                 and not internal_pu and not ac and not ANALOG_PIN.search(p.name or "") and (not state or cfg):
             out.append(Finding("floating-signal-input", "connectivity", sev,
                                f"{p.label()} on {p.net} floats{state}: no driver and no pull resistor",
@@ -325,6 +327,13 @@ def _is_led(c: Component) -> bool:
     return "LED" in tokens or c.prefix == "LED" or c.ref.upper().startswith("LED")
 
 
+def _is_led_driver(c: Component) -> bool:
+    """Sets LED current itself: says so in its description, or has a current-set pin. A status-LED pin on an
+    MCU or PHY is an ordinary output and still needs a resistor."""
+    return bool(re.search(r"LED|current (sink|source)", f"{c.part} {c.description}", re.I)) or any(
+        re.search(r"(ISET|IREF|R_?EXT|RSET|IOUT|SINK)", q.name or "", re.I) for q in c.pins.values())
+
+
 def check_leds(d: Design) -> list[Finding]:
     """An LED needs something to limit its current: a resistor in series, or a driver
     that limits current (transistor, constant-current IC). Flag LEDs whose path from a
@@ -339,7 +348,7 @@ def check_leds(d: Design) -> list[Finding]:
         # Only the signal side can hold a series limiter: resistors hanging off GND/VCC elsewhere don't count.
         limited = False
         for n in nets:
-            if is_power(n) or is_ground(n):
+            if is_supply_net(d, n) or is_ground(n):
                 continue
             for q in d.pins_on(n):
                 comp = d.components.get(q.ref)
@@ -347,13 +356,13 @@ def check_leds(d: Design) -> list[Finding]:
                     continue
                 if is_resistor(comp) or comp.prefix in ("RN", "RR"):
                     limited = True
-                if is_ic(comp) and re.search(r"(LED|ISET|IOUT|SINK|DRV)", q.name or "", re.I):
+                if is_ic(comp) and re.search(r"(LED|ISET|IOUT|SINK|DRV)", q.name or "", re.I) and _is_led_driver(comp):
                     limited = True  # constant-current LED driver output
         if limited:
             continue
         sources = [q for n in nets for q in d.pins_on(n) if q.ref != c.ref and d.components.get(q.ref)
                    and (is_ic(d.components[q.ref]) or d.components[q.ref].prefix in ("Q", "T"))]
-        if sources or any(is_power(n) for n in nets):
+        if sources or any(is_supply_net(d, n) for n in nets):
             out.append(Finding("led-no-current-limit", "power", "error",
                                f"LED {c.ref} sits between {nets[0]} and {nets[1]} with no series resistor or current "
                                "driver: current is limited only by the driving pin", refs=[c.ref], nets=nets))
@@ -452,6 +461,7 @@ def check_sdio(d: Design, bias: dict[str, dcbias.Bias]) -> list[Finding]:
 
 
 _FB = re.compile(r"^(FB|VFB|ADJ|FEEDBACK|VSENSE|SENSE)\d*$", re.I)
+_FB_ANY = re.compile(r"^(V?FB|FEEDBACK)(_*[A-Z0-9])?$", re.I)
 _SW = re.compile(r"^(SW|LX|PH|PHASE|OUT|VOUT|VO|OUTPUT)\d*$", re.I)
 
 
@@ -472,6 +482,16 @@ def check_feedback(d: Design) -> list[Finding]:
                         o = other_pin(comp, q)
                         if o and o.net:
                             outs.add(o.net)
+        for p in c.pins.values():
+            if _FB_ANY.match(p.name or "") and p.net and not is_unconnected(p.net) and not is_ground(p.net):
+                on = [q for q in d.pins_on(p.net) if q is not p]
+                far = [other_pin(d.components[q.ref], q) for q in on if len(d.components[q.ref].pins) == 2]
+                if on and len(far) == len(on) and all(is_resistor(d.components[q.ref]) for q in on) \
+                        and all(o and is_ground(o.net) for o in far):
+                    out.append(Finding("feedback-open-top", "pullup", "error",
+                                       f"{c.ref} ({c.value}) feedback {p.label()} on {p.net} has a resistor to ground "
+                                       "but none to an output: the regulator senses 0 V and drives to maximum",
+                                       refs=[c.ref] + [q.ref for q in on], nets=[p.net]))
         if not outs:
             continue
         for p in c.pins.values():
@@ -516,9 +536,57 @@ def check_rs485(d: Design, bias: dict[str, dcbias.Bias]) -> list[Finding]:
     return out
 
 
-def run(d: Design) -> list[Finding]:
+def drop_solved_pullups(d: Design, findings: list[Finding]) -> list[Finding]:
+    """The structural rules only see a pull-up directly on the net. Drop their complaint when the solver
+    finds the line pulled up anyway, for example through a series resistor or a 0R link."""
+    bias = dcbias.solve(d)
+
+    def pulled(f):
+        b = bias.get(f.nets[0]) if f.nets else None
+        return b is not None and b.volts is not None and b.volts >= 1.0
+
+    return [f for f in findings if f.rule not in ("i2c-missing-pullup", "open-drain-no-pullup") or not pulled(f)]
+
+
+def _merge_by_net(findings: list[Finding]) -> list[Finding]:
+    """One net held at the wrong level is one problem, however many pins sit on it."""
+    out, first = [], {}
+    for f in findings:
+        key = (f.rule, f.severity, f.nets[0] if f.nets else None)
+        if f.rule != "active-low-asserted" or key not in first:
+            first[key] = f
+            out.append(f)
+            continue
+        g = first[key]
+        new = sorted(set(f.refs) - set(g.refs))
+        if new:
+            g.message = (g.message + "; also " if "; also " not in g.message else g.message + ", ") + ", ".join(new)
+            g.refs = g.refs + new
+    return out
+
+
+def _merge_arrays(findings: list[Finding]) -> list[Finding]:
+    """TERM_EN0 to TERM_EN31 without pull resistors is one design decision repeated: report it once, and
+    name every part and net."""
+    groups: dict[str, list[Finding]] = {}
+    for f in findings:
+        groups.setdefault(re.sub(r"\d+", "#", f.nets[0]), []).append(f)
+    out = []
+    for fs in groups.values():
+        f = fs[0]
+        if len(fs) > 2:
+            f.message += f"; same for {len(fs) - 1} more: " + ", ".join(f"{g.refs[0]} on {g.nets[0]}" for g in fs[1:])
+            f.refs, f.nets = [r for g in fs for r in g.refs], [n for g in fs for n in g.nets]
+            fs = [f]
+        out += fs
+    return out
+
+
+def run(d: Design, drawn: Design | None = None) -> list[Finding]:
+    """`d` is the board as assembled. `drawn` still has the do-not-populate parts: an unfitted crystal
+    capacitor footprint shows the designer considered load capacitance."""
     bias = dcbias.solve(d)
     alone = dcbias.solve(d, standalone=True)
-    return (check_bias(d, bias, alone) + check_part_requirements(d, bias) + check_leds(d) + check_crystals(d)
-            + check_gates(d, alone) + check_sdio(d, bias) + check_feedback(d)
+    return (_merge_by_net(check_bias(d, bias, alone)) + check_part_requirements(d, bias) + check_leds(d)
+            + check_crystals(drawn or d) + _merge_arrays(check_gates(d, alone)) + check_sdio(d, bias) + check_feedback(d)
             + check_rs485(d, bias))
