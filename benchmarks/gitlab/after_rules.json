@@ -1,0 +1,3326 @@
+{
+  "summary": "## Results: mode=rules, min severity=warning\n\n| Bug type | Variants | Detected | Recall | Unrelated new findings |\n|---|---|---|---|---|\n| remove_decoupling | 24 | 24 | 100% | 0 |\n| float_input | 24 | 23 | 96% | 1 |\n| float_power_pin | 24 | 24 | 100% | 0 |\n| supply_to_ground | 24 | 24 | 100% | 0 |\n| rail_typo | 24 | 24 | 100% | 0 |\n| remove_pullup | 24 | 9 | 38% | 0 |\n| pullup_to_ground | 24 | 13 | 54% | 0 |\n| pullup_wrong_rail | 24 | 11 | 46% | 1 |\n| cap_undervoltage | 24 | 24 | 100% | 0 |\n| short_led_resistor | 15 | 15 | 100% | 0 |\n| remove_crystal_caps | 7 | 7 | 100% | 0 |\n| **all** | **238** | **198** | **83%** | **2** |\n\nPrecision of new findings (point at the seeded bug): 99% (267 of 269)\n\nFindings on the unmodified designs (not scored; may be real issues or false positives): aprs_micronode 10, biere 4, carrier 74, driveway_gate 25, f7_flightcontroller 1, jp8_voice 23, lora_motion_sensor 1, morfeas_rpi_hat 3, multispeq_main 16, picodvi 1, pixie 4, plango 12, power_electronics_ii 3, rp2040_dev 7, ulp_lora 1\n\nRecall 198/238, 95% Wilson interval 78% to 87%. Strict recall (the finding also has the bug's category) 195/238, 77% to 86%.\nWarnings and errors on the unmodified designs: 185 in total.",
+  "rows": [
+    {
+      "id": "power_electronics_ii__remove_decoupling__0",
+      "bug": "remove_decoupling",
+      "detail": "removed all decoupling caps C12, C9 on Net-(C12-Pad1)",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 2,
+      "unrelated_new": 0,
+      "matched": [
+        "floating-signal-input: U1.3/~SHDN on Net-(C12-Pad1) floats: no driver and no pull resistor",
+        "missing-decoupling: No capacitor from Net-(C12-Pad1) to ground; IC(s) U1 have no decoupling on this rail"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "multispeq_main__remove_decoupling__1",
+      "bug": "remove_decoupling",
+      "detail": "removed all decoupling caps C18, C44 on /SMPS/Vbatt_sw",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "missing-decoupling: No capacitor from /SMPS/Vbatt_sw to ground; IC(s) U18 have no decoupling on this rail"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "rp2040_dev__remove_decoupling__2",
+      "bug": "remove_decoupling",
+      "detail": "removed all decoupling caps C25, C28 on /VD33_O",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "missing-decoupling: No capacitor from /VD33_O to ground; IC(s) U8 have no decoupling on this rail"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "picodvi__remove_decoupling__3",
+      "bug": "remove_decoupling",
+      "detail": "removed all decoupling caps C1, C11, C13, C2, C22, C23, C4, C6, C9 on +3V3",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "missing-decoupling: No capacitor from +3V3 to ground; IC(s) U1, U3 have no decoupling on this rail"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "carrier__remove_decoupling__4",
+      "bug": "remove_decoupling",
+      "detail": "removed all decoupling caps C17, C18, C36, C47, C911, C912, C913, C914, C915, C916, C925, C926, C927, C928, C935, C936, C937, C938 on +12V",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "missing-decoupling: No capacitor from +12V to ground; IC(s) U16, U18 have no decoupling on this rail"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "jp8_voice__remove_decoupling__5",
+      "bug": "remove_decoupling",
+      "detail": "removed all decoupling caps C36 on -5v",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "missing-decoupling: No capacitor from -5v to ground; IC(s) IC14 have no decoupling on this rail"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "plango__remove_decoupling__6",
+      "bug": "remove_decoupling",
+      "detail": "removed all decoupling caps C1, C4, C6, C7 on 5V",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "missing-decoupling: No capacitor from 5V to ground; IC(s) U1, U2, U3, U6, U7 have no decoupling on this rail"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "biere__remove_decoupling__7",
+      "bug": "remove_decoupling",
+      "detail": "removed all decoupling caps C18, C19, C23, C3, C4, C5, C6, C8, C9 on +3V3",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "missing-decoupling: No capacitor from +3V3 to ground; IC(s) U2 have no decoupling on this rail"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "lora_motion_sensor__remove_decoupling__8",
+      "bug": "remove_decoupling",
+      "detail": "removed all decoupling caps C4, C5, C6 on +5V",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "missing-decoupling: No capacitor from +5V to ground; IC(s) U1 have no decoupling on this rail"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "aprs_micronode__remove_decoupling__9",
+      "bug": "remove_decoupling",
+      "detail": "removed all decoupling caps C2, C3 on VCC",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "missing-decoupling: No capacitor from VCC to ground; IC(s) U3, U4 have no decoupling on this rail"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "f7_flightcontroller__remove_decoupling__10",
+      "bug": "remove_decoupling",
+      "detail": "removed all decoupling caps C13, C5, C6, C7, C9 on +3.3V_Sensors",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "missing-decoupling: No capacitor from +3.3V_Sensors to ground; IC(s) IC1 have no decoupling on this rail"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "morfeas_rpi_hat__remove_decoupling__11",
+      "bug": "remove_decoupling",
+      "detail": "removed all decoupling caps C13, C14, C15, C6, C7, C8 on +3V3",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "missing-decoupling: No capacitor from +3V3 to ground; IC(s) U1, U4, U5, U6, U7 have no decoupling on this rail"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "ulp_lora__remove_decoupling__12",
+      "bug": "remove_decoupling",
+      "detail": "removed all decoupling caps C2, C7 on +3V3",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "missing-decoupling: No capacitor from +3V3 to ground; IC(s) U3 have no decoupling on this rail"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "pixie__remove_decoupling__13",
+      "bug": "remove_decoupling",
+      "detail": "removed all decoupling caps C1, C10 on +5V",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "missing-decoupling: No capacitor from +5V to ground; IC(s) U2 have no decoupling on this rail"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "driveway_gate__remove_decoupling__14",
+      "bug": "remove_decoupling",
+      "detail": "removed all decoupling caps C3, C4, C6, C8, C9 on +3V3",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "missing-decoupling: No capacitor from +3V3 to ground; IC(s) U3, U4, U5 have no decoupling on this rail"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "multispeq_main__remove_decoupling__15",
+      "bug": "remove_decoupling",
+      "detail": "removed all decoupling caps C2, C25, C28, C4 on +3.3V_SW",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 3,
+      "unrelated_new": 0,
+      "matched": [
+        "missing-decoupling: No capacitor from +3.3V_SW to ground; IC(s) U1, U7 have no decoupling on this rail",
+        "i2c-missing-pullup: I2C line SCL has no pull-up resistor to a supply",
+        "i2c-missing-pullup: I2C line SDA has no pull-up resistor to a supply"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "rp2040_dev__remove_decoupling__16",
+      "bug": "remove_decoupling",
+      "detail": "removed all decoupling caps C1, C11, C14, C16, C18, C19, C2, C3, C33, C34, C4, C5, C7, C9 on +3.3V",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "missing-decoupling: No capacitor from +3.3V to ground; IC(s) U3, U4, U5, U6, U9 have no decoupling on this rail"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "picodvi__remove_decoupling__17",
+      "bug": "remove_decoupling",
+      "detail": "removed all decoupling caps C3, C5, C8 on +1V1",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "missing-decoupling: No capacitor from +1V1 to ground; IC(s) U1 have no decoupling on this rail"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "carrier__remove_decoupling__18",
+      "bug": "remove_decoupling",
+      "detail": "removed all decoupling caps C309 on /local power/MON_BUS_V1",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "missing-decoupling: No capacitor from /local power/MON_BUS_V1 to ground; IC(s) U218 have no decoupling on this rail"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "jp8_voice__remove_decoupling__19",
+      "bug": "remove_decoupling",
+      "detail": "removed all decoupling caps C19, C2, C22, C32, C33, C5, C9 on -13v",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "missing-decoupling: No capacitor from -13v to ground; IC(s) IC1, IC9 have no decoupling on this rail"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "biere__remove_decoupling__20",
+      "bug": "remove_decoupling",
+      "detail": "removed all decoupling caps C10, C11, C12, C13 on +12V",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "missing-decoupling: No capacitor from +12V to ground; IC(s) U9 have no decoupling on this rail"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "morfeas_rpi_hat__remove_decoupling__21",
+      "bug": "remove_decoupling",
+      "detail": "removed all decoupling caps C2 on Net-(C2-Pad1)",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 2,
+      "unrelated_new": 0,
+      "matched": [
+        "missing-decoupling: No capacitor from Net-(C2-Pad1) to ground; IC(s) U2 have no decoupling on this rail",
+        "part-missing-cap: U2.1/IN (TSR2-2450): input capacitor, needed when far from the filter cap; no capacitor to ground on Net-(C2-Pad1)"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "ulp_lora__remove_decoupling__22",
+      "bug": "remove_decoupling",
+      "detail": "removed all decoupling caps C1 on /RAW",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "missing-decoupling: No capacitor from /RAW to ground; IC(s) U3 have no decoupling on this rail"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "multispeq_main__remove_decoupling__23",
+      "bug": "remove_decoupling",
+      "detail": "removed all decoupling caps C26 on /Ham-Det/+45V",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "missing-decoupling: No capacitor from /Ham-Det/+45V to ground; IC(s) U9 have no decoupling on this rail"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "ulp_lora__float_input__0",
+      "bug": "float_input",
+      "detail": "disconnected input U1.4/SCK from /13",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "floating-input: U1 (RFM95W-868S2) input pin(s) left floating (no net, no no-connect flag): U1.4/SCK"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "driveway_gate__float_input__1",
+      "bug": "float_input",
+      "detail": "disconnected input U3.13/miso from /miso",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 2,
+      "unrelated_new": 1,
+      "matched": [
+        "floating-input: U3 (LoRa_Ra-02) input pin(s) left floating (no net, no no-connect flag): U3.6/dio1, U3.7/dio2, U3.8/dio3, U3.13/miso"
+      ],
+      "unmatched": [
+        "floating-input: U2 (ArduinoProMini_a) input pin(s) left floating (no net, no no-connect flag): U2.12/MISO, U2.raw, U2.rst"
+      ]
+    },
+    {
+      "id": "biere__float_input__2",
+      "bug": "float_input",
+      "detail": "disconnected input U4.1/Coil_IN from Net-(D9-Pad1)",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "floating-input: U4 (JQC-3FB-S) input pin(s) left floating (no net, no no-connect flag): U4.1/Coil_IN"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "multispeq_main__float_input__3",
+      "bug": "float_input",
+      "detail": "disconnected input U2.3/Scl from SCL",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "floating-input: U2 (MLX90615) input pin(s) left floating (no net, no no-connect flag): U2.3/Scl"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "aprs_micronode__float_input__4",
+      "bug": "float_input",
+      "detail": "disconnected input U4.18/MIC_IN from /dra_audioin",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "floating-input: U4 (DRA818) input pin(s) left floating (no net, no no-connect flag): U4.18/MIC_IN"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "picodvi__float_input__5",
+      "bug": "float_input",
+      "detail": "disconnected input U3.1/~CS from /FLASH_~CS~",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "floating-input: U3 (W25Q16JV) input pin(s) left floating (no net, no no-connect flag): U3.1/~CS"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "f7_flightcontroller__float_input__6",
+      "bug": "float_input",
+      "detail": "removed tie-off: IC1.8/FSYNC no longer tied to GND",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "floating-input: IC1 (ICM-20602) input pin(s) left floating (no net, no no-connect flag): IC1.8/FSYNC"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "carrier__float_input__7",
+      "bug": "float_input",
+      "detail": "disconnected input U28.2/SFOUT_A1 from Net-(R157-Pad2)",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "power_electronics_ii__float_input__8",
+      "bug": "float_input",
+      "detail": "disconnected input U1.3/~SHDN from Net-(C12-Pad1)",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "floating-input: U1 (LT3652EMSE) input pin(s) left floating (no net, no no-connect flag): U1.3/~SHDN, U1.8/NTC"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "jp8_voice__float_input__9",
+      "bug": "float_input",
+      "detail": "disconnected input IC29.6/- from /vca_control/vca-control-vca-28/6",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "floating-input: IC29 (TL4558) input pin(s) left floating (no net, no no-connect flag): IC29.2/-, IC29.3/+, IC29.6/-"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "rp2040_dev__float_input__10",
+      "bug": "float_input",
+      "detail": "removed tie-off: U6.19/TESTEN no longer tied to GND",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "floating-input: U6 (RP2040) input pin(s) left floating (no net, no no-connect flag): U6.19/TESTEN"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "lora_motion_sensor__float_input__11",
+      "bug": "float_input",
+      "detail": "disconnected input U2.1/SW from Net-(L1-Pad1)",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "floating-input: U2 (TPS61322X) input pin(s) left floating (no net, no no-connect flag): U2.1/SW"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "plango__float_input__12",
+      "bug": "float_input",
+      "detail": "disconnected input U3.6/MOSI from MOSI-TFT",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "floating-input: U3 (3.5in_TFTShield) input pin(s) left floating (no net, no no-connect flag): U3.6/MOSI"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "morfeas_rpi_hat__float_input__13",
+      "bug": "float_input",
+      "detail": "disconnected input U5.1/SCL from SCL",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "floating-input: U5 (24AA08) input pin(s) left floating (no net, no no-connect flag): U5.1/SCL"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "ulp_lora__float_input__14",
+      "bug": "float_input",
+      "detail": "disconnected input U1.2/MISO from /12",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "floating-input: U1 (RFM95W-868S2) input pin(s) left floating (no net, no no-connect flag): U1.2/MISO"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "driveway_gate__float_input__15",
+      "bug": "float_input",
+      "detail": "removed tie-off: U3.16/gnd no longer tied to GND",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "floating-input: U3 (LoRa_Ra-02) input pin(s) left floating (no net, no no-connect flag): U3.6/dio1, U3.7/dio2, U3.8/dio3, U3.16/gnd"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "biere__float_input__16",
+      "bug": "float_input",
+      "detail": "disconnected input U9.3/+ from Net-(R37-Pad2)",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "floating-input: U9 (COS5532SR) input pin(s) left floating (no net, no no-connect flag): U9.3/+"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "multispeq_main__float_input__17",
+      "bug": "float_input",
+      "detail": "removed tie-off: U16.3/VSS no longer tied to GND",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "floating-input: U16 (BQ24093DGQR) input pin(s) left floating (no net, no no-connect flag): U16.3/VSS, U16.5/~PG, U16.6/NC, U16.8/~CHG"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "aprs_micronode__float_input__18",
+      "bug": "float_input",
+      "detail": "disconnected input U4.5/PTT from /ptt",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "floating-input: U4 (DRA818) input pin(s) left floating (no net, no no-connect flag): U4.5/PTT"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "picodvi__float_input__19",
+      "bug": "float_input",
+      "detail": "disconnected input U1.20/XIN from /XIN",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "floating-input: U1 (RP2040) input pin(s) left floating (no net, no no-connect flag): U1.20/XIN"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "f7_flightcontroller__float_input__20",
+      "bug": "float_input",
+      "detail": "removed tie-off: U2.3/EN no longer tied to 3V3_RegIn",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "floating-input: U2 (LP5907) input pin(s) left floating (no net, no no-connect flag): U2.3/EN"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "carrier__float_input__21",
+      "bug": "float_input",
+      "detail": "disconnected input U18.C4/Freq from Net-(R79-Pad1)",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "floating-input: U18 (LTM4622) input pin(s) left floating (no net, no no-connect flag): U18.C4/Freq"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "power_electronics_ii__float_input__22",
+      "bug": "float_input",
+      "detail": "disconnected input U1.7/VFB from Net-(R18-Pad1)",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "floating-input: U1 (LT3652EMSE) input pin(s) left floating (no net, no no-connect flag): U1.7/VFB, U1.8/NTC"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "jp8_voice__float_input__23",
+      "bug": "float_input",
+      "detail": "disconnected input IC9.5/+ from Net-(IC9-Pad5)",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "floating-input: IC9 (4558) input pin(s) left floating (no net, no no-connect flag): IC9.5/+"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "aprs_micronode__float_power_pin__0",
+      "bug": "float_power_pin",
+      "detail": "disconnected supply pin U4.8/VBAT from VCC",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "unconnected-power-pin: U4 (DRA818) power pin(s) not connected: U4.8/VBAT"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "carrier__float_power_pin__1",
+      "bug": "float_power_pin",
+      "detail": "disconnected supply pin U201.2/V_IN from +3V3_STBY",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "unconnected-power-pin: U201 (ADP1755) power pin(s) not connected: U201.2/V_IN"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "ulp_lora__float_power_pin__2",
+      "bug": "float_power_pin",
+      "detail": "disconnected supply pin U3.6/VFB from +3V3",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "unconnected-power-pin: U3 (RP604K331A) power pin(s) not connected: U3.6/VFB"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "biere__float_power_pin__3",
+      "bug": "float_power_pin",
+      "detail": "disconnected supply pin U2.8/VCC from +3V3",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "unconnected-power-pin: U2 (ESP-07) power pin(s) not connected: U2.8/VCC"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "morfeas_rpi_hat__float_power_pin__4",
+      "bug": "float_power_pin",
+      "detail": "disconnected supply pin U6.10/VCC from +3V3",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "unconnected-power-pin: U6 (MAX9611) power pin(s) not connected: U6.10/VCC"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "pixie__float_power_pin__5",
+      "bug": "float_power_pin",
+      "detail": "disconnected supply pin U2.6/EXT_5V from +5V",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "unconnected-power-pin: U2 (MH-ET_LIVE_mini) power pin(s) not connected: U2.6/EXT_5V, U2.20/RXD0/IO3"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "multispeq_main__float_power_pin__6",
+      "bug": "float_power_pin",
+      "detail": "disconnected supply pin U9.8/V+ from /Ham-Det/+45V",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "unconnected-power-pin: U9 (ADA4522-2) power pin(s) not connected: U9.8/V+"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "driveway_gate__float_power_pin__7",
+      "bug": "float_power_pin",
+      "detail": "disconnected supply pin U5.4/VS from +3V3",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "unconnected-power-pin: U5 (INA219BIDCNR) power pin(s) not connected: U5.4/VS"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "lora_motion_sensor__float_power_pin__8",
+      "bug": "float_power_pin",
+      "detail": "disconnected supply pin U1.2/Vin from +5V",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "unconnected-power-pin: U1 (RCWL-0516) power pin(s) not connected: U1.2/Vin"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "jp8_voice__float_power_pin__9",
+      "bug": "float_power_pin",
+      "detail": "disconnected supply pin IC7.16/VDD from +15v",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 2,
+      "unrelated_new": 0,
+      "matched": [
+        "unconnected-power-pin: IC7 (4052) power pin(s) not connected: IC7.16/VDD",
+        "thin-decoupling: +15v feeds 16 ICs (IC13, IC16, IC17, IC19, IC21, IC23, IC24, IC29, IC30, IC33, IC35, IC37, IC38, IC40, IC5, IC6) but has only 5 capacitor(s) to ground (C13, C14, C27, C39, C42); expect at least one per IC"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "picodvi__float_power_pin__10",
+      "bug": "float_power_pin",
+      "detail": "disconnected supply pin U1.50/DVDD from +1V1",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "unconnected-power-pin: U1 (RP2040) power pin(s) not connected: U1.50/DVDD"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "rp2040_dev__float_power_pin__11",
+      "bug": "float_power_pin",
+      "detail": "disconnected supply pin U4.6/Vs from +3.3V",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "unconnected-power-pin: U4 (ADXL345) power pin(s) not connected: U4.6/Vs"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "plango__float_power_pin__12",
+      "bug": "float_power_pin",
+      "detail": "disconnected supply pin U4.2/3V3 from 3V3",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "unconnected-power-pin: U4 (ESP32-WROOM) power pin(s) not connected: U4.2/3V3"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "aprs_micronode__float_power_pin__13",
+      "bug": "float_power_pin",
+      "detail": "disconnected supply pin U3.1/Vcc from VCC",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "unconnected-power-pin: U3 (ATGM336_Gps) power pin(s) not connected: U3.1/Vcc"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "carrier__float_power_pin__14",
+      "bug": "float_power_pin",
+      "detail": "disconnected supply pin U404.14/VCC from +3V3",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "unconnected-power-pin: U404 (SY89833LMG) power pin(s) not connected: U404.14/VCC"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "biere__float_power_pin__15",
+      "bug": "float_power_pin",
+      "detail": "disconnected supply pin U9.8/V+ from +12V",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "unconnected-power-pin: U9 (COS5532SR) power pin(s) not connected: U9.8/V+"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "morfeas_rpi_hat__float_power_pin__16",
+      "bug": "float_power_pin",
+      "detail": "disconnected supply pin U4.16/VCC from +3V3",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "unconnected-power-pin: U4 (SP3232) power pin(s) not connected: U4.16/VCC"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "pixie__float_power_pin__17",
+      "bug": "float_power_pin",
+      "detail": "disconnected supply pin U2.25/3V3 from +3V3",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "unconnected-power-pin: U2 (MH-ET_LIVE_mini) power pin(s) not connected: U2.20/RXD0/IO3, U2.25/3V3"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "multispeq_main__float_power_pin__18",
+      "bug": "float_power_pin",
+      "detail": "disconnected supply pin U3.3/VI from /SMPS/+6V",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "unconnected-power-pin: U3 (5V Linear Reg) power pin(s) not connected: U3.3/VI"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "driveway_gate__float_power_pin__19",
+      "bug": "float_power_pin",
+      "detail": "disconnected supply pin U3.3/3.3v from +3V3",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "unconnected-power-pin: U3 (LoRa_Ra-02) power pin(s) not connected: U3.3/3.3v"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "jp8_voice__float_power_pin__20",
+      "bug": "float_power_pin",
+      "detail": "disconnected supply pin IC14.16/VDD from +10v",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "unconnected-power-pin: IC14 (4052) power pin(s) not connected: IC14.16/VDD"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "picodvi__float_power_pin__21",
+      "bug": "float_power_pin",
+      "detail": "disconnected supply pin U1.44/LDO_IOVDD from +3V3",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "unconnected-power-pin: U1 (RP2040) power pin(s) not connected: U1.44/LDO_IOVDD"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "rp2040_dev__float_power_pin__22",
+      "bug": "float_power_pin",
+      "detail": "disconnected supply pin U6.1/IOVDD from +3.3V",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "unconnected-power-pin: U6 (RP2040) power pin(s) not connected: U6.1/IOVDD"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "plango__float_power_pin__23",
+      "bug": "float_power_pin",
+      "detail": "disconnected supply pin U2.3/VCCIO from VIO",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "unconnected-power-pin: U2 (FT230XS) power pin(s) not connected: U2.3/VCCIO"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "picodvi__supply_to_ground__0",
+      "bug": "supply_to_ground",
+      "detail": "supply pin U1.33/IOVDD moved from +3V3 to GND",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "supply-pin-on-ground: U1.33/IOVDD looks like a supply pin but is tied to ground net GND"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "morfeas_rpi_hat__supply_to_ground__1",
+      "bug": "supply_to_ground",
+      "detail": "supply pin U7.10/VCC moved from +3V3 to GND",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "supply-pin-on-ground: U7.10/VCC looks like a supply pin but is tied to ground net GND"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "multispeq_main__supply_to_ground__2",
+      "bug": "supply_to_ground",
+      "detail": "supply pin U15.21/VBAT moved from +3.3V to GND",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "supply-pin-on-ground: U15.21/VBAT looks like a supply pin but is tied to ground net GND"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "biere__supply_to_ground__3",
+      "bug": "supply_to_ground",
+      "detail": "supply pin U2.8/VCC moved from +3V3 to GND",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "supply-pin-on-ground: U2.8/VCC looks like a supply pin but is tied to ground net GND"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "jp8_voice__supply_to_ground__4",
+      "bug": "supply_to_ground",
+      "detail": "supply pin IC37.8/V+ moved from +15v to gnd",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 2,
+      "unrelated_new": 0,
+      "matched": [
+        "supply-pin-on-ground: IC37.8/V+ looks like a supply pin but is tied to ground net gnd",
+        "thin-decoupling: +15v feeds 16 ICs (IC13, IC16, IC17, IC19, IC21, IC23, IC24, IC29, IC30, IC33, IC35, IC38, IC40, IC5, IC6, IC7) but has only 5 capacitor(s) to ground (C13, C14, C27, C39, C42); expect at least one per IC"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "lora_motion_sensor__supply_to_ground__5",
+      "bug": "supply_to_ground",
+      "detail": "supply pin U1.2/Vin moved from +5V to GND",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "supply-pin-on-ground: U1.2/Vin looks like a supply pin but is tied to ground net GND"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "carrier__supply_to_ground__6",
+      "bug": "supply_to_ground",
+      "detail": "supply pin U1006.5/VCCA moved from +3V3_Zynq to GND_LOGIC",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "supply-pin-on-ground: U1006.5/VCCA looks like a supply pin but is tied to ground net GND_LOGIC"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "aprs_micronode__supply_to_ground__7",
+      "bug": "supply_to_ground",
+      "detail": "supply pin U4.8/VBAT moved from VCC to GND",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "supply-pin-on-ground: U4.8/VBAT looks like a supply pin but is tied to ground net GND"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "rp2040_dev__supply_to_ground__8",
+      "bug": "supply_to_ground",
+      "detail": "supply pin U6.1/IOVDD moved from +3.3V to GND",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "supply-pin-on-ground: U6.1/IOVDD looks like a supply pin but is tied to ground net GND"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "pixie__supply_to_ground__9",
+      "bug": "supply_to_ground",
+      "detail": "supply pin U2.25/3V3 moved from +3V3 to GNDREF",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "supply-pin-on-ground: U2.25/3V3 looks like a supply pin but is tied to ground net GNDREF"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "plango__supply_to_ground__10",
+      "bug": "supply_to_ground",
+      "detail": "supply pin U2.3/VCCIO moved from VIO to GND",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "supply-pin-on-ground: U2.3/VCCIO looks like a supply pin but is tied to ground net GND"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "picodvi__supply_to_ground__11",
+      "bug": "supply_to_ground",
+      "detail": "supply pin U1.23/DVDD moved from +1V1 to GND",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "supply-pin-on-ground: U1.23/DVDD looks like a supply pin but is tied to ground net GND"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "morfeas_rpi_hat__supply_to_ground__12",
+      "bug": "supply_to_ground",
+      "detail": "supply pin U5.4/VCC moved from +3V3 to GND",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "supply-pin-on-ground: U5.4/VCC looks like a supply pin but is tied to ground net GND"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "multispeq_main__supply_to_ground__13",
+      "bug": "supply_to_ground",
+      "detail": "supply pin U15.48/VDD moved from +3.3V to GND",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "supply-pin-on-ground: U15.48/VDD looks like a supply pin but is tied to ground net GND"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "biere__supply_to_ground__14",
+      "bug": "supply_to_ground",
+      "detail": "supply pin U9.8/V+ moved from +12V to GND",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "supply-pin-on-ground: U9.8/V+ looks like a supply pin but is tied to ground net GND"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "jp8_voice__supply_to_ground__15",
+      "bug": "supply_to_ground",
+      "detail": "supply pin IC19.8/V+ moved from +15v to gnd",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 2,
+      "unrelated_new": 0,
+      "matched": [
+        "supply-pin-on-ground: IC19.8/V+ looks like a supply pin but is tied to ground net gnd",
+        "thin-decoupling: +15v feeds 16 ICs (IC13, IC16, IC17, IC21, IC23, IC24, IC29, IC30, IC33, IC35, IC37, IC38, IC40, IC5, IC6, IC7) but has only 5 capacitor(s) to ground (C13, C14, C27, C39, C42); expect at least one per IC"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "carrier__supply_to_ground__16",
+      "bug": "supply_to_ground",
+      "detail": "supply pin U403.12/VCC moved from +1V8 to GND_LOGIC",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "supply-pin-on-ground: U403.12/VCC looks like a supply pin but is tied to ground net GND_LOGIC"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "aprs_micronode__supply_to_ground__17",
+      "bug": "supply_to_ground",
+      "detail": "supply pin U3.1/Vcc moved from VCC to GND",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "supply-pin-on-ground: U3.1/Vcc looks like a supply pin but is tied to ground net GND"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "rp2040_dev__supply_to_ground__18",
+      "bug": "supply_to_ground",
+      "detail": "supply pin U3.8/VCC moved from +3.3V to GND",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "supply-pin-on-ground: U3.8/VCC looks like a supply pin but is tied to ground net GND"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "plango__supply_to_ground__19",
+      "bug": "supply_to_ground",
+      "detail": "supply pin U4.2/3V3 moved from 3V3 to GND",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "supply-pin-on-ground: U4.2/3V3 looks like a supply pin but is tied to ground net GND"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "picodvi__supply_to_ground__20",
+      "bug": "supply_to_ground",
+      "detail": "supply pin U1.42/IOVDD moved from +3V3 to GND",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "supply-pin-on-ground: U1.42/IOVDD looks like a supply pin but is tied to ground net GND"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "morfeas_rpi_hat__supply_to_ground__21",
+      "bug": "supply_to_ground",
+      "detail": "supply pin U1.2/VCC moved from +3V3 to GND",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "supply-pin-on-ground: U1.2/VCC looks like a supply pin but is tied to ground net GND"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "multispeq_main__supply_to_ground__22",
+      "bug": "supply_to_ground",
+      "detail": "supply pin U15.3/VDD moved from +3.3V to GND",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "supply-pin-on-ground: U15.3/VDD looks like a supply pin but is tied to ground net GND"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "jp8_voice__supply_to_ground__23",
+      "bug": "supply_to_ground",
+      "detail": "supply pin IC14.16/VDD moved from +10v to gnd",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "supply-pin-on-ground: IC14.16/VDD looks like a supply pin but is tied to ground net gnd"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "picodvi__rail_typo__0",
+      "bug": "rail_typo",
+      "detail": "U2 supply pins moved from VBUS to misspelled rail VBUS_",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 2,
+      "unrelated_new": 0,
+      "matched": [
+        "missing-decoupling: No capacitor from VBUS_ to ground; IC(s) U2 have no decoupling on this rail",
+        "single-pin-rail: Supply net VBUS_ connects only to U2.1/IN; check for a misspelled power label"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "multispeq_main__rail_typo__1",
+      "bug": "rail_typo",
+      "detail": "U6 supply pins moved from +5V to misspelled rail +5V0",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 3,
+      "unrelated_new": 0,
+      "matched": [
+        "missing-decoupling: No capacitor from +5V0 to ground; IC(s) U6 have no decoupling on this rail",
+        "single-pin-rail: Supply net +5V0 connects only to U6.5/+; check for a misspelled power label",
+        "split-rail: Rails +5V, +5V0 all look like 5 V but are separate nets; if they should be the same supply, one side is not powered"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "biere__rail_typo__2",
+      "bug": "rail_typo",
+      "detail": "U9 supply pins moved from +12V to misspelled rail +12V0",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 3,
+      "unrelated_new": 0,
+      "matched": [
+        "missing-decoupling: No capacitor from +12V0 to ground; IC(s) U9 have no decoupling on this rail",
+        "single-pin-rail: Supply net +12V0 connects only to U9.8/V+; check for a misspelled power label",
+        "split-rail: Rails +12V, +12V0 all look like 12 V but are separate nets; if they should be the same supply, one side is not powered"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "plango__rail_typo__3",
+      "bug": "rail_typo",
+      "detail": "U2 supply pins moved from VIO to misspelled rail VIO_",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 2,
+      "unrelated_new": 0,
+      "matched": [
+        "missing-decoupling: No capacitor from VIO_ to ground; IC(s) U2 have no decoupling on this rail",
+        "single-pin-rail: Supply net VIO_ connects only to U2.3/VCCIO; check for a misspelled power label"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "aprs_micronode__rail_typo__4",
+      "bug": "rail_typo",
+      "detail": "U3 supply pins moved from VCC to misspelled rail VCC1",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 2,
+      "unrelated_new": 0,
+      "matched": [
+        "missing-decoupling: No capacitor from VCC1 to ground; IC(s) U3 have no decoupling on this rail",
+        "single-pin-rail: Supply net VCC1 connects only to U3.1/Vcc; check for a misspelled power label"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "rp2040_dev__rail_typo__5",
+      "bug": "rail_typo",
+      "detail": "U2 supply pins moved from +5V to misspelled rail +5V0",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 3,
+      "unrelated_new": 0,
+      "matched": [
+        "missing-decoupling: No capacitor from +5V0 to ground; IC(s) U2 have no decoupling on this rail",
+        "single-pin-rail: Supply net +5V0 connects only to U2.1/VIN; check for a misspelled power label",
+        "split-rail: Rails +5V, +5V0 all look like 5 V but are separate nets; if they should be the same supply, one side is not powered"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "ulp_lora__rail_typo__6",
+      "bug": "rail_typo",
+      "detail": "U3 supply pins moved from +3V3 to misspelled rail +3.3V",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 3,
+      "unrelated_new": 0,
+      "matched": [
+        "missing-decoupling: No capacitor from +3.3V to ground; IC(s) U3 have no decoupling on this rail",
+        "single-pin-rail: Supply net +3.3V connects only to U3.6/VFB; check for a misspelled power label",
+        "split-rail: Rails +3.3V, +3V3 all look like 3.3 V but are separate nets; if they should be the same supply, one side is not powered"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "morfeas_rpi_hat__rail_typo__7",
+      "bug": "rail_typo",
+      "detail": "U6 supply pins moved from +3V3 to misspelled rail +3.3V",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 3,
+      "unrelated_new": 0,
+      "matched": [
+        "missing-decoupling: No capacitor from +3.3V to ground; IC(s) U6 have no decoupling on this rail",
+        "single-pin-rail: Supply net +3.3V connects only to U6.10/VCC; check for a misspelled power label",
+        "split-rail: Rails +3.3V, +3V3 all look like 3.3 V but are separate nets; if they should be the same supply, one side is not powered"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "lora_motion_sensor__rail_typo__8",
+      "bug": "rail_typo",
+      "detail": "U1 supply pins moved from +5V to misspelled rail +5V0",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 3,
+      "unrelated_new": 0,
+      "matched": [
+        "missing-decoupling: No capacitor from +5V0 to ground; IC(s) U1 have no decoupling on this rail",
+        "single-pin-rail: Supply net +5V0 connects only to U1.2/Vin; check for a misspelled power label",
+        "split-rail: Rails +5V, +5V0 all look like 5 V but are separate nets; if they should be the same supply, one side is not powered"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "driveway_gate__rail_typo__9",
+      "bug": "rail_typo",
+      "detail": "U5 supply pins moved from +3V3 to misspelled rail +3.3V",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 3,
+      "unrelated_new": 0,
+      "matched": [
+        "missing-decoupling: No capacitor from +3.3V to ground; IC(s) U5 have no decoupling on this rail",
+        "single-pin-rail: Supply net +3.3V connects only to U5.4/VS; check for a misspelled power label",
+        "split-rail: Rails +3.3V, +3V3 all look like 3.3 V but are separate nets; if they should be the same supply, one side is not powered"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "carrier__rail_typo__10",
+      "bug": "rail_typo",
+      "detail": "U22 supply pins moved from +3V_Zynq to misspelled rail +3V_Zynq_",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 2,
+      "unrelated_new": 0,
+      "matched": [
+        "missing-decoupling: No capacitor from +3V_Zynq_ to ground; IC(s) U22 have no decoupling on this rail",
+        "single-pin-rail: Supply net +3V_Zynq_ connects only to U22.2/IN; check for a misspelled power label"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "jp8_voice__rail_typo__11",
+      "bug": "rail_typo",
+      "detail": "IC23 supply pins moved from +15v to misspelled rail +15v_",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 4,
+      "unrelated_new": 0,
+      "matched": [
+        "unconnected-power-pin: IC23 (4053) power pin(s) not connected: IC23.7/VEE, IC23.16/VDD",
+        "missing-decoupling: No capacitor from +15v_ to ground; IC(s) IC23 have no decoupling on this rail",
+        "undriven-supply: Supply pin(s) IC23.16/VDD on net +15v_ with nothing that could supply it"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "picodvi__rail_typo__12",
+      "bug": "rail_typo",
+      "detail": "U3 supply pins moved from +3V3 to misspelled rail +3.3V",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 3,
+      "unrelated_new": 0,
+      "matched": [
+        "missing-decoupling: No capacitor from +3.3V to ground; IC(s) U3 have no decoupling on this rail",
+        "single-pin-rail: Supply net +3.3V connects only to U3.8/VCC; check for a misspelled power label",
+        "split-rail: Rails +3.3V, +3V3 all look like 3.3 V but are separate nets; if they should be the same supply, one side is not powered"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "multispeq_main__rail_typo__13",
+      "bug": "rail_typo",
+      "detail": "U15 supply pins moved from +3.3V to misspelled rail +3V3",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 2,
+      "unrelated_new": 0,
+      "matched": [
+        "missing-decoupling: No capacitor from +3V3 to ground; IC(s) U15 have no decoupling on this rail",
+        "split-rail: Rails +3.3V, +3V3 all look like 3.3 V but are separate nets; if they should be the same supply, one side is not powered"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "biere__rail_typo__14",
+      "bug": "rail_typo",
+      "detail": "U2 supply pins moved from +3V3 to misspelled rail +3.3V",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 3,
+      "unrelated_new": 0,
+      "matched": [
+        "missing-decoupling: No capacitor from +3.3V to ground; IC(s) U2 have no decoupling on this rail",
+        "single-pin-rail: Supply net +3.3V connects only to U2.8/VCC; check for a misspelled power label",
+        "split-rail: Rails +3.3V, +3V3 all look like 3.3 V but are separate nets; if they should be the same supply, one side is not powered"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "plango__rail_typo__15",
+      "bug": "rail_typo",
+      "detail": "U4 supply pins moved from 3V3 to misspelled rail 3V3_",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 3,
+      "unrelated_new": 0,
+      "matched": [
+        "unconnected-power-pin: U4 (ESP32-WROOM) power pin(s) not connected: U4.2/3V3",
+        "missing-decoupling: No capacitor from 3V3_ to ground; IC(s) U4 have no decoupling on this rail",
+        "undriven-supply: Supply pin(s) U4.2/3V3 on net 3V3_ with nothing that could supply it"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "aprs_micronode__rail_typo__16",
+      "bug": "rail_typo",
+      "detail": "U4 supply pins moved from VCC to misspelled rail VCC1",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 2,
+      "unrelated_new": 0,
+      "matched": [
+        "missing-decoupling: No capacitor from VCC1 to ground; IC(s) U4 have no decoupling on this rail",
+        "single-pin-rail: Supply net VCC1 connects only to U4.8/VBAT; check for a misspelled power label"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "rp2040_dev__rail_typo__17",
+      "bug": "rail_typo",
+      "detail": "U3 supply pins moved from +3.3V to misspelled rail +3V3",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 3,
+      "unrelated_new": 0,
+      "matched": [
+        "missing-decoupling: No capacitor from +3V3 to ground; IC(s) U3 have no decoupling on this rail",
+        "single-pin-rail: Supply net +3V3 connects only to U3.8/VCC; check for a misspelled power label",
+        "split-rail: Rails +3.3V, +3V3 all look like 3.3 V but are separate nets; if they should be the same supply, one side is not powered"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "morfeas_rpi_hat__rail_typo__18",
+      "bug": "rail_typo",
+      "detail": "U4 supply pins moved from +3V3 to misspelled rail +3.3V",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 3,
+      "unrelated_new": 0,
+      "matched": [
+        "missing-decoupling: No capacitor from +3.3V to ground; IC(s) U4 have no decoupling on this rail",
+        "single-pin-rail: Supply net +3.3V connects only to U4.16/VCC; check for a misspelled power label",
+        "split-rail: Rails +3.3V, +3V3 all look like 3.3 V but are separate nets; if they should be the same supply, one side is not powered"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "driveway_gate__rail_typo__19",
+      "bug": "rail_typo",
+      "detail": "U3 supply pins moved from +3V3 to misspelled rail +3.3V",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 3,
+      "unrelated_new": 0,
+      "matched": [
+        "missing-decoupling: No capacitor from +3.3V to ground; IC(s) U3 have no decoupling on this rail",
+        "single-pin-rail: Supply net +3.3V connects only to U3.3/3.3v; check for a misspelled power label",
+        "split-rail: Rails +3.3V, +3V3 all look like 3.3 V but are separate nets; if they should be the same supply, one side is not powered"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "carrier__rail_typo__20",
+      "bug": "rail_typo",
+      "detail": "U1006 supply pins moved from +3V3_Zynq to misspelled rail +3V3_Zynq_",
+      "detected": true,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "missing-decoupling: No capacitor from +3V3_Zynq_ to ground; IC(s) U1006 have no decoupling on this rail"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "jp8_voice__rail_typo__21",
+      "bug": "rail_typo",
+      "detail": "IC16 supply pins moved from +15v to misspelled rail +15v_",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 4,
+      "unrelated_new": 0,
+      "matched": [
+        "unconnected-power-pin: IC16 (4053) power pin(s) not connected: IC16.7/VEE, IC16.16/VDD",
+        "missing-decoupling: No capacitor from +15v_ to ground; IC(s) IC16 have no decoupling on this rail",
+        "undriven-supply: Supply pin(s) IC16.16/VDD on net +15v_ with nothing that could supply it"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "multispeq_main__rail_typo__22",
+      "bug": "rail_typo",
+      "detail": "U13 supply pins moved from /Ham-Det/+30V to misspelled rail /Ham-Det/+30V_",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 3,
+      "unrelated_new": 0,
+      "matched": [
+        "unconnected-power-pin: U13 (AD820) power pin(s) not connected: U13.7/V+",
+        "missing-decoupling: No capacitor from /Ham-Det/+30V_ to ground; IC(s) U13 have no decoupling on this rail",
+        "undriven-supply: Supply pin(s) U13.7/V+ on net /Ham-Det/+30V_ with nothing that could supply it"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "rp2040_dev__rail_typo__23",
+      "bug": "rail_typo",
+      "detail": "U5 supply pins moved from +3.3V to misspelled rail +3V3",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 3,
+      "unrelated_new": 0,
+      "matched": [
+        "missing-decoupling: No capacitor from +3V3 to ground; IC(s) U5 have no decoupling on this rail",
+        "single-pin-rail: Supply net +3V3 connects only to U5.5/VCC; check for a misspelled power label",
+        "split-rail: Rails +3.3V, +3V3 all look like 3.3 V but are separate nets; if they should be the same supply, one side is not powered"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "picodvi__remove_pullup__0",
+      "bug": "remove_pullup",
+      "detail": "removed pull-up R2 (/FLASH_~CS~ to +3V3)",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "morfeas_rpi_hat__remove_pullup__1",
+      "bug": "remove_pullup",
+      "detail": "removed pull-up R13 (SCL to +3V3)",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "i2c-missing-pullup: I2C line SCL has no pull-up resistor to a supply"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "rp2040_dev__remove_pullup__2",
+      "bug": "remove_pullup",
+      "detail": "removed pull-up R30 (/HDMI_SCL to +5V)",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "i2c-missing-pullup: I2C line /HDMI_SCL has no pull-up resistor to a supply"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "jp8_voice__remove_pullup__3",
+      "bug": "remove_pullup",
+      "detail": "removed pull-up R211 (Net-(IC38-Pad3) to +15v)",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "power_electronics_ii__remove_pullup__4",
+      "bug": "remove_pullup",
+      "detail": "removed pull-up R19 (Net-(D7-Pad1) to Vbat)",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "carrier__remove_pullup__5",
+      "bug": "remove_pullup",
+      "detail": "removed pull-up R313 (/Mezz1_PS_I2C_SDA to +3V3_Zynq)",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 3,
+      "unrelated_new": 0,
+      "matched": [
+        "i2c-missing-pullup: I2C line /Mezz1_PS_I2C_SDA has no pull-up resistor to a supply",
+        "i2c-missing-pullup: I2C line /PWR_MON_SDA has no pull-up resistor to a supply",
+        "open-drain-no-pullup: Open-drain/collector output(s) U217.7/SDA, U218.7/SDA, U401.21/SDA on /PWR_MON_SDA have no pull-up resistor"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "lora_motion_sensor__remove_pullup__6",
+      "bug": "remove_pullup",
+      "detail": "removed pull-up R5 (rst to VCC)",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "biere__remove_pullup__7",
+      "bug": "remove_pullup",
+      "detail": "removed pull-up R21 (Net-(D7-Pad1) to +12V)",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "multispeq_main__remove_pullup__8",
+      "bug": "remove_pullup",
+      "detail": "removed pull-up R6 (~3.3V_ON to +3.3V)",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "gate-floating-at-reset: Q2 control pin Q2.1/G on ~3.3V_ON has no pull resistor: it floats at power-on while the driving I/O is high-Z"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "ulp_lora__remove_pullup__9",
+      "bug": "remove_pullup",
+      "detail": "removed pull-up R1 (/6 to +3V3)",
+      "detected": true,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "floating-signal-input: U1.5/NSS on /6 floats at power-on (I/O high-Z, J4 open/unplugged): no driver and no pull resistor"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "pixie__remove_pullup__10",
+      "bug": "remove_pullup",
+      "detail": "removed pull-up R10 (/BIAS to +3V3)",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "plango__remove_pullup__11",
+      "bug": "remove_pullup",
+      "detail": "removed pull-up R6 (SDA-Master-3V3 to 3V3)",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "i2c-missing-pullup: I2C line SDA-Master-3V3 has no pull-up resistor to a supply"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "f7_flightcontroller__remove_pullup__12",
+      "bug": "remove_pullup",
+      "detail": "removed pull-up R7 (/USB_D+ to +3V3)",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "driveway_gate__remove_pullup__13",
+      "bug": "remove_pullup",
+      "detail": "removed pull-up R3 (/scl to +3V3)",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "i2c-missing-pullup: I2C line /scl has no pull-up resistor to a supply"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "aprs_micronode__remove_pullup__14",
+      "bug": "remove_pullup",
+      "detail": "removed pull-up R3 (Net-(R3-Pad2) to VCC)",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "picodvi__remove_pullup__15",
+      "bug": "remove_pullup",
+      "detail": "removed pull-up R7 (/uC_DVI_CEC to +3V3)",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "morfeas_rpi_hat__remove_pullup__16",
+      "bug": "remove_pullup",
+      "detail": "removed pull-up R12 (SDA to +3V3)",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "i2c-missing-pullup: I2C line SDA has no pull-up resistor to a supply"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "rp2040_dev__remove_pullup__17",
+      "bug": "remove_pullup",
+      "detail": "removed pull-up R2 (/QSPI_CS to +3.3V)",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "jp8_voice__remove_pullup__18",
+      "bug": "remove_pullup",
+      "detail": "removed pull-up R19 (/vco1/sync_in to +13v)",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "carrier__remove_pullup__19",
+      "bug": "remove_pullup",
+      "detail": "removed pull-up R83 (Net-(R83-Pad1) to +3V3_STBY)",
+      "detected": true,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "floating-input: U20 (LTC6902) input pin(s) left floating (no net, no no-connect flag): U20.10/SET"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "lora_motion_sensor__remove_pullup__20",
+      "bug": "remove_pullup",
+      "detail": "removed pull-up R1 (/chrg_lvl to VCC)",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "biere__remove_pullup__21",
+      "bug": "remove_pullup",
+      "detail": "removed pull-up R9 (/RST to +3V3)",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "multispeq_main__remove_pullup__22",
+      "bug": "remove_pullup",
+      "detail": "removed pull-up R56 (Net-(C20-Pad2) to /Ham-Det/+30V)",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "ulp_lora__remove_pullup__23",
+      "bug": "remove_pullup",
+      "detail": "removed pull-up R4 (/RST to +3V3)",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "carrier__pullup_to_ground__0",
+      "bug": "pullup_to_ground",
+      "detail": "pull-up R615 on /ZYNQ_PS_RST re-tied from +3V3_Zynq to GND_LOGIC (now a pull-down)",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "rp2040_dev__pullup_to_ground__1",
+      "bug": "pullup_to_ground",
+      "detail": "pull-up R9 on /RESET re-tied from +3.3V to GND (now a pull-down)",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "active-low-asserted: Active-low input U6.26/RUN idles at 0.00 V via 5.6 k\u03a9 on /RESET at power-on (I/O high-Z, J4 open/unplugged): held permanently asserted"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "lora_motion_sensor__pullup_to_ground__2",
+      "bug": "pullup_to_ground",
+      "detail": "pull-up R5 on rst re-tied from VCC to GND (now a pull-down)",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "multispeq_main__pullup_to_ground__3",
+      "bug": "pullup_to_ground",
+      "detail": "pull-up R6 on ~3.3V_ON re-tied from +3.3V to GND (now a pull-down)",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 2,
+      "unrelated_new": 0,
+      "matched": [
+        "active-low-asserted: Active-low input U15.1/PTE0 idles at 0.00 V via 130 k\u03a9 on ~3.3V_ON: held permanently asserted",
+        "gate-asserted-at-reset: Q2 control Q2.1/G on active-low net ~3.3V_ON idles at 0.00 V via 130 k\u03a9 at power-on: the switch is enabled before firmware runs"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "biere__pullup_to_ground__4",
+      "bug": "pullup_to_ground",
+      "detail": "pull-up R9 on /RST re-tied from +3V3 to GND (now a pull-down)",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "picodvi__pullup_to_ground__5",
+      "bug": "pullup_to_ground",
+      "detail": "pull-up R2 on /FLASH_~CS~ re-tied from +3V3 to GND (now a pull-down)",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "jp8_voice__pullup_to_ground__6",
+      "bug": "pullup_to_ground",
+      "detail": "pull-up R27 on Net-(C16-Pad2) re-tied from +15v to gnd (now a pull-down)",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "ulp_lora__pullup_to_ground__7",
+      "bug": "pullup_to_ground",
+      "detail": "pull-up R1 on /6 re-tied from +3V3 to GND (now a pull-down)",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "active-low-asserted: Active-low input U1.5/NSS idles at 0.00 V via 10 k\u03a9 on /6 at power-on (I/O high-Z, J4 open/unplugged): held permanently asserted"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "plango__pullup_to_ground__8",
+      "bug": "pullup_to_ground",
+      "detail": "pull-up R5 on EN re-tied from 3V3 to GND (now a pull-down)",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 3,
+      "unrelated_new": 0,
+      "matched": [
+        "active-low-asserted: Active-low input U3.0/RST idles at 0.00 V via 10 k\u03a9 on EN: held permanently asserted",
+        "part-strap: U4.3/EN (ESP32-WROOM): EN low holds the chip in reset; use RC pull-up; pin idles low (0.00 V via 10 k\u03a9)",
+        "reset-floating: Reset input(s) U3.0/RST on EN have no pull-up and no driver"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "carrier__pullup_to_ground__9",
+      "bug": "pullup_to_ground",
+      "detail": "pull-up R611 on /Mezz1_PS_RST re-tied from +3V3_STBY to GND_LOGIC (now a pull-down)",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "active-low-asserted: Active-low input U600.3/IO_(GTS0) idles at 0.00 V via 10 k\u03a9 on /Mezz1_PS_RST at power-on (I/O high-Z, J15 open/unplugged): held permanently asserted"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "rp2040_dev__pullup_to_ground__10",
+      "bug": "pullup_to_ground",
+      "detail": "pull-up R2 on /QSPI_CS re-tied from +3.3V to GND (now a pull-down)",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "active-low-asserted: Active-low input U3.1/~{CS} idles at 0.00 V via 5.6 k\u03a9 on /QSPI_CS at power-on (I/O high-Z): held permanently asserted"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "multispeq_main__pullup_to_ground__11",
+      "bug": "pullup_to_ground",
+      "detail": "pull-up R3 on ~Bat_meas re-tied from Vbatt to GND (now a pull-down)",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 2,
+      "unrelated_new": 0,
+      "matched": [
+        "active-low-asserted: Active-low input U15.26/PTA4 idles at 0.00 V via 130 k\u03a9 on ~Bat_meas: held permanently asserted",
+        "gate-asserted-at-reset: Q1 control Q1.1/G on active-low net ~Bat_meas idles at 0.00 V via 130 k\u03a9 at power-on: the switch is enabled before firmware runs"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "picodvi__pullup_to_ground__12",
+      "bug": "pullup_to_ground",
+      "detail": "pull-up R1 on /RUN_~RST~ re-tied from +3V3 to GND (now a pull-down)",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "jp8_voice__pullup_to_ground__13",
+      "bug": "pullup_to_ground",
+      "detail": "pull-up R71 on /sync/out re-tied from +13v to gnd (now a pull-down)",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "ulp_lora__pullup_to_ground__14",
+      "bug": "pullup_to_ground",
+      "detail": "pull-up R4 on /RST re-tied from +3V3 to GND (now a pull-down)",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "carrier__pullup_to_ground__15",
+      "bug": "pullup_to_ground",
+      "detail": "pull-up R99 on /IPMC_I2C_RST re-tied from +3V3_STBY to GND_LOGIC (now a pull-down)",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "rp2040_dev__pullup_to_ground__16",
+      "bug": "pullup_to_ground",
+      "detail": "pull-up R66 on /EPHY_RST re-tied from +3.3V to GND (now a pull-down)",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 2,
+      "unrelated_new": 0,
+      "matched": [
+        "active-low-asserted: Active-low input U9.15/~{RST} idles at 0.00 V via 5.6 k\u03a9 on /EPHY_RST: held permanently asserted",
+        "reset-floating: Reset input(s) U9.15/~{RST} on /EPHY_RST have no pull-up and no driver"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "jp8_voice__pullup_to_ground__17",
+      "bug": "pullup_to_ground",
+      "detail": "pull-up R19 on /vco1/sync_in re-tied from +13v to gnd (now a pull-down)",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "carrier__pullup_to_ground__18",
+      "bug": "pullup_to_ground",
+      "detail": "pull-up R1016 on /HQ_REC_OUT_DIS re-tied from +1V8 to GND_LOGIC (now a pull-down)",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "carrier__pullup_to_ground__19",
+      "bug": "pullup_to_ground",
+      "detail": "pull-up R405 on /Legacy TTC/TTS/U402_N re-tied from +1V8 to GND_LOGIC (now a pull-down)",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "active-low-asserted: Active-low input U403.10/Q_N idles at 0.00 V via 49.9 \u03a9 on /Legacy TTC/TTS/U402_N: held permanently asserted; also U402"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "carrier__pullup_to_ground__20",
+      "bug": "pullup_to_ground",
+      "detail": "pull-up R616 on /Mezz2_PS_RST re-tied from +3V3_STBY to GND_LOGIC (now a pull-down)",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "active-low-asserted: Active-low input U600.71/IO idles at 0.00 V via 10 k\u03a9 on /Mezz2_PS_RST at power-on (I/O high-Z, J2 open/unplugged): held permanently asserted"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "carrier__pullup_to_ground__21",
+      "bug": "pullup_to_ground",
+      "detail": "pull-up R304 on /local power/SENSE_1V8Z_N re-tied from +1V8_Zynq to GND_LOGIC (now a pull-down)",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "active-low-asserted: Active-low input U218.11/IN_1_N idles at 0.00 V via 5 \u03a9 on /local power/SENSE_1V8Z_N: held permanently asserted"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "carrier__pullup_to_ground__22",
+      "bug": "pullup_to_ground",
+      "detail": "pull-up R301 on /local power/SENSE_3V3Z_N re-tied from +3V3_Zynq to GND_LOGIC (now a pull-down)",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "active-low-asserted: Active-low input U218.14/IN_2_N idles at 0.00 V via 5 \u03a9 on /local power/SENSE_3V3Z_N: held permanently asserted"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "carrier__pullup_to_ground__23",
+      "bug": "pullup_to_ground",
+      "detail": "pull-up R298 on /local power/SENSE_1V8_N re-tied from +1V8 to GND_LOGIC (now a pull-down)",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "active-low-asserted: Active-low input U217.11/IN_1_N idles at 0.00 V via 5 \u03a9 on /local power/SENSE_1V8_N: held permanently asserted"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "driveway_gate__pullup_wrong_rail__0",
+      "bug": "pullup_wrong_rail",
+      "detail": "pull-up R3 on /scl moved from +3V3 to higher rail +12V",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 3,
+      "unrelated_new": 0,
+      "matched": [
+        "bias-overvoltage: U2.a5/scl idles at 12.00 V via 3.3 k\u03a9 on /scl, above its 3.6 V limit (U2 supply pin at 3.3 V (solved) + 0.3 V)",
+        "bias-overvoltage: U4.5/SCL idles at 12.00 V via 3.3 k\u03a9 on /scl, above its 3.6 V limit (U4 I/O rail 3.3 V + 0.3 V (inferred from supply pins))",
+        "bias-overvoltage: U5.5/SCL idles at 12.00 V via 3.3 k\u03a9 on /scl, above its 3.6 V limit (U5 I/O rail 3.3 V + 0.3 V (inferred from supply pins))"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "morfeas_rpi_hat__pullup_wrong_rail__1",
+      "bug": "pullup_wrong_rail",
+      "detail": "pull-up R13 on SCL moved from +3V3 to higher rail +24V",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 4,
+      "unrelated_new": 0,
+      "matched": [
+        "bias-overvoltage: U1.16/SCL idles at 24.00 V via 1 k\u03a9 on SCL, above its 3.6 V limit (U1 I/O rail 3.3 V + 0.3 V (inferred from supply pins))",
+        "bias-overvoltage: U5.1/SCL idles at 24.00 V via 1 k\u03a9 on SCL, above its 3.6 V limit (U5 I/O rail 3.3 V + 0.3 V (inferred from supply pins))",
+        "bias-overvoltage: U6.6/SCL idles at 24.00 V via 1 k\u03a9 on SCL, above its 3.6 V limit (U6 I/O rail 3.3 V + 0.3 V (inferred from supply pins))"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "biere__pullup_wrong_rail__2",
+      "bug": "pullup_wrong_rail",
+      "detail": "pull-up R58 on /SW_P3 moved from +3V3 to higher rail +12V",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "multispeq_main__pullup_wrong_rail__3",
+      "bug": "pullup_wrong_rail",
+      "detail": "pull-up R8 on /BMS/Vusb moved from 5V_USB_meas to higher rail /Ham-Det/+45V",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "jp8_voice__pullup_wrong_rail__4",
+      "bug": "pullup_wrong_rail",
+      "detail": "pull-up R19 on /vco1/sync_in moved from +13v to higher rail +15v",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "f7_flightcontroller__pullup_wrong_rail__5",
+      "bug": "pullup_wrong_rail",
+      "detail": "pull-up R7 on /USB_D+ moved from +3V3 to higher rail +5V",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "rp2040_dev__pullup_wrong_rail__6",
+      "bug": "pullup_wrong_rail",
+      "detail": "pull-up R40 on /MODE1 moved from +3.3V to higher rail +5V",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 2,
+      "unrelated_new": 0,
+      "matched": [
+        "bias-overvoltage: U6.16/GPIO13 idles at 5.00 V via 5.62 k\u03a9 on /RX1, above its 3.6 V limit (U6 I/O rail 3.3 V + 0.3 V (inferred from supply pins))",
+        "bias-overvoltage: U9.7/RXD1/MODE1 idles at 5.00 V via 5.6 k\u03a9 on /MODE1, above its 3.6 V limit (U9 I/O rail 3.3 V + 0.3 V (inferred from supply pins))"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "carrier__pullup_wrong_rail__7",
+      "bug": "pullup_wrong_rail",
+      "detail": "pull-up R39 on /SENSE_Zynq_SDA moved from +3V3_Zynq to higher rail +12V",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "bias-overvoltage: U25.11/SDA3 idles at 12.00 V via 4.7 k\u03a9 on /SENSE_Zynq_SDA, above its 3.6 V limit (U25 I/O rail 3.3 V + 0.3 V (inferred from supply pins))"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "pixie__pullup_wrong_rail__8",
+      "bug": "pullup_wrong_rail",
+      "detail": "pull-up R8 on /LIGHT1 moved from +3V3 to higher rail +5V",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "driveway_gate__pullup_wrong_rail__9",
+      "bug": "pullup_wrong_rail",
+      "detail": "pull-up R4 on /sda moved from +3V3 to higher rail +12V",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 3,
+      "unrelated_new": 0,
+      "matched": [
+        "bias-overvoltage: U2.a4/sda idles at 12.00 V via 3.3 k\u03a9 on /sda, above its 3.6 V limit (U2 supply pin at 3.3 V (solved) + 0.3 V)",
+        "bias-overvoltage: U4.6/SDA idles at 12.00 V via 3.3 k\u03a9 on /sda, above its 3.6 V limit (U4 I/O rail 3.3 V + 0.3 V (inferred from supply pins))",
+        "bias-overvoltage: U5.6/SDA idles at 12.00 V via 3.3 k\u03a9 on /sda, above its 3.6 V limit (U5 I/O rail 3.3 V + 0.3 V (inferred from supply pins))"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "morfeas_rpi_hat__pullup_wrong_rail__10",
+      "bug": "pullup_wrong_rail",
+      "detail": "pull-up R12 on SDA moved from +3V3 to higher rail +24V",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 4,
+      "unrelated_new": 0,
+      "matched": [
+        "bias-overvoltage: U1.15/SDA idles at 24.00 V via 1 k\u03a9 on SDA, above its 3.6 V limit (U1 I/O rail 3.3 V + 0.3 V (inferred from supply pins))",
+        "bias-overvoltage: U5.3/SDA idles at 24.00 V via 1 k\u03a9 on SDA, above its 3.6 V limit (U5 I/O rail 3.3 V + 0.3 V (inferred from supply pins))",
+        "bias-overvoltage: U6.7/SDA idles at 24.00 V via 1 k\u03a9 on SDA, above its 3.6 V limit (U6 I/O rail 3.3 V + 0.3 V (inferred from supply pins))"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "biere__pullup_wrong_rail__11",
+      "bug": "pullup_wrong_rail",
+      "detail": "pull-up R56 on /SW_P1 moved from +3V3 to higher rail +12V",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "multispeq_main__pullup_wrong_rail__12",
+      "bug": "pullup_wrong_rail",
+      "detail": "pull-up R36 on Net-(C11-Pad2) moved from /Ham-Det/+30V to higher rail /Ham-Det/+45V",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "jp8_voice__pullup_wrong_rail__13",
+      "bug": "pullup_wrong_rail",
+      "detail": "pull-up R71 on /sync/out moved from +13v to higher rail +15v",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "f7_flightcontroller__pullup_wrong_rail__14",
+      "bug": "pullup_wrong_rail",
+      "detail": "pull-up R2 on /SD_CS moved from +3V3 to higher rail +5V",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "rp2040_dev__pullup_wrong_rail__15",
+      "bug": "pullup_wrong_rail",
+      "detail": "pull-up R4 on /I2C1_SCL moved from +3.3V to higher rail +5V",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 2,
+      "unrelated_new": 0,
+      "matched": [
+        "bias-overvoltage: U4.14/SCL/SCLK idles at 5.00 V via 2.7 k\u03a9 on /I2C1_SCL, above its 3.6 V limit (U4 I/O rail 3.3 V + 0.3 V (inferred from supply pins))",
+        "bias-overvoltage: U6.14/GPIO11 idles at 5.00 V via 2.7 k\u03a9 on /I2C1_SCL, above its 3.6 V limit (U6 I/O rail 3.3 V + 0.3 V (inferred from supply pins))"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "carrier__pullup_wrong_rail__16",
+      "bug": "pullup_wrong_rail",
+      "detail": "pull-up R83 on Net-(R83-Pad1) moved from +3V3_STBY to higher rail +12V",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "bias-overvoltage: U20.10/SET idles at 12.00 V via 44.4 k\u03a9 on Net-(R83-Pad1), above its 3.6 V limit (U20 I/O rail 3.3 V + 0.3 V (inferred from supply pins))"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "pixie__pullup_wrong_rail__17",
+      "bug": "pullup_wrong_rail",
+      "detail": "pull-up R14 on /LIGHT2 moved from +3V3 to higher rail +5V",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "biere__pullup_wrong_rail__18",
+      "bug": "pullup_wrong_rail",
+      "detail": "pull-up R59 on /SW_P4 moved from +3V3 to higher rail +12V",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "multispeq_main__pullup_wrong_rail__19",
+      "bug": "pullup_wrong_rail",
+      "detail": "pull-up R26 on LED_Drive moved from +5V to higher rail /Ham-Det/+45V",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 2,
+      "unrelated_new": 1,
+      "matched": [
+        "bias-overvoltage: U17.1 idles at 40.39 V via 135 \u03a9 on Net-(R92-Pad2), above its 5.3 V limit (U17 I/O rail 5 V + 0.3 V (inferred from supply pins))"
+      ],
+      "unmatched": [
+        "bias-overvoltage: U15.63/PTD6 idles at 9.70 V via 248 \u03a9 on voltage_sample, above its 3.6 V limit (U15 I/O rail 3.3 V + 0.3 V (inferred from supply pins))"
+      ]
+    },
+    {
+      "id": "f7_flightcontroller__pullup_wrong_rail__20",
+      "bug": "pullup_wrong_rail",
+      "detail": "pull-up R12 on /BARO_SCL moved from +3V3 to higher rail +5V",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "rp2040_dev__pullup_wrong_rail__21",
+      "bug": "pullup_wrong_rail",
+      "detail": "pull-up R41 on /MODE0 moved from +3.3V to higher rail +5V",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 2,
+      "unrelated_new": 0,
+      "matched": [
+        "bias-overvoltage: U6.15/GPIO12 idles at 5.00 V via 5.62 k\u03a9 on /RX0, above its 3.6 V limit (U6 I/O rail 3.3 V + 0.3 V (inferred from supply pins))",
+        "bias-overvoltage: U9.8/RXD0/MODE0 idles at 5.00 V via 5.6 k\u03a9 on /MODE0, above its 3.6 V limit (U9 I/O rail 3.3 V + 0.3 V (inferred from supply pins))"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "carrier__pullup_wrong_rail__22",
+      "bug": "pullup_wrong_rail",
+      "detail": "pull-up R27 on /ZYNQ_BOOT_MODE0 moved from +3V3_STBY to higher rail +12V",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "bias-overvoltage: U6.4/A2 idles at 12.00 V via 4.7 k\u03a9 on /ZYNQ_BOOT_MODE0, above its 3.6 V limit (U6 I/O rail 3.3 V + 0.3 V (inferred from supply pins))"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "pixie__pullup_wrong_rail__23",
+      "bug": "pullup_wrong_rail",
+      "detail": "pull-up R10 on /BIAS moved from +3V3 to higher rail +5V",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "multispeq_main__cap_undervoltage__0",
+      "bug": "cap_undervoltage",
+      "detail": "C2 voltage rating set to 2.5 V on +3.3V_SW",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "cap-overvoltage: C2 (10u 2.5V) rated 2.5 V sits on +3.3V_SW (3.3 V)"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "pixie__cap_undervoltage__1",
+      "bug": "cap_undervoltage",
+      "detail": "C1 voltage rating set to 4 V on +5V",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "cap-overvoltage: C1 (100n 4V) rated 4 V sits on +5V (5 V)"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "carrier__cap_undervoltage__2",
+      "bug": "cap_undervoltage",
+      "detail": "C435 voltage rating set to 2.5 V on +3V3_Zynq",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "cap-overvoltage: C435 (1uF 2.5V) rated 2.5 V sits on +3V3_Zynq (3.3 V)"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "ulp_lora__cap_undervoltage__3",
+      "bug": "cap_undervoltage",
+      "detail": "C7 voltage rating set to 2.5 V on +3V3",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "cap-overvoltage: C7 (0.1uF 2.5V) rated 2.5 V sits on +3V3 (3.3 V)"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "rp2040_dev__cap_undervoltage__4",
+      "bug": "cap_undervoltage",
+      "detail": "C33 voltage rating set to 2.5 V on +3.3V",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "cap-overvoltage: C33 (C0603/0.1uF 2.5V) rated 2.5 V sits on +3.3V (3.3 V)"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "driveway_gate__cap_undervoltage__5",
+      "bug": "cap_undervoltage",
+      "detail": "C3 voltage rating set to 2.5 V on +3V3",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "cap-overvoltage: C3 (0.1uf 2.5V) rated 2.5 V sits on +3V3 (3.3 V)"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "f7_flightcontroller__cap_undervoltage__6",
+      "bug": "cap_undervoltage",
+      "detail": "C12 voltage rating set to 2.5 V on +3V3",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "cap-overvoltage: C12 (100nF 2.5V) rated 2.5 V sits on +3V3 (3.3 V)"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "picodvi__cap_undervoltage__7",
+      "bug": "cap_undervoltage",
+      "detail": "C22 voltage rating set to 2.5 V on +3V3",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "cap-overvoltage: C22 (1u 2.5V) rated 2.5 V sits on +3V3 (3.3 V)"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "morfeas_rpi_hat__cap_undervoltage__8",
+      "bug": "cap_undervoltage",
+      "detail": "C3 voltage rating set to 4 V on +5V",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "cap-overvoltage: C3 (10uf 4V) rated 4 V sits on +5V (5 V)"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "biere__cap_undervoltage__9",
+      "bug": "cap_undervoltage",
+      "detail": "C9 voltage rating set to 2.5 V on +3V3",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "cap-overvoltage: C9 (100n 2.5V) rated 2.5 V sits on +3V3 (3.3 V)"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "plango__cap_undervoltage__10",
+      "bug": "cap_undervoltage",
+      "detail": "C1 voltage rating set to 4 V on 5V",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "cap-overvoltage: C1 (CAP-US1206 4V) rated 4 V sits on 5V (5 V)"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "jp8_voice__cap_undervoltage__11",
+      "bug": "cap_undervoltage",
+      "detail": "C9 voltage rating set to 7.8 V on -13v",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "cap-overvoltage: C9 (.1u 7.8V) rated 7.8 V sits on -13v (13 V)"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "lora_motion_sensor__cap_undervoltage__12",
+      "bug": "cap_undervoltage",
+      "detail": "C5 voltage rating set to 4 V on +5V",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "cap-overvoltage: C5 (10uf 4V) rated 4 V sits on +5V (5 V)"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "power_electronics_ii__cap_undervoltage__13",
+      "bug": "cap_undervoltage",
+      "detail": "C15 voltage rating set to 4 V on 5V",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "cap-overvoltage: C15 (22uF 4V) rated 4 V sits on 5V (5 V)"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "multispeq_main__cap_undervoltage__14",
+      "bug": "cap_undervoltage",
+      "detail": "C28 voltage rating set to 2.5 V on +3.3V_SW",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "cap-overvoltage: C28 (10u 2.5V) rated 2.5 V sits on +3.3V_SW (3.3 V)"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "pixie__cap_undervoltage__15",
+      "bug": "cap_undervoltage",
+      "detail": "C10 voltage rating set to 4 V on +5V",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "cap-overvoltage: C10 (1500u 4V) rated 4 V sits on +5V (5 V)"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "carrier__cap_undervoltage__16",
+      "bug": "cap_undervoltage",
+      "detail": "C1041 voltage rating set to 2.5 V on +3V3_Zynq",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "cap-overvoltage: C1041 (0.01uF 2.5V) rated 2.5 V sits on +3V3_Zynq (3.3 V)"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "ulp_lora__cap_undervoltage__17",
+      "bug": "cap_undervoltage",
+      "detail": "C2 voltage rating set to 2.5 V on +3V3",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "cap-overvoltage: C2 (22uF 2.5V) rated 2.5 V sits on +3V3 (3.3 V)"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "rp2040_dev__cap_undervoltage__18",
+      "bug": "cap_undervoltage",
+      "detail": "C12 voltage rating set to 4 V on +5V",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "cap-overvoltage: C12 (CP/220uH 4V) rated 4 V sits on +5V (5 V)"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "driveway_gate__cap_undervoltage__19",
+      "bug": "cap_undervoltage",
+      "detail": "C6 voltage rating set to 2.5 V on +3V3",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "cap-overvoltage: C6 (0.1uf 2.5V) rated 2.5 V sits on +3V3 (3.3 V)"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "f7_flightcontroller__cap_undervoltage__20",
+      "bug": "cap_undervoltage",
+      "detail": "C16 voltage rating set to 2.5 V on +3V3",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "cap-overvoltage: C16 (100nF 2.5V) rated 2.5 V sits on +3V3 (3.3 V)"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "picodvi__cap_undervoltage__21",
+      "bug": "cap_undervoltage",
+      "detail": "C13 voltage rating set to 2.5 V on +3V3",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "cap-overvoltage: C13 (100n 2.5V) rated 2.5 V sits on +3V3 (3.3 V)"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "morfeas_rpi_hat__cap_undervoltage__22",
+      "bug": "cap_undervoltage",
+      "detail": "C13 voltage rating set to 2.5 V on +3V3",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "cap-overvoltage: C13 (100nf 2.5V) rated 2.5 V sits on +3V3 (3.3 V)"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "biere__cap_undervoltage__23",
+      "bug": "cap_undervoltage",
+      "detail": "C18 voltage rating set to 2.5 V on +3V3",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "cap-overvoltage: C18 (100u 2.5V) rated 2.5 V sits on +3V3 (3.3 V)"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "carrier__short_led_resistor__0",
+      "bug": "short_led_resistor",
+      "detail": "series resistor R246 of LED D203 replaced by a wire (Net-(D203-Pad1) merged into /Ethernet switch/LED_2)",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "led-no-current-limit: LED D203 sits between /Ethernet switch/LED_2 and GND_LOGIC with no series resistor or current driver: current is limited only by the driving pin"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "biere__short_led_resistor__1",
+      "bug": "short_led_resistor",
+      "detail": "series resistor R53 of LED D15 replaced by a wire (Net-(D15-Pad2) merged into /LED_WIFI)",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "led-no-current-limit: LED D15 sits between GND and /LED_WIFI with no series resistor or current driver: current is limited only by the driving pin"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "power_electronics_ii__short_led_resistor__2",
+      "bug": "short_led_resistor",
+      "detail": "series resistor R15 of LED D5 replaced by a wire (Net-(D5-Pad1) merged into Net-(R15-Pad2))",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "led-no-current-limit: LED D5 sits between Net-(R15-Pad2) and Net-(C12-Pad1) with no series resistor or current driver: current is limited only by the driving pin"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "f7_flightcontroller__short_led_resistor__3",
+      "bug": "short_led_resistor",
+      "detail": "series resistor R14 of LED D1 replaced by a wire (Net-(D1-Pad2) merged into +3.3V_Sensors)",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "led-no-current-limit: LED D1 sits between GND and +3.3V_Sensors with no series resistor or current driver: current is limited only by the driving pin"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "aprs_micronode__short_led_resistor__4",
+      "bug": "short_led_resistor",
+      "detail": "series resistor R8 of LED D4 replaced by a wire (Net-(D4-Pad2) merged into /led2)",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "led-no-current-limit: LED D4 sits between GND and /led2 with no series resistor or current driver: current is limited only by the driving pin"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "plango__short_led_resistor__5",
+      "bug": "short_led_resistor",
+      "detail": "series resistor R4 of LED M3 replaced by a wire (Net-(M3-Pad1) merged into VIO)",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "led-no-current-limit: LED M3 sits between VIO and TXLED with no series resistor or current driver: current is limited only by the driving pin"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "carrier__short_led_resistor__6",
+      "bug": "short_led_resistor",
+      "detail": "series resistor R245 of LED D202 replaced by a wire (Net-(D202-Pad1) merged into /Ethernet switch/LED_1)",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "led-no-current-limit: LED D202 sits between /Ethernet switch/LED_1 and GND_LOGIC with no series resistor or current driver: current is limited only by the driving pin"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "power_electronics_ii__short_led_resistor__7",
+      "bug": "short_led_resistor",
+      "detail": "series resistor R14 of LED D4 replaced by a wire (Net-(D4-Pad1) merged into Net-(R14-Pad2))",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "led-no-current-limit: LED D4 sits between Net-(R14-Pad2) and Net-(C12-Pad1) with no series resistor or current driver: current is limited only by the driving pin"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "aprs_micronode__short_led_resistor__8",
+      "bug": "short_led_resistor",
+      "detail": "series resistor R7 of LED D3 replaced by a wire (Net-(D3-Pad2) merged into /led1)",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "led-no-current-limit: LED D3 sits between GND and /led1 with no series resistor or current driver: current is limited only by the driving pin"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "plango__short_led_resistor__9",
+      "bug": "short_led_resistor",
+      "detail": "series resistor R10 of LED M5 replaced by a wire (Net-(M5-Pad1) merged into CHG)",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "led-no-current-limit: LED M5 sits between CHG and GND with no series resistor or current driver: current is limited only by the driving pin"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "power_electronics_ii__short_led_resistor__10",
+      "bug": "short_led_resistor",
+      "detail": "series resistor R12 of LED D2 replaced by a wire (Net-(D2-Pad2) merged into GPIO2)",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "led-no-current-limit: LED D2 sits between GND and GPIO2 with no series resistor or current driver: current is limited only by the driving pin"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "aprs_micronode__short_led_resistor__11",
+      "bug": "short_led_resistor",
+      "detail": "series resistor R6 of LED D2 replaced by a wire (Net-(D2-Pad2) merged into /txled)",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "led-no-current-limit: LED D2 sits between GND and /txled with no series resistor or current driver: current is limited only by the driving pin"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "power_electronics_ii__short_led_resistor__12",
+      "bug": "short_led_resistor",
+      "detail": "series resistor R11 of LED D1 replaced by a wire (Net-(D1-Pad2) merged into GPIO1)",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "led-no-current-limit: LED D1 sits between GND and GPIO1 with no series resistor or current driver: current is limited only by the driving pin"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "aprs_micronode__short_led_resistor__13",
+      "bug": "short_led_resistor",
+      "detail": "series resistor R5 of LED D1 replaced by a wire (Net-(D1-Pad2) merged into /rxled)",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "led-no-current-limit: LED D1 sits between GND and /rxled with no series resistor or current driver: current is limited only by the driving pin"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "power_electronics_ii__short_led_resistor__14",
+      "bug": "short_led_resistor",
+      "detail": "series resistor R13 of LED D3 replaced by a wire (Net-(D3-Pad2) merged into GPIO3)",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "led-no-current-limit: LED D3 sits between GND and GPIO3 with no series resistor or current driver: current is limited only by the driving pin"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "rp2040_dev__remove_crystal_caps__0",
+      "bug": "remove_crystal_caps",
+      "detail": "removed crystal Y3 load capacitors C44, C46",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "crystal-no-load-caps: Crystal Y3 (25MHz) has no load capacitors to ground on Net-(U9-XTAL2) or Net-(U9-XTAL1{slash}CLKIN); frequency will be off unless the oscillator has internal load caps"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "lora_motion_sensor__remove_crystal_caps__1",
+      "bug": "remove_crystal_caps",
+      "detail": "removed crystal Y1 load capacitors C7, C8",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "crystal-no-load-caps: Crystal Y1 (8mhz) has no load capacitors to ground on Net-(C7-Pad2) or Net-(C8-Pad2); frequency will be off unless the oscillator has internal load caps"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "biere__remove_crystal_caps__2",
+      "bug": "remove_crystal_caps",
+      "detail": "removed crystal Y1 load capacitors C1, C2",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "crystal-no-load-caps: Crystal Y1 (8MHz) has no load capacitors to ground on Net-(C1-Pad2) or Net-(C2-Pad1); frequency will be off unless the oscillator has internal load caps"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "f7_flightcontroller__remove_crystal_caps__3",
+      "bug": "remove_crystal_caps",
+      "detail": "removed crystal Y1 load capacitors C1, C2",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "crystal-no-load-caps: Crystal Y1 (8MHz, FY0800018) has no load capacitors to ground on Net-(C1-Pad2) or Net-(C2-Pad2); frequency will be off unless the oscillator has internal load caps"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "picodvi__remove_crystal_caps__4",
+      "bug": "remove_crystal_caps",
+      "detail": "removed crystal Y1 load capacitors C10, C12",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "crystal-no-load-caps: Crystal Y1 (12 M) has no load capacitors to ground on /XOUT or /XIN; frequency will be off unless the oscillator has internal load caps"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "rp2040_dev__remove_crystal_caps__5",
+      "bug": "remove_crystal_caps",
+      "detail": "removed crystal Y1 load capacitors C21, C22",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "crystal-no-load-caps: Crystal Y1 (12MHz) has no load capacitors to ground on Net-(C22-Pad2) or Net-(U6-XIN); frequency will be off unless the oscillator has internal load caps"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "rp2040_dev__remove_crystal_caps__6",
+      "bug": "remove_crystal_caps",
+      "detail": "removed crystal Y2 load capacitors C30, C31",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "crystal-no-load-caps: Crystal Y2 (12MHz) has no load capacitors to ground on Net-(U8-XIN) or Net-(U8-XOUT); frequency will be off unless the oscillator has internal load caps"
+      ],
+      "unmatched": []
+    }
+  ]
+}

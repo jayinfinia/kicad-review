@@ -233,6 +233,12 @@ def _is_i2c_net(d: Design, net: str) -> bool:
                for p in d.pins_on(net) if d.components.get(p.ref) and is_ic(d.components[p.ref]))
 
 
+def _sinks_led(d: Design, net: str) -> bool:
+    """An LED on the net, directly or behind its series resistor: the open-drain pin sinks LED current."""
+    near = {net} | {far for _, _, far in _resistors_to(d, net) if far and not is_supply_net(d, far)}
+    return any(is_led(d.components[p.ref]) for m in near for p in d.pins_on(m) if p.ref in d.components)
+
+
 def check_pullups(d: Design) -> list[Finding]:
     out = []
     for n, net in d.nets.items():
@@ -258,9 +264,7 @@ def check_pullups(d: Design) -> list[Finding]:
         # Pull-up to a too-high rail and active-low pins held low: see checks_physics (DC bias solve).
 
         oc = [p for p in net.nodes if p.base_type == "open_collector"]
-        near = {n} | {far for _, _, far in _resistors_to(d, n) if far and not is_supply_net(d, far)}
-        lights_led = any(is_led(d.components[p.ref]) for m in near for p in d.pins_on(m) if p.ref in d.components)
-        if oc and not ups and not lights_led and not any(p.base_type in ("open_emitter", "output", "power_out") for p in net.nodes):
+        if oc and not ups and not _sinks_led(d, n) and not any(p.base_type in ("open_emitter", "output", "power_out") for p in net.nodes):
             out.append(Finding("open-drain-no-pullup", "pullup", "warning",
                                f"Open-drain/collector output(s) {', '.join(p.label() for p in oc)} on {n} "
                                "have no pull-up resistor",
