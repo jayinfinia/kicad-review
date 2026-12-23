@@ -1,0 +1,50 @@
+board,rule,severity,message,weight
+arm_m0_wireless_sensor_and_development_board,i2c-missing-pullup,error,I2C line /Oximeter and 3D Gyro/SDA2 has no pull-up resistor to a supply,3
+arm_m0_wireless_sensor_and_development_board,i2c-missing-pullup,error,I2C line /Oximeter and 3D Gyro/SDA_H has no pull-up resistor to a supply,3
+arm_m0_wireless_sensor_and_development_board,split-rail,warning,"Rails +3V3, /+3.3V all look like 3.3 V but are separate nets; if they should be the same supply, one side is not powered",3
+dragon64,bias-negative,error,IC10.10/øB idles at -5.00 V via 15 kΩ on /Video/oB: below ground,2.667
+dragon64,bias-negative,error,IC17.4/B-Y idles at -5.00 V via 15 kΩ on /Video/oB: below ground,2.667
+dragon64,floating-signal-input,error,IC10.12/~{MS} on /Video/~{MS} floats: no driver and no pull resistor,2.667
+dspic30f4013,floating-input,error,"U4 (MAX232) input pin(s) left floating (no net, no no-connect flag): U4.8/R2IN, U4.10/T2IN",1
+dspic30f4013,floating-signal-input,error,U4.11/T1IN on Net-(SW3-C) floats: no driver and no pull resistor,1
+dspic30f4013,floating-signal-input,error,U4.13/R1IN on RX MAX floats: no driver and no pull resistor,1
+esp32_motherboard,floating-input,error,"U3 (ESP32-WROOM) input pin(s) left floating (no net, no no-connect flag): U3.20/CLK",2.667
+esp32_motherboard,floating-signal-input,error,U6.2/X2 on Net-(U5-X2) floats: no driver and no pull resistor,2.667
+esp32_motherboard,missing-decoupling,error,"No capacitor from Net-(BT1-+) to ground; IC(s) U5, U6 have no decoupling on this rail",2.667
+esp_aquarium_controller_hardware,active-low-asserted,error,Active-low input U3.12/~{EN} idles at 0.00 V via 900 kΩ on Net-(U3-~{EN}): held permanently asserted,2.333
+esp_aquarium_controller_hardware,gate-floating-at-reset,warning,Q2 control pin Q2.1/G on FAN-PWM has no pull resistor: it floats at power-on while the driving I/O is high-Z and J3 is unplugged,2.333
+esp_aquarium_controller_hardware,open-drain-no-pullup,warning,Open-drain/collector output(s) U3.11/~{INT} on Net-(U3-~{INT}) have no pull-up resistor,2.333
+explorerbadge_rp2040,gate-floating-at-reset,warning,Q1 control pin Q1.1/G on /GDR has no pull resistor: it floats at power-on while the driving I/O is high-Z and J4 is unplugged,1
+explorerbadge_rp2040,led-no-current-limit,error,LED IR1 sits between Net-(IR1-K) and VBUS with no series resistor or current driver: current is limited only by the driving pin,1
+explorerbadge_rp2040,part-pin-unconnected,warning,U6.7/WP (CAT24C16W): WP floating may enable write protect on some vendors' parts; pin is unconnected,1
+flight_controller,i2c-missing-pullup,error,I2C line /Connectors/I2C1_SCL has no pull-up resistor to a supply,1
+flight_controller,i2c-missing-pullup,error,I2C line /Connectors/I2C1_SDA has no pull-up resistor to a supply,1
+kria_pci104e_carrier,floating-input,error,"U12 (~) input pin(s) left floating (no net, no no-connect flag): U12.5/EN",3.333
+kria_pci104e_carrier,floating-input,error,"U3 (MPM3810AGQB-Z) input pin(s) left floating (no net, no no-connect flag): U3.9/EN",3.333
+kria_pci104e_carrier,supply-pin-unpowered,error,Supply pin U13.14/VCC on Net-(U13-VCC) has no DC path to any rail,3.333
+mhi_ac_ctrl_pcb,floating-input,error,"U3 (WEMOS_D1_mini) input pin(s) left floating (no net, no no-connect flag): U3.15/RX",1.667
+mhi_ac_ctrl_pcb,floating-signal-input,warning,"U1.3/A2 on /MOSI_5V floats at power-on (I/O high-Z, J1 open/unplugged): no driver and no pull resistor",1.667
+mhi_ac_ctrl_pcb,missing-decoupling,error,"No capacitor from +3V3 to ground; IC(s) U1, U4 have no decoupling on this rail",1.667
+obc_pcb,i2c-missing-pullup,error,I2C line /ADCS module/I2C_SDA_SENS has no pull-up resistor to a supply,3.333
+obc_pcb,supply-pin-unpowered,error,Supply pin U1.2/AVDD on Net-(U1-AVDD) has no DC path to any rail,3.333
+obc_pcb,supply-pin-unpowered,error,Supply pin U2.2/AVDD on Net-(U2-AVDD) has no DC path to any rail,3.333
+openflexure_microscope_expansion_board,open-drain-no-pullup,warning,Open-drain/collector output(s) U4.12/O7 on Net-(J7-Pin_3) have no pull-up resistor,6
+openflexure_microscope_expansion_board,open-drain-no-pullup,warning,Open-drain/collector output(s) U4.14/O5 on Net-(J7-Pin_1) have no pull-up resistor,6
+openflexure_microscope_expansion_board,open-drain-no-pullup,warning,Open-drain/collector output(s) U4.18/O1 on Net-(J6-Pin_1) have no pull-up resistor,6
+pf_gpsdo,i2c-missing-pullup,error,I2C line /Link Connector/I2C.SCL has no pull-up resistor to a supply,2
+pf_gpsdo,i2c-missing-pullup,error,I2C line /Link Connector/I2C.SDA has no pull-up resistor to a supply,2
+pf_gpsdo,i2c-pullup-value,warning,I2C pull-up R6 on /DAC/I2C.SDA is 47kΩ; typical range is 1k–10k (too high: slow edges; too low: exceeds 3 mA sink),2
+pic_programmer_pico2,gate-asserted-at-reset,warning,Q21 control Q21.1/G on active-low net SEL_B idles at 0.00 V via 100 kΩ at power-on: the switch is enabled before firmware runs,2.333
+pic_programmer_pico2,open-drain-no-pullup,warning,Open-drain/collector output(s) U1.8/DC on Net-(U1-DC) have no pull-up resistor,2.333
+pic_programmer_pico2,open-drain-no-pullup,warning,Open-drain/collector output(s) U2.1/SwC on Net-(D2-A) have no pull-up resistor,2.333
+piconsole,floating-input,error,"U4 (Waveshare_1.8in_LCD) input pin(s) left floating (no net, no no-connect flag): U4.11/DC, U4.12/CS, U4.14/CLK, U4.15/DIN, U4.16/Reset, U4.17/Backlight",3.667
+piconsole,floating-signal-input,error,U10.56/1OE2 on /Control Bus/~{User RUN} floats: no driver and no pull resistor,3.667
+piconsole,undriven-input-net,error,"Net /Control Bus/~{User RUN} connects only inputs (U10.28/2OE1, U10.56/1OE2); nothing drives or biases it",3.667
+piwo_rx_rp2040,missing-decoupling,error,No capacitor from Net-(U12-DCC_SW) to ground; IC(s) U12 have no decoupling on this rail,2
+piwo_rx_rp2040,open-drain-no-pullup,warning,"Open-drain/collector output(s) U11.5/SW, U11.6/SW on /RedDriver2/SW have no pull-up resistor",2
+piwo_rx_rp2040,open-drain-no-pullup,warning,"Open-drain/collector output(s) U13.5/SW, U13.6/SW on /RedDriver3/SW have no pull-up resistor",2
+sarcat_main_pcb,i2c-missing-pullup,error,I2C line /SDA0 has no pull-up resistor to a supply,1.667
+sarcat_main_pcb,part-cap-too-small,warning,"U1.3/IN (LM1117IMPX-3_3_NOPB): input capacitor; only 0.1 µF on +5V (C5), needs 10 µF",1.667
+sarcat_main_pcb,part-missing-cap,error,U1.2/OUT (LM1117IMPX-3_3_NOPB): output capacitor required for stability; no capacitor to ground on +3V3,1.667
+sensor_board,gate-floating-at-reset,warning,Q1 control pin Q1.1/G on /ALARM has no pull resistor: it floats at power-on while the driving I/O is high-Z,1
+sensor_board,gate-floating-at-reset,warning,Q2 control pin Q2.1/G on /LED has no pull resistor: it floats at power-on while the driving I/O is high-Z,1
