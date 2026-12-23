@@ -8,3 +8,4 @@ eval/results_*.json
 examples/heldout_netlists/
 examples/fresh_netlists/
 examples/gitlab_netlists/
+examples/gitlab2_netlists/

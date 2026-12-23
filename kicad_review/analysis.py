@@ -3,6 +3,7 @@ supply rail, what voltage a rail carries, which parts are ICs/caps/resistors."""
 from __future__ import annotations
 
 import re
+from dataclasses import replace
 from functools import lru_cache
 
 from .netlist import Component, Design, Net, Pin
@@ -50,8 +51,13 @@ def rail_voltage(net: str | None) -> float | None:
     return sign * float(m.group(2))
 
 
+# PWR_RET is the return (ground) side of a supply; PWR_GOOD and PWR_EN are signals.
+_NOT_SUPPLY_RE = re.compile(r"(RET|RTN|RETURN|GND|GOOD|OK|FLT|FAULT|EN|ENABLE|ON|OFF|DOWN|DN|BTN)$", re.I)
+
+
 def supply_pin_name(name: str) -> bool:
-    return bool(_SUPPLY_PIN_RE.match(name.lstrip("~/")))
+    n = name.lstrip("~/")
+    return bool(_SUPPLY_PIN_RE.match(n)) and not (n.upper().startswith("PWR") and _NOT_SUPPLY_RE.search(n))
 
 
 def ground_pin_name(name: str) -> bool:
@@ -125,8 +131,22 @@ def is_differential(c: Component, pin: Pin) -> bool:
     return False
 
 
+def is_resistor_network(c: Component) -> bool:
+    text = f"{c.part} {c.value} {c.description}"
+    if c.prefix in ("RN", "RR", "RP", "RA"):
+        return True
+    if re.search(r"R_Pack|R_Network|RPACK|(resistor|^R|[^A-Z]R)[_\- ]?(array|network)", text, re.I):
+        return True
+    return c.prefix not in ("U", "IC") and "SIP" in text.upper()  # an IC can be a SiP module too
+
+
+def is_relay(c: Component) -> bool:
+    names = " ".join(p.name or "" for p in c.pins.values())
+    return bool(re.search(r"coil", names, re.I) and re.search(r"contact|^NO$|^NC$|^COM$", names, re.I))
+
+
 def is_ic(c: Component) -> bool:
-    if is_connector(c):
+    if is_connector(c) or is_resistor_network(c) or is_relay(c):
         return False
     if c.prefix in ("U", "IC"):
         return True
@@ -203,6 +223,71 @@ def supply_voltage(d: Design, net: str) -> float | None:
     if m and is_supply_net(d, net):
         return float(f"{m.group(1)}.{m.group(2) or 0}")
     return None
+
+
+_GPIO_NAME = re.compile(r"^(P\d+[_.]\d+|P[A-Z]{1,2}\d+|GPIO_?\d+|IO_?\d+)$", re.I)
+
+
+def pin_names(p: Pin) -> list[str]:
+    """'~{CS}/IO3' -> ['CS', 'IO3']"""
+    return [n for n in (p.name or "").replace("~{", "").replace("}", "").upper().split("/") if n]
+
+
+def unreliable_types(c: Component) -> bool:
+    """A module symbol drawn with every pin as an input. The proof is a pair that can't both be inputs:
+    MOSI with MISO, or TX with RX."""
+    inputs = {n for p in c.pins.values() if p.base_type == "input" for n in pin_names(p)}
+    return {"MOSI", "MISO"} <= inputs or {"TX", "RX"} <= inputs or {"TXD", "RXD"} <= inputs
+
+
+def with_usable_types(d: Design) -> Design:
+    """Pins that may well be outputs although the symbol says input become bidirectional: all signal pins of a
+    symbol with unreliable types, and general-purpose I/O. Pins that are not connected keep their type, so an
+    input left open is still reported."""
+    change = set()
+    for c in d.components.values():
+        sloppy = is_ic(c) and unreliable_types(c)
+        for p in c.pins.values():
+            if p.base_type != "input" or not p.net or len(d.pins_on(p.net)) < 2 or is_ground(p.net) or is_power(p.net):
+                continue
+            names = pin_names(p)
+            if any(re.match(r"^N?(RST|RESET|EN|CHIP_?EN|CS|SS|NSS|CE)[NB]?$", n) for n in names):
+                continue  # surely an input
+            if sloppy or is_ic(c) and any(_GPIO_NAME.match(n) for n in names):
+                change.add((p.ref, p.num))
+    if not change:
+        return d
+    out = Design(d.name, raw=d.raw)
+    out.nets = {n: Net(n, net.code) for n, net in d.nets.items()}
+    for r, c in d.components.items():
+        out.components[r] = replace(c, pins={k: replace(p, type="bidirectional") if (r, p.num) in change else p
+                                             for k, p in c.pins.items()})
+    for n, net in d.nets.items():
+        out.nets[n].nodes = [out.components[p.ref].pins.get(p.num, p) if p.ref in out.components else p for p in net.nodes]
+    return out
+
+
+def is_small_shunt(c: Component) -> bool:
+    """A current-sense resistor or 0R link: both ends are the same supply."""
+    v = parse_value(c.value) if is_resistor(c) else None
+    return v is not None and (v < 1 or bool(re.match(r"^\d+(\.\d+)?\s?m(Ω|ohm|R|$)", c.value or "")))
+
+
+def _positive_half(d: Design, net: str | None) -> str | None:
+    for n, p in (("_N", "_P"), ("_n", "_p"), ("-", "+")):
+        if net and net.endswith(n) and net[: -len(n)] + p in d.nets:
+            return net[: -len(n)] + p
+    return None
+
+
+def negative_half(d: Design, net: str | None) -> bool:
+    """CLK_N next to a net CLK_P: a differential pair, not an active-low signal."""
+    return _positive_half(d, net) is not None
+
+
+def negative_halves(d: Design) -> list[tuple[str, str]]:
+    """All (negative, positive) net pairs."""
+    return [(n, p) for n in d.nets if (p := _positive_half(d, n))]
 
 
 def cap_voltage_rating(c: Component) -> float | None:

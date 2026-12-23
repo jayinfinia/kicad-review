@@ -19,8 +19,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from kicad_review import netlist  # noqa: E402
-from kicad_review.analysis import (ic_supply_rails, is_capacitor, is_ground, is_ic, is_power,  # noqa: E402
-                                   is_resistor, is_unconnected, other_pin, rail_voltage, supply_pin_name)
+from seed_analysis import (ic_supply_rails, is_capacitor, is_ground, is_ic, is_power,  # noqa: E402
+                           is_resistor, is_unconnected, other_pin, rail_voltage, supply_pin_name)
 from kicad_review.netlist import Component, Design, Net, Pin  # noqa: E402
 
 
@@ -57,7 +57,7 @@ def sites_remove_decoupling(d: Design):
     rails = {}
     for c in d.components.values():
         if is_ic(c):
-            for r in ic_supply_rails(d, c):
+            for r in sorted(ic_supply_rails(d, c)):  # set order changes between Python runs
                 rails.setdefault(r, set()).add(c.ref)
     for rail, ics in rails.items():
         caps = sorted({p.ref for p in d.pins_on(rail) if is_capacitor(d.components[p.ref])

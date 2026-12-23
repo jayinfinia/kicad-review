@@ -21,7 +21,7 @@ from dataclasses import dataclass
 
 import numpy as np
 
-from .analysis import is_connector, is_ground, is_power, is_resistor, is_unconnected, parse_value, rail_voltage, supply_voltage
+from .analysis import is_connector, is_ground, is_power, is_resistor, is_resistor_network, is_unconnected, parse_value, rail_voltage, supply_voltage
 from .netlist import Design
 
 UNKNOWN_RAIL_V = 5.0  # VCC/VDD with no voltage in the name: the classic default, flagged as assumed
@@ -121,11 +121,6 @@ def can_drive(comp, p, standalone: bool = False, d=None) -> bool:
     if comp.prefix in _NONLINEAR_PREFIXES or comp.prefix.startswith("Q"):
         return True
     return is_connector(comp) and not standalone
-
-
-def is_resistor_network(c) -> bool:
-    return c.prefix in ("RN", "RR", "RP", "RA") or bool(re.search(r"R_Pack|R_Network|RPACK|SIP|resistor.?(array|network)",
-                                                                   (c.part or "") + (c.description or ""), re.I))
 
 
 def network_pairs(c):

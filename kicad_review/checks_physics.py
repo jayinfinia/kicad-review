@@ -12,7 +12,7 @@ import re
 
 from . import dcbias, parts
 from .analysis import (is_capacitor, is_connector, is_differential, is_ground, is_ic, is_power, is_resistor, is_unconnected,
-                       is_supply_net, is_test_point, other_pin, parse_value, rail_voltage)
+                       is_small_shunt, is_supply_net, is_test_point, negative_half, negative_halves, other_pin, parse_value, rail_voltage)
 from .checks import Finding
 from .netlist import Component, Design, Pin
 
@@ -29,6 +29,7 @@ _GPIO = re.compile(r"^(P\d+[_.]\d+|P[A-Z]{1,2}\d+|GPIO_?\d+|IO_?\d+)$", re.I)
 _STRAP = re.compile(r"(BOOT|MODE|STRAP|CFG|TCK|SWCLK|RESET|RST|PROG|IRQ|NMI|WAKE)", re.I)
 # Quad-SPI flash: WP and HOLD double as data lines IO2/IO3, driven by the controller in quad mode.
 _QSPI_DATA = re.compile(r"(Q?SPI\w*|SIO|SF|FLASH)\w*(IO|SD|SIO|D|DATA)_?[23]$", re.I)
+_MAINS_PIN = re.compile(r"^(L|N|AC\d?|AC_?[LN]|PHASE|NEUTRAL|NEUTRE|LINE)$", re.I)  # mains input of a power module
 _REG_IN = re.compile(r"^(V?CC5|VIN|VBUS|IN|VI|5V\w*|VCC_?5V?|VBAT|HV)$", re.I)
 _CORE = re.compile(r"(CORE|INT|18|1V8|1V2|12$|PLL|VCAP|DD_?1V|VDDA)", re.I)
 
@@ -49,19 +50,8 @@ def _primary_name(p: Pin) -> str:
     return (p.name or "").replace("~{", "~").replace("}", "")
 
 
-def io_voltage(d: Design, c: Component, bias: dict | None = None) -> tuple[float | None, str]:
-    """(max safe voltage on a signal pin, explanation)."""
-    entry = parts.lookup(c) or {}
-    if "io_voltage_max" in entry:
-        return entry["io_voltage_max"], f"{c.value} abs max {entry['io_voltage_max']:g} V (parts DB)"
-    if bias is not None and not any(p.base_type == "power_in" and is_power(p.net) for p in c.pins.values()):
-        # Old symbols type supply pins as input/passive and feed them through an RC or ferrite: use the
-        # solved voltage of a VCC/VDD-named pin.
-        from .analysis import supply_pin_name
-        vs = [bias[p.net].volts for p in c.pins.values() if supply_pin_name(p.name or "") and p.net in bias
-              and bias[p.net].volts and bias[p.net].volts > 0 and not bias[p.net].assumed]
-        if vs:
-            return max(vs) + 0.3, f"{c.ref} supply pin at {max(vs):g} V (solved) + 0.3 V"
+def _io_rails(c: Component, entry: dict) -> list[float]:
+    """Voltages of the supply pins that can set a part's I/O levels."""
     rails = []
     for p in c.pins.values():
         if p.base_type != "power_in" or not is_power(p.net):
@@ -75,12 +65,37 @@ def io_voltage(d: Design, c: Component, bias: dict | None = None) -> tuple[float
                 rails.append(v)
         elif not _REG_IN.match(nm) and not _CORE.search(nm):
             rails.append(v)
+    return rails
+
+
+def io_voltage(d: Design, c: Component, bias: dict | None = None) -> tuple[float | None, str]:
+    """(max safe voltage on a signal pin, explanation)."""
+    entry = parts.lookup(c) or {}
+    if "io_voltage_max" in entry:
+        return entry["io_voltage_max"], f"{c.value} abs max {entry['io_voltage_max']:g} V (parts DB)"
+    if bias is not None and not any(p.base_type == "power_in" and is_power(p.net) for p in c.pins.values()):
+        # Old symbols type supply pins as input/passive and feed them through an RC or ferrite: use the
+        # solved voltage of a VCC/VDD-named pin.
+        from .analysis import supply_pin_name
+        vs = [bias[p.net].volts for p in c.pins.values() if supply_pin_name(p.name or "") and p.net in bias
+              and bias[p.net].volts and bias[p.net].volts > 0 and not bias[p.net].assumed]
+        if vs:
+            return max(vs) + 0.3, f"{c.ref} supply pin at {max(vs):g} V (solved) + 0.3 V"
+    rails = _io_rails(c, entry)
     if not rails:
         return None, ""
     margin = entry.get("io_relative", 0.3)
     vio = max(rails)
     src = "parts DB" if entry else "inferred from supply pins"
     return vio + margin, f"{c.ref} I/O rail {vio:g} V + {margin:g} V ({src})"
+
+
+def _logic_supply(d: Design, c: Component, entry: dict, vmax: float | None) -> float | None:
+    """The voltage that sets a part's logic thresholds. For a 5 V tolerant part that is its supply, not its limit."""
+    rails = _io_rails(c, entry)
+    if rails:
+        return max(rails)
+    return vmax - entry.get("io_relative", 0.3) if vmax else None
 
 
 def _caps_to_gnd(d: Design, net: str, ac_ground: bool = False) -> list[tuple[str, float | None]]:
@@ -136,7 +151,7 @@ def _pin_findings(d: Design, c: Component, p: Pin, b: dcbias.Bias, entry: dict, 
     named_net = not p.net.rsplit("/", 1)[-1].startswith("Net-(")
     leafname = p.net.rsplit("/", 1)[-1]
     pin_low = ACTIVE_LOW.search(_primary_name(p)) and not is_differential(c, p)
-    net_low = named_net and ACTIVE_LOW.search(leafname)
+    net_low = named_net and ACTIVE_LOW.search(leafname) and not negative_half(d, p.net)
     # Pin-name polarity applies to inputs and bidirectional pins (IRQ lines); polarity taken from the net
     # name only to true inputs (a GPIO driving a RESET net is the source, not the victim).
     # A bidirectional pin that is the only IC pin on the net is the receiving end of an off-board signal
@@ -145,7 +160,7 @@ def _pin_findings(d: Design, c: Component, p: Pin, b: dcbias.Bias, entry: dict, 
         q.ref != c.ref and d.components.get(q.ref) and is_ic(d.components[q.ref]) for q in d.pins_on(p.net))
     if ((pin_low and p.base_type in ("input", "bidirectional")) or (net_low and (p.base_type == "input" or sole_ic))) \
             and not others and not internal_pu:
-        vref = (vmax - entry.get("io_relative", 0.3)) if vmax else (b.volts if b.volts > 0 else 3.3)
+        vref = _logic_supply(d, c, entry, vmax) or (b.volts if b.volts > 0 else 3.3)
         if b.volts < 0.3 * vref:
             out.append(Finding("active-low-asserted", "pullup", sev,
                                f"Active-low input {p.label()} idles at {b.describe()} on {p.net}{state}: "
@@ -190,7 +205,7 @@ def check_bias(d: Design, bias: dict[str, dcbias.Bias], alone: dict[str, dcbias.
                                        "through the resistor network", refs=[c.ref] + _bias_resistors(d, p.net),
                                        nets=[p.net], rationale="DC nodal solve of the resistor network"))
                 continue
-            if supply_pin_name(p.name or ""):
+            if supply_pin_name(p.name or "") or _MAINS_PIN.match(p.name or ""):
                 continue
             if not p.net or is_unconnected(p.net) or is_power(p.net) or is_ground(p.net):
                 continue
@@ -207,7 +222,8 @@ def check_bias(d: Design, bias: dict[str, dcbias.Bias], alone: dict[str, dcbias.
             ext = offboard[p.net]
             for bb, st in ((b, ""), (ba, f" with {ext} open")):
                 if bb is None or bb.volts is None or vmax is None or bb.volts <= vmax or bb.assumed \
-                        or p.net in flagged_nets or ANALOG_PIN.search(p.name or "") or (st and st == " with  open"):
+                        or p.net in flagged_nets or parts.pin_matches(entry.get("high_voltage_pins"), p.name) \
+                        or ANALOG_PIN.search(p.name or "") or (st and st == " with  open"):
                     continue
                 flagged_nets.add(p.net)
                 out.append(Finding("bias-overvoltage", "pullup", "error" if not st else "warning",
@@ -230,6 +246,26 @@ def check_bias(d: Design, bias: dict[str, dcbias.Bias], alone: dict[str, dcbias.
             found = [f for f in fa if f.rule != "active-low-asserted" or not ext or "active-low-asserted" in rb]
             found += [f for f in fb if f.rule not in ra and not (f.rule == "active-low-asserted" and ra)]
             out += found
+    return out
+
+
+def check_differential(d: Design, bias: dict[str, dcbias.Bias]) -> list[Finding]:
+    """Both legs of a terminated or current-sense pair sit at the same rail. One leg held hard (100 ohm or less) at
+    ground while its partner is held at a supply is a resistor on the wrong net. Weaker, deliberately opposite
+    bias (fail-safe resistors) is left alone."""
+    out = []
+    for n, p in negative_halves(d):
+        a, b = bias.get(n), bias.get(p)
+        if not a or not b or a.volts is None or b.volts is None or max(a.r_thevenin or 0, b.r_thevenin or 0) > 100:
+            continue
+        if min(a.volts, b.volts) < 0.3 and max(a.volts, b.volts) > 1:
+            low = n if a.volts < b.volts else p
+            ics = sorted({q.ref for q in d.pins_on(low) if d.components.get(q.ref) and is_ic(d.components[q.ref])})
+            if ics:
+                out.append(Finding("differential-leg-grounded", "pullup", "error",
+                                   f"Pair {p} / {n}: one leg is held at {b.describe()}, the other at {a.describe()}",
+                                   refs=ics + _bias_resistors(d, low), nets=[low],
+                                   rationale="DC nodal solve of the resistor network"))
     return out
 
 
@@ -283,7 +319,7 @@ def check_part_requirements(d: Design, bias: dict[str, dcbias.Bias]) -> list[Fin
                     if v is None or (b.driven and not b.fixed):
                         continue
                     vmax, _ = io_voltage(d, c)
-                    vref = (vmax - entry.get("io_relative", 0.3)) if vmax else 3.3
+                    vref = _logic_supply(d, c, entry, vmax) or 3.3
                     hi = v > 0.5 * vref
                     if is_ground(p.net):
                         hi = False
@@ -392,6 +428,14 @@ def check_crystals(d: Design) -> list[Finding]:
     return out
 
 
+def _pulled_at_reset(d: Design, net: str) -> bool:
+    """The controlling I/O pin has a pull resistor inside that is on during reset (RP2040 GPIO)."""
+    nets = {net} | {o.net for q in d.pins_on(net) if is_resistor(d.components[q.ref])
+                    and (o := other_pin(d.components[q.ref], q)) and o.net}
+    return any(parts.pin_matches((parts.lookup(d.components[q.ref]) or {}).get("reset_pulls"), q.name)
+               for n in nets if not is_ground(n) and not is_power(n) for q in d.pins_on(n))
+
+
 def check_gates(d: Design, alone: dict[str, dcbias.Bias]) -> list[Finding]:
     """MOSFET gates / BJT bases with no DC bias at power-on: the switch state is undefined until firmware
     drives the GPIO (load switches turn on randomly, amplifiers enable themselves)."""
@@ -406,12 +450,12 @@ def check_gates(d: Design, alone: dict[str, dcbias.Bias]) -> list[Finding]:
             if not p.net or is_unconnected(p.net) or is_power(p.net) or is_ground(p.net):
                 continue
             b = alone.get(p.net)
-            if b is None or b.driven_by_other(p):
+            if b is None or b.driven_by_other(p) or _pulled_at_reset(d, p.net):
                 continue
             leafname = p.net.rsplit("/", 1)[-1]
             if b.volts is not None:
                 # Active-low enable (e.g. !VAA_ENABLE) held low at power-on: the switch turns on before firmware runs.
-                if not leafname.startswith("Net-(") and ACTIVE_LOW.search(leafname) and b.volts < 0.5:
+                if not leafname.startswith("Net-(") and ACTIVE_LOW.search(leafname) and not negative_half(d, p.net) and b.volts < 0.5:
                     out.append(Finding("gate-asserted-at-reset", "pullup", "warning",
                                        f"{c.ref} control {p.label()} on active-low net {p.net} idles at {b.describe()} "
                                        "at power-on: the switch is enabled before firmware runs",
@@ -482,11 +526,17 @@ def check_feedback(d: Design) -> list[Finding]:
                         o = other_pin(comp, q)
                         if o and o.net:
                             outs.add(o.net)
+        for n in list(outs):  # the same rail after a current-sense resistor
+            for q in d.pins_on(n):
+                comp = d.components.get(q.ref)
+                if comp and is_small_shunt(comp) and (o := other_pin(comp, q)) and o.net and not is_ground(o.net):
+                    outs.add(o.net)
         for p in c.pins.values():
             if _FB_ANY.match(p.name or "") and p.net and not is_unconnected(p.net) and not is_ground(p.net):
                 on = [q for q in d.pins_on(p.net) if q is not p]
                 far = [other_pin(d.components[q.ref], q) for q in on if len(d.components[q.ref].pins) == 2]
-                if on and len(far) == len(on) and all(is_resistor(d.components[q.ref]) for q in on) \
+                if on and not (parts.lookup(c) or {}).get("internal_feedback") \
+                        and len(far) == len(on) and all(is_resistor(d.components[q.ref]) for q in on) \
                         and all(o and is_ground(o.net) for o in far):
                     out.append(Finding("feedback-open-top", "pullup", "error",
                                        f"{c.ref} ({c.value}) feedback {p.label()} on {p.net} has a resistor to ground "
@@ -589,4 +639,4 @@ def run(d: Design, drawn: Design | None = None) -> list[Finding]:
     alone = dcbias.solve(d, standalone=True)
     return (_merge_by_net(check_bias(d, bias, alone)) + check_part_requirements(d, bias) + check_leds(d)
             + check_crystals(drawn or d) + _merge_arrays(check_gates(d, alone)) + check_sdio(d, bias) + check_feedback(d)
-            + check_rs485(d, bias))
+            + check_rs485(d, bias) + check_differential(d, bias))
