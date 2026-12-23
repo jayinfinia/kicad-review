@@ -1,0 +1,926 @@
+{
+  "summary": "## Results: mode=rules, min severity=warning\n\n| Bug type | Variants | Detected | Recall | Unrelated new findings |\n|---|---|---|---|---|\n| remove_decoupling | 6 | 6 | 100% | 0 |\n| float_input | 6 | 6 | 100% | 0 |\n| float_power_pin | 6 | 6 | 100% | 0 |\n| supply_to_ground | 6 | 6 | 100% | 0 |\n| rail_typo | 6 | 6 | 100% | 0 |\n| remove_pullup | 6 | 6 | 100% | 0 |\n| pullup_to_ground | 6 | 6 | 100% | 0 |\n| pullup_wrong_rail | 6 | 6 | 100% | 0 |\n| cap_undervoltage | 6 | 6 | 100% | 0 |\n| short_led_resistor | 6 | 6 | 100% | 0 |\n| remove_crystal_caps | 5 | 5 | 100% | 0 |\n| **all** | **65** | **65** | **100%** | **0** |\n\nPrecision of new findings (point at the seeded bug): 100% (76 of 76)\n\nFindings on the unmodified designs (not scored; may be real issues or false positives): StickHub 1, complex_hierarchy 2, ecc83-pp 0, interf_u 1, kit-dev-coldfire-xilinx_5213 1, pic_programmer 7, sonde_xilinx 1, video 5\n\nRecall 65/65, 95% Wilson interval 94% to 100%. Strict recall (the finding also has the bug's category) 58/65, 79% to 95%.\nWarnings and errors on the unmodified designs: 18 in total.",
+  "rows": [
+    {
+      "id": "complex_hierarchy__remove_decoupling__0",
+      "bug": "remove_decoupling",
+      "detail": "removed all decoupling caps C11 on -VAA",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "missing-decoupling: No capacitor from -VAA to ground; IC(s) U3, U4 have no decoupling on this rail"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "sonde_xilinx__remove_decoupling__1",
+      "bug": "remove_decoupling",
+      "detail": "removed all decoupling caps C1 on VCC",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "missing-decoupling: No capacitor from VCC to ground; IC(s) U1, U2 have no decoupling on this rail"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "kit-dev-coldfire-xilinx_5213__remove_decoupling__2",
+      "bug": "remove_decoupling",
+      "detail": "removed all decoupling caps C101, C110, C111, C112, C113, C114, C115, C116, C117, C118, C119, C202, C203, C208, C215, C216, C219, C301, C302, C303, C304, C305, C306, C307, C308, C309, C310, C311 on +3.3V",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 2,
+      "unrelated_new": 0,
+      "matched": [
+        "missing-decoupling: No capacitor from +3.3V to ground; IC(s) U101, U102, U201, U202, U203, U204, U205, U301 have no decoupling on this rail",
+        "part-missing-cap: VR201.1/OUT (LT1129_QPACK): output capacitor required for stability; no capacitor to ground on +3.3V"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "interf_u__remove_decoupling__3",
+      "bug": "remove_decoupling",
+      "detail": "removed all decoupling caps C1, C4, C5, C6 on VCC",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "missing-decoupling: No capacitor from VCC to ground; IC(s) U1, U2, U3, U5, U8, U9 have no decoupling on this rail"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "StickHub__remove_decoupling__4",
+      "bug": "remove_decoupling",
+      "detail": "removed all decoupling caps C10, C3, C5, C6, C7, C8, C9 on +3.3V",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "missing-decoupling: No capacitor from +3.3V to ground; IC(s) U1 have no decoupling on this rail"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "pic_programmer__remove_decoupling__5",
+      "bug": "remove_decoupling",
+      "detail": "removed all decoupling caps C1 on VCC",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 2,
+      "unrelated_new": 0,
+      "matched": [
+        "missing-decoupling: No capacitor from VCC to ground; IC(s) U2, U4 have no decoupling on this rail",
+        "part-missing-cap: U3.3/VO (7805): output capacitor improves transient response; no capacitor to ground on VCC"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "pic_programmer__float_input__0",
+      "bug": "float_input",
+      "detail": "disconnected input U6.6/GP1 from /CLOCK-RB6",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "floating-input: U6 (PIC_8_PINS) input pin(s) left floating (no net, no no-connect flag): U6.6/GP1"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "kit-dev-coldfire-xilinx_5213__float_input__1",
+      "bug": "float_input",
+      "detail": "disconnected input U203.4/C2+ from Net-(U203-C2+)",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "floating-input: U203 (MAX202) input pin(s) left floating (no net, no no-connect flag): U203.4/C2+"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "video__float_input__2",
+      "bug": "float_input",
+      "detail": "disconnected input U16.13/A1 from /MXA1",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "floating-input: U16 (SIM4X32) input pin(s) left floating (no net, no no-connect flag): U16.13/A1"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "complex_hierarchy__float_input__3",
+      "bug": "float_input",
+      "detail": "disconnected input U1.4/CAP- from Net-(U1-CAP-)",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "floating-input: U1 (ICL7660) input pin(s) left floating (no net, no no-connect flag): U1.4/CAP-"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "ecc83-pp__float_input__4",
+      "bug": "float_input",
+      "detail": "disconnected input U1.2/G from Net-(P1-PM)",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "floating-input: U1 (ECC83) input pin(s) left floating (no net, no no-connect flag): U1.2/G"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "interf_u__float_input__5",
+      "bug": "float_input",
+      "detail": "disconnected input U2.18/R7 from /REF4",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "floating-input: U2 (74LS688) input pin(s) left floating (no net, no no-connect flag): U2.18/R7"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "pic_programmer__float_power_pin__0",
+      "bug": "float_power_pin",
+      "detail": "disconnected supply pin U6.1/VDD from /pic_sockets/VCC_PIC",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "unconnected-power-pin: U6 (PIC_8_PINS) power pin(s) not connected: U6.1/VDD"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "complex_hierarchy__float_power_pin__1",
+      "bug": "float_power_pin",
+      "detail": "disconnected supply pin U4.8/V+ from +12V",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "unconnected-power-pin: U4 (LM358N) power pin(s) not connected: U4.8/V+"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "sonde_xilinx__float_power_pin__2",
+      "bug": "float_power_pin",
+      "detail": "disconnected supply pin U1.14/VCC from VCC",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "unconnected-power-pin: U1 (74LS125) power pin(s) not connected: U1.14/VCC"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "video__float_power_pin__3",
+      "bug": "float_power_pin",
+      "detail": "disconnected supply pin U13.30/VCC from +5V",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "unconnected-power-pin: U13 (SIM4X32) power pin(s) not connected: U13.30/VCC"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "interf_u__float_power_pin__4",
+      "bug": "float_power_pin",
+      "detail": "disconnected supply pin U2.20/VCC from VCC",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 2,
+      "unrelated_new": 0,
+      "matched": [
+        "unconnected-power-pin: U2 (74LS688) power pin(s) not connected: U2.20/VCC",
+        "thin-decoupling: VCC feeds 5 ICs (U1, U3, U5, U8, U9) but has only 4 capacitor(s) to ground (C1, C4, C5, C6); expect at least one per IC"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "StickHub__float_power_pin__5",
+      "bug": "float_power_pin",
+      "detail": "disconnected supply pin U1.8/VCC5 from +5V",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "unconnected-power-pin: U1 (MaxLinear_XR22417-48) power pin(s) not connected: U1.8/VCC5"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "StickHub__supply_to_ground__0",
+      "bug": "supply_to_ground",
+      "detail": "supply pin U1.21/VCC18 moved from +1V8 to GND",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "supply-pin-on-ground: U1.21/VCC18 looks like a supply pin but is tied to ground net GND"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "video__supply_to_ground__1",
+      "bug": "supply_to_ground",
+      "detail": "supply pin U22.63/VCC moved from +5V to GND",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "supply-pin-on-ground: U22.63/VCC looks like a supply pin but is tied to ground net GND"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "sonde_xilinx__supply_to_ground__2",
+      "bug": "supply_to_ground",
+      "detail": "supply pin U2.14/VCC moved from VCC to GND",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "supply-pin-on-ground: U2.14/VCC looks like a supply pin but is tied to ground net GND"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "interf_u__supply_to_ground__3",
+      "bug": "supply_to_ground",
+      "detail": "supply pin U9.L10/VCC moved from VCC to GND",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "supply-pin-on-ground: U9.L10/VCC looks like a supply pin but is tied to ground net GND"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "kit-dev-coldfire-xilinx_5213__supply_to_ground__4",
+      "bug": "supply_to_ground",
+      "detail": "supply pin U101.5/VCC moved from +3.3V to GND",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "supply-pin-on-ground: U101.5/VCC looks like a supply pin but is tied to ground net GND"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "complex_hierarchy__supply_to_ground__5",
+      "bug": "supply_to_ground",
+      "detail": "supply pin U3.8/V+ moved from +12V to GND",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "supply-pin-on-ground: U3.8/V+ looks like a supply pin but is tied to ground net GND"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "sonde_xilinx__rail_typo__0",
+      "bug": "rail_typo",
+      "detail": "U2 supply pins moved from VCC to misspelled rail VCC1",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 2,
+      "unrelated_new": 0,
+      "matched": [
+        "missing-decoupling: No capacitor from VCC1 to ground; IC(s) U2 have no decoupling on this rail",
+        "single-pin-rail: Supply net VCC1 connects only to U2.14/VCC; check for a misspelled power label"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "video__rail_typo__1",
+      "bug": "rail_typo",
+      "detail": "U14 supply pins moved from +5V to misspelled rail +5V0",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 2,
+      "unrelated_new": 0,
+      "matched": [
+        "missing-decoupling: No capacitor from +5V0 to ground; IC(s) U14 have no decoupling on this rail",
+        "split-rail: Rails +5V, +5V0 all look like 5 V but are separate nets; if they should be the same supply, one side is not powered"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "pic_programmer__rail_typo__2",
+      "bug": "rail_typo",
+      "detail": "U5 supply pins moved from /pic_sockets/VCC_PIC to misspelled rail /pic_sockets/VCC_PIC_",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 2,
+      "unrelated_new": 0,
+      "matched": [
+        "missing-decoupling: No capacitor from /pic_sockets/VCC_PIC_ to ground; IC(s) U5 have no decoupling on this rail",
+        "single-pin-rail: Supply net /pic_sockets/VCC_PIC_ connects only to U5.14/VDD; check for a misspelled power label"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "complex_hierarchy__rail_typo__3",
+      "bug": "rail_typo",
+      "detail": "U1 supply pins moved from VCC to misspelled rail VCC1",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 2,
+      "unrelated_new": 0,
+      "matched": [
+        "missing-decoupling: No capacitor from VCC1 to ground; IC(s) U1 have no decoupling on this rail",
+        "single-pin-rail: Supply net VCC1 connects only to U1.8/V+; check for a misspelled power label"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "StickHub__rail_typo__4",
+      "bug": "rail_typo",
+      "detail": "U2 supply pins moved from VIN to misspelled rail VIN_",
+      "detected": true,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "missing-decoupling: No capacitor from VIN_ to ground; IC(s) U2 have no decoupling on this rail"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "interf_u__rail_typo__5",
+      "bug": "rail_typo",
+      "detail": "U2 supply pins moved from VCC to misspelled rail VCC1",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 3,
+      "unrelated_new": 0,
+      "matched": [
+        "missing-decoupling: No capacitor from VCC1 to ground; IC(s) U2 have no decoupling on this rail",
+        "thin-decoupling: VCC feeds 5 ICs (U1, U3, U5, U8, U9) but has only 4 capacitor(s) to ground (C1, C4, C5, C6); expect at least one per IC",
+        "single-pin-rail: Supply net VCC1 connects only to U2.20/VCC; check for a misspelled power label"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "interf_u__remove_pullup__0",
+      "bug": "remove_pullup",
+      "detail": "removed pull-up R3 (Net-(U5-CS2) to VCC)",
+      "detected": true,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "floating-input: U5 (628128) input pin(s) left floating (no net, no no-connect flag): U5.30/CS2"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "kit-dev-coldfire-xilinx_5213__remove_pullup__1",
+      "bug": "remove_pullup",
+      "detail": "removed pull-up R101 (/CLKMOD0 to +3.3V)",
+      "detected": true,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "floating-signal-input: U102.40/CLKMOD0 on /CLKMOD0 floats at power-on (I/O high-Z, JP101 open/unplugged): no driver and no pull resistor"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "video__remove_pullup__2",
+      "bug": "remove_pullup",
+      "detail": "removed pull-up R4 (Net-(U20-MCTR) to +5V)",
+      "detected": true,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "floating-input: U20 (TDA8501) input pin(s) left floating (no net, no no-connect flag): U20.2/MCTR"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "StickHub__remove_pullup__3",
+      "bug": "remove_pullup",
+      "detail": "removed pull-up R5 (Net-(U1-TEST1#) to +3.3V)",
+      "detected": true,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "floating-input: U1 (MaxLinear_XR22417-48) input pin(s) left floating (no net, no no-connect flag): U1.43/TEST1#"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "kit-dev-coldfire-xilinx_5213__remove_pullup__4",
+      "bug": "remove_pullup",
+      "detail": "removed pull-up R102 (/CLKMOD1 to +3.3V)",
+      "detected": true,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "floating-signal-input: U102.39/CLKMOD1 on /CLKMOD1 floats at power-on (I/O high-Z, JP101 open/unplugged): no driver and no pull resistor"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "video__remove_pullup__5",
+      "bug": "remove_pullup",
+      "detail": "removed pull-up R29 (Net-(U1-SDA) to +5V)",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 2,
+      "unrelated_new": 0,
+      "matched": [
+        "i2c-missing-pullup: I2C line Net-(U1-SDA) has no pull-up resistor to a supply",
+        "open-drain-no-pullup: U1.5/SDA (24C16) is open-drain but Net-(U1-SDA) has no pull-up (floating)"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "video__pullup_to_ground__0",
+      "bug": "pullup_to_ground",
+      "detail": "pull-up R6 on Net-(U11-FLT#) re-tied from +5V to GND (now a pull-down)",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "active-low-asserted: Active-low input U11.138/FLT# idles at 0.00 V via 10 k\u03a9 on Net-(U11-FLT#) at power-on (I/O high-Z, W2 open/unplugged): held permanently asserted"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "kit-dev-coldfire-xilinx_5213__pullup_to_ground__1",
+      "bug": "pullup_to_ground",
+      "detail": "pull-up R121 on /IRQ-4 re-tied from +3.3V to GND (now a pull-down)",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "active-low-asserted: Active-low input U102.90/~{IRQ4}/PNQ4 idles at 0.00 V via 10 k\u03a9 on /IRQ-4 at power-on (I/O high-Z, MCU_PORT201 open/unplugged): held permanently asserted"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "StickHub__pullup_to_ground__2",
+      "bug": "pullup_to_ground",
+      "detail": "pull-up R5 on Net-(U1-TEST1#) re-tied from +3.3V to GND (now a pull-down)",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "active-low-asserted: Active-low input U1.43/TEST1# idles at 0.00 V via 100 k\u03a9 on Net-(U1-TEST1#): held permanently asserted"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "video__pullup_to_ground__3",
+      "bug": "pullup_to_ground",
+      "detail": "pull-up R1 on /graphic/VOSC re-tied from +5V to GND (now a pull-down)",
+      "detected": true,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "supply-pin-unpowered: Supply pin U7.7/VCC on /graphic/VOSC idles at 0.00 V via 10 \u03a9: tied to ground through the resistor network"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "kit-dev-coldfire-xilinx_5213__pullup_to_ground__4",
+      "bug": "pullup_to_ground",
+      "detail": "pull-up R107 on /BKPT- re-tied from +3.3V to GND (now a pull-down)",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "active-low-asserted: Active-low input U102.76/~{BKPT}/TMS idles at 0.00 V via 4.7 k\u03a9 on /BKPT- at power-on (I/O high-Z, BDM_PORT101 open/unplugged): held permanently asserted"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "StickHub__pullup_to_ground__5",
+      "bug": "pullup_to_ground",
+      "detail": "pull-up R3 on Net-(U1-EXT_RST#) re-tied from +3.3V to GND (now a pull-down)",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "active-low-asserted: Active-low input U1.40/EXT_RST# idles at 0.00 V via 100 k\u03a9 on Net-(U1-EXT_RST#): held permanently asserted"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "video__pullup_wrong_rail__0",
+      "bug": "pullup_wrong_rail",
+      "detail": "pull-up R29 on Net-(U1-SDA) moved from +5V to higher rail +12V",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 2,
+      "unrelated_new": 0,
+      "matched": [
+        "bias-overvoltage: U1.5/SDA idles at 12.00 V via 2.2 k\u03a9 on Net-(U1-SDA), above its 5.3 V limit (U1 I/O rail 5 V + 0.3 V (parts DB))",
+        "bias-overvoltage: U11.127/EWR#/SDA idles at 12.00 V via 2.2 k\u03a9 on Net-(U1-SDA), above its 5.3 V limit (U11 I/O rail 5 V + 0.3 V (inferred from supply pins))"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "StickHub__pullup_wrong_rail__1",
+      "bug": "pullup_wrong_rail",
+      "detail": "pull-up R5 on Net-(U1-TEST1#) moved from +3.3V to higher rail +5V",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "bias-overvoltage: U1.43/TEST1# idles at 5.00 V via 100 k\u03a9 on Net-(U1-TEST1#), above its 3.6 V limit (U1 I/O rail 3.3 V + 0.3 V (parts DB))"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "video__pullup_wrong_rail__2",
+      "bug": "pullup_wrong_rail",
+      "detail": "pull-up R7 on Net-(U11-SNV) moved from +5V to higher rail +12V",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "bias-overvoltage: U11.135/SNV idles at 12.00 V via 10 k\u03a9 on Net-(U11-SNV) with W3 open, above its 5.3 V limit (U11 I/O rail 5 V + 0.3 V (inferred from supply pins))"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "StickHub__pullup_wrong_rail__3",
+      "bug": "pullup_wrong_rail",
+      "detail": "pull-up R3 on Net-(U1-EXT_RST#) moved from +3.3V to higher rail +5V",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "bias-overvoltage: U1.40/EXT_RST# idles at 5.00 V via 100 k\u03a9 on Net-(U1-EXT_RST#), above its 3.6 V limit (U1 I/O rail 3.3 V + 0.3 V (parts DB))"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "video__pullup_wrong_rail__4",
+      "bug": "pullup_wrong_rail",
+      "detail": "pull-up R6 on Net-(U11-FLT#) moved from +5V to higher rail +12V",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "bias-overvoltage: U11.138/FLT# idles at 12.00 V via 10 k\u03a9 on Net-(U11-FLT#) with W2 open, above its 5.3 V limit (U11 I/O rail 5 V + 0.3 V (inferred from supply pins))"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "StickHub__pullup_wrong_rail__5",
+      "bug": "pullup_wrong_rail",
+      "detail": "pull-up R4 on Net-(U1-TEST3#) moved from +3.3V to higher rail +5V",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "bias-overvoltage: U1.45/TEST3# idles at 5.00 V via 100 k\u03a9 on Net-(U1-TEST3#), above its 3.6 V limit (U1 I/O rail 3.3 V + 0.3 V (parts DB))"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "StickHub__cap_undervoltage__0",
+      "bug": "cap_undervoltage",
+      "detail": "C24 voltage rating set to 4 V on +5V",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "cap-overvoltage: C24 (22uF 4V) rated 4 V sits on +5V (5 V)"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "kit-dev-coldfire-xilinx_5213__cap_undervoltage__1",
+      "bug": "cap_undervoltage",
+      "detail": "C110 voltage rating set to 2.5 V on +3.3V",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "cap-overvoltage: C110 (100nF 2.5V) rated 2.5 V sits on +3.3V (3.3 V)"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "complex_hierarchy__cap_undervoltage__2",
+      "bug": "cap_undervoltage",
+      "detail": "C2 voltage rating set to 10 V on +12V",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "cap-overvoltage: C2 (47uF 10V) rated 10 V sits on +12V (12 V)"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "video__cap_undervoltage__3",
+      "bug": "cap_undervoltage",
+      "detail": "C18 voltage rating set to 4 V on +5V",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "cap-overvoltage: C18 (100nF 4V) rated 4 V sits on +5V (5 V)"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "StickHub__cap_undervoltage__4",
+      "bug": "cap_undervoltage",
+      "detail": "C15 voltage rating set to 4 V on +5V",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "cap-overvoltage: C15 (0.1uF 4V) rated 4 V sits on +5V (5 V)"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "kit-dev-coldfire-xilinx_5213__cap_undervoltage__5",
+      "bug": "cap_undervoltage",
+      "detail": "C202 voltage rating set to 2.5 V on +3.3V",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "cap-overvoltage: C202 (100nF 2.5V) rated 2.5 V sits on +3.3V (3.3 V)"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "pic_programmer__short_led_resistor__0",
+      "bug": "short_led_resistor",
+      "detail": "series resistor R21 of LED D12 replaced by a wire (Net-(D12-A) merged into /pic_sockets/VCC_PIC)",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "led-no-current-limit: LED D12 sits between GND and /pic_sockets/VCC_PIC with no series resistor or current driver: current is limited only by the driving pin"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "interf_u__short_led_resistor__1",
+      "bug": "short_led_resistor",
+      "detail": "series resistor R5 of LED D2 replaced by a wire (Net-(D2-A) merged into /LED2)",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "led-no-current-limit: LED D2 sits between GND and /LED2 with no series resistor or current driver: current is limited only by the driving pin"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "kit-dev-coldfire-xilinx_5213__short_led_resistor__2",
+      "bug": "short_led_resistor",
+      "detail": "series resistor R303 of LED D301 replaced by a wire (Net-(D301-A) merged into /xilinx/LED_TEST1)",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "led-no-current-limit: LED D301 sits between GND and /xilinx/LED_TEST1 with no series resistor or current driver: current is limited only by the driving pin"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "interf_u__short_led_resistor__3",
+      "bug": "short_led_resistor",
+      "detail": "series resistor R4 of LED D1 replaced by a wire (Net-(D1-A) merged into /LED1)",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "led-no-current-limit: LED D1 sits between GND and /LED1 with no series resistor or current driver: current is limited only by the driving pin"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "kit-dev-coldfire-xilinx_5213__short_led_resistor__4",
+      "bug": "short_led_resistor",
+      "detail": "series resistor R103 of LED LEDABRT101 replaced by a wire (Net-(LEDABRT101-K) merged into Net-(D101-K))",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "led-no-current-limit: LED LEDABRT101 sits between Net-(D101-K) and +3.3V with no series resistor or current driver: current is limited only by the driving pin"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "kit-dev-coldfire-xilinx_5213__short_led_resistor__5",
+      "bug": "short_led_resistor",
+      "detail": "series resistor R204 of LED LED203 replaced by a wire (Net-(LED203-A) merged into Net-(U201D-O))",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "led-no-current-limit: LED LED203 sits between GND and Net-(U201D-O) with no series resistor or current driver: current is limited only by the driving pin"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "interf_u__remove_crystal_caps__0",
+      "bug": "remove_crystal_caps",
+      "detail": "removed crystal X1 load capacitors C2, C3",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "crystal-no-load-caps: Crystal X1 (8MHz) has no load capacitors to ground on Net-(U9-P{slash}A3) or Net-(C3-Pad1); frequency will be off unless the oscillator has internal load caps"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "video__remove_crystal_caps__1",
+      "bug": "remove_crystal_caps",
+      "detail": "removed crystal X3 load capacitors CV1",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "crystal-no-load-caps: Crystal X3 (4.433618MHz) has no load capacitors to ground on Net-(CV1-Pad1) or Net-(U20-OSC); frequency will be off unless the oscillator has internal load caps"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "kit-dev-coldfire-xilinx_5213__remove_crystal_caps__2",
+      "bug": "remove_crystal_caps",
+      "detail": "removed crystal Y101 load capacitors C106, C107",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "crystal-no-load-caps: Crystal Y101 (8MHz) has no load capacitors to ground on /CLKIN{slash}EXTAL or /XTAL; frequency will be off unless the oscillator has internal load caps"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "video__remove_crystal_caps__3",
+      "bug": "remove_crystal_caps",
+      "detail": "removed crystal X1 load capacitors C49, C50",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "crystal-no-load-caps: Crystal X1 (10MHz) has no load capacitors to ground on Net-(C49-Pad1) or /graphic/XTAL_I; frequency will be off unless the oscillator has internal load caps"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "video__remove_crystal_caps__4",
+      "bug": "remove_crystal_caps",
+      "detail": "removed crystal X2 load capacitors C65, C66",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "crystal-no-load-caps: Crystal X2 (30MHz) has no load capacitors to ground on Net-(U10-XTAL1_OUT) or Net-(U10-XTAL1_IN); frequency will be off unless the oscillator has internal load caps"
+      ],
+      "unmatched": []
+    }
+  ]
+}

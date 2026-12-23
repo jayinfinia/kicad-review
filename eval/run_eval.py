@@ -13,9 +13,12 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
+import os
 import sys
 import time
 from collections import defaultdict
+from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -45,6 +48,11 @@ def findings_for(path: str, mode: str, model: str | None, cache: dict):
     return fs, usage
 
 
+def _rule_findings(job):
+    path, mode = job
+    return findings_for(path, mode, None, {})
+
+
 def fkey(f):
     return (f.rule, f.message) if f.source == "rules" else ("llm", tuple(sorted(f.refs)), tuple(sorted(f.nets)), f.category)
 
@@ -65,6 +73,15 @@ def hits(f, label, design=None) -> bool:
     return bool(set(f.refs) & set(label["refs"])) or bool({leaf(n) for n in f.nets} & nets)
 
 
+def wilson(k: int, n: int, z: float = 1.96) -> tuple[float, float]:
+    """95% Wilson score interval for k successes in n trials."""
+    if not n:
+        return 0.0, 0.0
+    p, den = k / n, 1 + z * z / n
+    mid, half = (p + z * z / (2 * n)) / den, z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / den
+    return max(0.0, mid - half), min(1.0, mid + half)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--variants", default="eval/variants")
@@ -73,6 +90,7 @@ def main(argv=None):
     ap.add_argument("--limit", type=int, default=0, help="first N per bug type (LLM runs cost money)")
     ap.add_argument("--min-severity", choices=["error", "warning", "info"], default="warning")
     ap.add_argument("-o", "--out", default=None)
+    ap.add_argument("--jobs", type=int, default=os.cpu_count() or 1, help="processes for the rule modes")
     a = ap.parse_args(argv)
     sev_ok = {"error": {"error"}, "warning": {"error", "warning"}, "info": {"error", "warning", "info"}}[a.min_severity]
 
@@ -86,6 +104,11 @@ def main(argv=None):
     cache, rows = {}, []
     tokens = defaultdict(int)
     t0 = time.time()
+    if a.mode.startswith("rules") and a.jobs > 1:
+        paths = sorted({m["clean"] for m in manifest} | {str(Path(a.variants) / f"{m['id']}.net") for m in manifest})
+        with ProcessPoolExecutor(a.jobs) as pool:
+            for path, res in zip(paths, pool.map(_rule_findings, [(p, a.mode) for p in paths])):
+                cache[(path, a.mode)] = res
     for m in manifest:
         base, u0 = findings_for(m["clean"], a.mode, a.model, cache)
         var, u1 = findings_for(str(Path(a.variants) / f"{m['id']}.net"), a.mode, a.model, cache)
@@ -97,6 +120,7 @@ def main(argv=None):
         vd = netlist.load(str(Path(a.variants) / f"{m['id']}.net"))
         good = [f for f in new if hits(f, m, vd)]
         rows.append({"id": m["id"], "bug": m["bug"], "detail": m["detail"], "detected": bool(good),
+                     "strict": any(f.category == m["category"] for f in good),
                      "excluded": excluded.get(m["id"]),
                      "new_findings": len(new), "unrelated_new": len(new) - len(good),
                      "matched": [f"{f.rule}: {f.message}" for f in good][:3],
@@ -134,6 +158,13 @@ def main(argv=None):
               f"({total[2]} of {total[2] + total[3]})", "",
               "Findings on the unmodified designs (not scored; may be real issues or false positives): "
               + ", ".join(f"{k} {v}" for k, v in noise.items())]
+    scored = [r for r in rows if not r["excluded"]]
+    n_strict = sum(r["strict"] for r in scored)
+    (lo, hi), (slo, shi) = wilson(total[1], total[0]), wilson(n_strict, total[0])
+    lines += ["", f"Recall {total[1]}/{total[0]}, 95% Wilson interval {lo:.0%} to {hi:.0%}. "
+              f"Strict recall (the finding also has the bug's category) {n_strict}/{total[0]}, "
+              f"{slo:.0%} to {shi:.0%}.",
+              f"Warnings and errors on the unmodified designs: {sum(noise.values())} in total."]
     if tokens.get("input_tokens"):
         lines.append(f"\nTokens: {tokens['input_tokens']:,} in / {tokens['output_tokens']:,} out, "
                      f"{time.time() - t0:.0f}s")

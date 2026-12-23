@@ -6,51 +6,45 @@ writer can round-trip them faithfully.
 """
 from __future__ import annotations
 
+import re
+
 
 class QStr(str):
     """A string that was double-quoted in the source."""
 
 
-def _tokenize(text: str):
-    i, n = 0, len(text)
-    while i < n:
-        c = text[i]
-        if c in " \t\r\n":
-            i += 1
-        elif c in "()":
-            yield c
-            i += 1
-        elif c == '"':
-            i += 1
-            buf = []
-            while i < n and text[i] != '"':
-                if text[i] == "\\" and i + 1 < n:
-                    nxt = text[i + 1]
-                    buf.append({"n": "\n", "t": "\t", '"': '"', "\\": "\\"}.get(nxt, nxt))
-                    i += 2
-                else:
-                    buf.append(text[i])
-                    i += 1
-            i += 1
-            yield QStr("".join(buf))
-        else:
-            j = i
-            while j < n and text[j] not in ' \t\r\n()"':
-                j += 1
-            yield text[i:j]
-            i = j
+_TOKEN = re.compile(r'\s+|([()])|"((?:[^"\\]|\\.)*)"|([^\s()"]+)', re.S)
+_ESCAPE = re.compile(r"\\(.)", re.S)
+_ESCAPES = {"n": "\n", "t": "\t"}
+
+
+def _unescape(m: re.Match) -> str:
+    return _ESCAPES.get(m.group(1), m.group(1))
 
 
 def loads(text: str):
     stack: list[list] = [[]]
-    for tok in _tokenize(text):
-        if tok == "(" and not isinstance(tok, QStr):
-            stack.append([])
-        elif tok == ")" and not isinstance(tok, QStr):
-            done = stack.pop()
-            stack[-1].append(done)
-        else:
-            stack[-1].append(tok)
+    pos = 0
+    for m in _TOKEN.finditer(text):
+        if m.start() != pos:
+            break
+        pos = m.end()
+        kind = m.lastindex
+        if kind == 1:
+            if m.group(1) == "(":
+                stack.append([])
+            elif len(stack) == 1:
+                raise ValueError("unbalanced parentheses")
+            else:
+                done = stack.pop()
+                stack[-1].append(done)
+        elif kind == 2:
+            s = m.group(2)
+            stack[-1].append(QStr(_ESCAPE.sub(_unescape, s) if "\\" in s else s))
+        elif kind == 3:
+            stack[-1].append(m.group(3))
+    if pos != len(text):
+        raise ValueError(f"unterminated string at offset {pos}")
     if len(stack) != 1:
         raise ValueError("unbalanced parentheses")
     return stack[0][0] if len(stack[0]) == 1 else stack[0]

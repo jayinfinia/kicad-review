@@ -1,0 +1,1709 @@
+{
+  "summary": "## Results: mode=rules, min severity=warning\n\n| Bug type | Variants | Detected | Recall | Unrelated new findings |\n|---|---|---|---|---|\n| remove_decoupling | 12 | 12 | 100% | 0 |\n| float_input | 12 | 12 | 100% | 0 |\n| float_power_pin | 12 | 12 | 100% | 0 |\n| supply_to_ground | 12 | 12 | 100% | 0 |\n| rail_typo | 12 | 12 | 100% | 0 |\n| remove_pullup | 12 | 5 | 42% | 0 |\n| pullup_to_ground | 12 | 7 | 58% | 0 |\n| pullup_wrong_rail | 12 | 6 | 50% | 0 |\n| cap_undervoltage | 12 | 12 | 100% | 0 |\n| short_led_resistor | 12 | 10 | 83% | 0 |\n| remove_crystal_caps | 3 | 3 | 100% | 0 |\n| **all** | **123** | **103** | **84%** | **0** |\n\nPrecision of new findings (point at the seeded bug): 100% (125 of 125)\n\nFindings on the unmodified designs (not scored; may be real issues or false positives): cm5_minima 16, jetson_agx_thor_baseboard 47, multichannel_mixer 0, openair_max 3, royalblue54l_feather 10, tinytapeout_demo 1, vme_wren 16\n\nRecall 103/123, 95% Wilson interval 76% to 89%. Strict recall (the finding also has the bug's category) 102/123, 75% to 89%.\nWarnings and errors on the unmodified designs: 93 in total.",
+  "rows": [
+    {
+      "id": "multichannel_mixer__remove_decoupling__0",
+      "bug": "remove_decoupling",
+      "detail": "removed all decoupling caps C12, C21, C3, C30, C39 on +12V",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "missing-decoupling: No capacitor from +12V to ground; IC(s) IC1, IC2, IC3, IC4, IC5 have no decoupling on this rail"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "cm5_minima__remove_decoupling__1",
+      "bug": "remove_decoupling",
+      "detail": "removed all decoupling caps C708, C709, C710, C711, C712 on M2_3V3",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "missing-decoupling: No capacitor from M2_3V3 to ground; IC(s) U703 have no decoupling on this rail"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "tinytapeout_demo__remove_decoupling__2",
+      "bug": "remove_decoupling",
+      "detail": "removed all decoupling caps C32, C40, C41 on /RP2040/DVDD",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "missing-decoupling: No capacitor from /RP2040/DVDD to ground; IC(s) U6 have no decoupling on this rail"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "royalblue54l_feather__remove_decoupling__3",
+      "bug": "remove_decoupling",
+      "detail": "removed all decoupling caps C2, C3, C4 on VSYS",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "missing-decoupling: No capacitor from VSYS to ground; IC(s) U2 have no decoupling on this rail"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "jetson_agx_thor_baseboard__remove_decoupling__4",
+      "bug": "remove_decoupling",
+      "detail": "removed all decoupling caps C197, C209, C217, C225, C272, C304, C36, C387, C40 on +3V3_AON",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "missing-decoupling: No capacitor from +3V3_AON to ground; IC(s) U22, U50, U54, U60, U66, U72, U74, U76 have no decoupling on this rail"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "vme_wren__remove_decoupling__5",
+      "bug": "remove_decoupling",
+      "detail": "removed all decoupling caps C272, C273, C33, C34, C35, C36, C37, C38, C39, C40, C41, C79, C80, C81, C82, C85, C86 on P0V85",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "missing-decoupling: No capacitor from P0V85 to ground; IC(s) IC14 have no decoupling on this rail"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "cm5_minima__remove_decoupling__6",
+      "bug": "remove_decoupling",
+      "detail": "removed all decoupling caps C503, C601 on +3V3_PI",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "missing-decoupling: No capacitor from +3V3_PI to ground; IC(s) U1 have no decoupling on this rail"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "tinytapeout_demo__remove_decoupling__7",
+      "bug": "remove_decoupling",
+      "detail": "removed all decoupling caps C6 on +5V",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "missing-decoupling: No capacitor from +5V to ground; IC(s) U2 have no decoupling on this rail"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "royalblue54l_feather__remove_decoupling__8",
+      "bug": "remove_decoupling",
+      "detail": "removed all decoupling caps C11 on +BATT",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "missing-decoupling: No capacitor from +BATT to ground; IC(s) U2 have no decoupling on this rail"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "jetson_agx_thor_baseboard__remove_decoupling__9",
+      "bug": "remove_decoupling",
+      "detail": "removed all decoupling caps C10, C11, C117, C118, C119, C124, C125, C126, C131, C132, C157, C159, C166, C167, C168, C170, C171, C180, C189, C198, C199, C2, C203, C204, C205, C207, C208, C210, C312, C313, C355, C356, C47, C71, C74, C85, C87, C89, C91, C93, C94, C96, C98 on +3V3",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "missing-decoupling: No capacitor from +3V3 to ground; IC(s) U1, U14, U21, U30, U33, U45, U47, U48, U49, U5, U53, U55, U71, U78, U80 have no decoupling on this rail"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "vme_wren__remove_decoupling__10",
+      "bug": "remove_decoupling",
+      "detail": "removed all decoupling caps C19, C291 on MGT_0V85",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "missing-decoupling: No capacitor from MGT_0V85 to ground; IC(s) IC14, IC31 have no decoupling on this rail"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "cm5_minima__remove_decoupling__11",
+      "bug": "remove_decoupling",
+      "detail": "removed all decoupling caps C101, C102, C501, C701, C704, C705, C706 on +5V",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "missing-decoupling: No capacitor from +5V to ground; IC(s) Module301, U405, U602, U701, U702 have no decoupling on this rail"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "royalblue54l_feather__float_input__0",
+      "bug": "float_input",
+      "detail": "disconnected input U4.6/CLK_6 from /Connectors/SPI.SCK",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "floating-input: U4 (W25Q16JVUXIQ) input pin(s) left floating (no net, no no-connect flag): U4.6/CLK_6"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "cm5_minima__float_input__1",
+      "bug": "float_input",
+      "detail": "disconnected input Module302.133/MIPI0_D2_N_133 from /CM5/DPHY0_P.D2_N",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "floating-input: Module302 (ComputeModule5-CM5) input pin(s) left floating (no net, no no-connect flag): Module302.133/MIPI0_D2_N_133"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "jetson_agx_thor_baseboard__float_input__2",
+      "bug": "float_input",
+      "detail": "disconnected input U33.16/DP2_N_16 from /SoM_IO2/DP0.TX2-",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "floating-input: U33 (TUSB1046-DCIRNQ) input pin(s) left floating (no net, no no-connect flag): U33.16/DP2_N_16"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "tinytapeout_demo__float_input__3",
+      "bug": "float_input",
+      "detail": "removed tie-off: U1.8/CC_8 no longer tied to GND",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "floating-input: U1 (157112V12700) input pin(s) left floating (no net, no no-connect flag): U1.8/CC_8"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "vme_wren__float_input__4",
+      "bug": "float_input",
+      "detail": "disconnected input IC142.5/2A_5 from /vme_interface/vme_buffers_addr/VMEPX.BG3IN",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "floating-input: IC142 (SN74LVTH125RGY) input pin(s) left floating (no net, no no-connect flag): IC142.5/2A_5"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "multichannel_mixer__float_input__5",
+      "bug": "float_input",
+      "detail": "disconnected input IC3.3/IN+_3 from vbias",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "floating-input: IC3 (TL072CD) input pin(s) left floating (no net, no no-connect flag): IC3.3/IN+_3"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "royalblue54l_feather__float_input__6",
+      "bug": "float_input",
+      "detail": "disconnected input U1.K3/SWDCLK_K3 from /Debugger/SWD_TRG.SWDCLK",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "floating-input: U1 (BM15x) input pin(s) left floating (no net, no no-connect flag): U1.K3/SWDCLK_K3"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "cm5_minima__float_input__7",
+      "bug": "float_input",
+      "detail": "disconnected input Module302.153/HDMI0_HOTPLUG_153 from /CM5/HDMI_PI.HOTPLUG",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "floating-input: Module302 (ComputeModule5-CM5) input pin(s) left floating (no net, no no-connect flag): Module302.153/HDMI0_HOTPLUG_153"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "jetson_agx_thor_baseboard__float_input__8",
+      "bug": "float_input",
+      "detail": "disconnected input U46.4/EN_4 from /CSI/CAM_CTRL.CSIB_PEN",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "floating-input: U46 (AP22615A_TSOT26) input pin(s) left floating (no net, no no-connect flag): U46.4/EN_4"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "tinytapeout_demo__float_input__9",
+      "bug": "float_input",
+      "detail": "disconnected input U5.6/CLK_6 from /RP2040/QSPI_CLK",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "floating-input: U5 (W25Q32JVSS) input pin(s) left floating (no net, no no-connect flag): U5.6/CLK_6"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "vme_wren__float_input__10",
+      "bug": "float_input",
+      "detail": "disconnected input IC105.13/4~{OE}_13 from /io_drivers_fp/bank3/EN1",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "floating-input: IC105 (SN74LVTH125RGY) input pin(s) left floating (no net, no no-connect flag): IC105.13/4~{OE}_13"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "multichannel_mixer__float_input__11",
+      "bug": "float_input",
+      "detail": "disconnected input IC4.2/IN-_2 from Net-(IC4A-IN-)",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "floating-input: IC4 (TL072CD) input pin(s) left floating (no net, no no-connect flag): IC4.2/IN-_2"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "cm5_minima__float_power_pin__0",
+      "bug": "float_power_pin",
+      "detail": "disconnected supply pin U1.1/VDD_IO_1 from +3V3_PI",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "unconnected-power-pin: U1 (LIS3DH) power pin(s) not connected: U1.1/VDD_IO_1"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "jetson_agx_thor_baseboard__float_power_pin__1",
+      "bug": "float_power_pin",
+      "detail": "disconnected supply pin U11.1/V_{IN}_1 from VCC",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "unconnected-power-pin: U11 (SIC431AED-T1-GE3) power pin(s) not connected: U11.1/V_{IN}_1"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "royalblue54l_feather__float_power_pin__2",
+      "bug": "float_power_pin",
+      "detail": "disconnected supply pin U2.12/VDDIO_12 from VDD",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "unconnected-power-pin: U2 (nPM1300-QEXX) power pin(s) not connected: U2.12/VDDIO_12"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "vme_wren__float_power_pin__3",
+      "bug": "float_power_pin",
+      "detail": "disconnected supply pin IC30.23/VO_LDO_23 from VCC_PSPLL",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "unconnected-power-pin: IC30 (IRPS5401MTRPBF) power pin(s) not connected: IC30.23/VO_LDO_23"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "tinytapeout_demo__float_power_pin__4",
+      "bug": "float_power_pin",
+      "detail": "disconnected supply pin U6.44/VREG_IN_44 from +3V3",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "unconnected-power-pin: U6 (RP2040) power pin(s) not connected: U6.44/VREG_IN_44"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "multichannel_mixer__float_power_pin__5",
+      "bug": "float_power_pin",
+      "detail": "disconnected supply pin IC5.8/V+_8 from +12V",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "unconnected-power-pin: IC5 (TL072CD) power pin(s) not connected: IC5.8/V+_8"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "cm5_minima__float_power_pin__6",
+      "bug": "float_power_pin",
+      "detail": "disconnected supply pin Module301.77/+5v_(Input)_77 from +5V",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "unconnected-power-pin: Module301 (ComputeModule5-CM5) power pin(s) not connected: Module301.77/+5v_(Input)_77"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "jetson_agx_thor_baseboard__float_power_pin__7",
+      "bug": "float_power_pin",
+      "detail": "disconnected supply pin U2.8/VCC_8 from /Expansion connector/+3V3_AUX",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "unconnected-power-pin: U2 (AT24CS01_SOIC8) power pin(s) not connected: U2.8/VCC_8"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "royalblue54l_feather__float_power_pin__8",
+      "bug": "float_power_pin",
+      "detail": "disconnected supply pin U1.B8/VDD_B8 from VDD",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "unconnected-power-pin: U1 (BM15x) power pin(s) not connected: U1.B8/VDD_B8"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "vme_wren__float_power_pin__9",
+      "bug": "float_power_pin",
+      "detail": "disconnected supply pin IC14.P12/VCCADC_P12 from VCC_PSADC",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "unconnected-power-pin: IC14 (XCZU4CG-1SFVC784E) power pin(s) not connected: IC14.P12/VCCADC_P12"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "tinytapeout_demo__float_power_pin__10",
+      "bug": "float_power_pin",
+      "detail": "disconnected supply pin U6.23/DVDD_23 from /RP2040/DVDD",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "unconnected-power-pin: U6 (RP2040) power pin(s) not connected: U6.23/DVDD_23"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "multichannel_mixer__float_power_pin__11",
+      "bug": "float_power_pin",
+      "detail": "disconnected supply pin IC2.8/V+_8 from +12V",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "unconnected-power-pin: IC2 (TL072CD) power pin(s) not connected: IC2.8/V+_8"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "tinytapeout_demo__supply_to_ground__0",
+      "bug": "supply_to_ground",
+      "detail": "supply pin U7.8/VCC_8 moved from +3V3 to GND",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "supply-pin-on-ground: U7.8/VCC_8 looks like a supply pin but is tied to ground net GND"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "multichannel_mixer__supply_to_ground__1",
+      "bug": "supply_to_ground",
+      "detail": "supply pin IC1.8/V+_8 moved from +12V to GND",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "supply-pin-on-ground: IC1.8/V+_8 looks like a supply pin but is tied to ground net GND"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "royalblue54l_feather__supply_to_ground__2",
+      "bug": "supply_to_ground",
+      "detail": "supply pin U1.B8/VDD_B8 moved from VDD to GND",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "supply-pin-on-ground: U1.B8/VDD_B8 looks like a supply pin but is tied to ground net GND"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "vme_wren__supply_to_ground__3",
+      "bug": "supply_to_ground",
+      "detail": "supply pin IC14.T18/VCC_PSPLL_T18 moved from VCC_PSPLL to GND",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "supply-pin-on-ground: IC14.T18/VCC_PSPLL_T18 looks like a supply pin but is tied to ground net GND"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "cm5_minima__supply_to_ground__4",
+      "bug": "supply_to_ground",
+      "detail": "supply pin U602.5/VCC_5 moved from +5V to GND",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "supply-pin-on-ground: U602.5/VCC_5 looks like a supply pin but is tied to ground net GND"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "jetson_agx_thor_baseboard__supply_to_ground__5",
+      "bug": "supply_to_ground",
+      "detail": "supply pin U30.5/VIN_3V3_5 moved from +3V3 to GND",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "supply-pin-on-ground: U30.5/VIN_3V3_5 looks like a supply pin but is tied to ground net GND"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "tinytapeout_demo__supply_to_ground__6",
+      "bug": "supply_to_ground",
+      "detail": "supply pin U6.23/DVDD_23 moved from /RP2040/DVDD to GND",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "supply-pin-on-ground: U6.23/DVDD_23 looks like a supply pin but is tied to ground net GND"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "multichannel_mixer__supply_to_ground__7",
+      "bug": "supply_to_ground",
+      "detail": "supply pin IC5.8/V+_8 moved from +12V to GND",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "supply-pin-on-ground: IC5.8/V+_8 looks like a supply pin but is tied to ground net GND"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "royalblue54l_feather__supply_to_ground__8",
+      "bug": "supply_to_ground",
+      "detail": "supply pin U4.8/VCC_8 moved from VDD to GND",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "supply-pin-on-ground: U4.8/VCC_8 looks like a supply pin but is tied to ground net GND"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "vme_wren__supply_to_ground__9",
+      "bug": "supply_to_ground",
+      "detail": "supply pin IC14.P12/VCCADC_P12 moved from VCC_PSADC to GND",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "supply-pin-on-ground: IC14.P12/VCCADC_P12 looks like a supply pin but is tied to ground net GND"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "cm5_minima__supply_to_ground__10",
+      "bug": "supply_to_ground",
+      "detail": "supply pin U1.14/VDD_14 moved from +3V3_PI to GND",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "supply-pin-on-ground: U1.14/VDD_14 looks like a supply pin but is tied to ground net GND"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "jetson_agx_thor_baseboard__supply_to_ground__11",
+      "bug": "supply_to_ground",
+      "detail": "supply pin U33.1/VCC_1 moved from +3V3 to GND",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "supply-pin-on-ground: U33.1/VCC_1 looks like a supply pin but is tied to ground net GND"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "tinytapeout_demo__rail_typo__0",
+      "bug": "rail_typo",
+      "detail": "U5 supply pins moved from +3V3 to misspelled rail +3.3V",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 3,
+      "unrelated_new": 0,
+      "matched": [
+        "missing-decoupling: No capacitor from +3.3V to ground; IC(s) U5 have no decoupling on this rail",
+        "single-pin-rail: Supply net +3.3V connects only to U5.8/VCC_8; check for a misspelled power label",
+        "split-rail: Rails +3.3V, +3V3 all look like 3.3 V but are separate nets; if they should be the same supply, one side is not powered"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "cm5_minima__rail_typo__1",
+      "bug": "rail_typo",
+      "detail": "Module301 supply pins moved from +5V to misspelled rail +5V0",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 2,
+      "unrelated_new": 0,
+      "matched": [
+        "missing-decoupling: No capacitor from +5V0 to ground; IC(s) Module301 have no decoupling on this rail",
+        "split-rail: Rails +5V, +5V0 all look like 5 V but are separate nets; if they should be the same supply, one side is not powered"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "royalblue54l_feather__rail_typo__2",
+      "bug": "rail_typo",
+      "detail": "U4 supply pins moved from VDD to misspelled rail VDD1",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 2,
+      "unrelated_new": 0,
+      "matched": [
+        "missing-decoupling: No capacitor from VDD1 to ground; IC(s) U4 have no decoupling on this rail",
+        "single-pin-rail: Supply net VDD1 connects only to U4.8/VCC_8; check for a misspelled power label"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "jetson_agx_thor_baseboard__rail_typo__3",
+      "bug": "rail_typo",
+      "detail": "U65 supply pins moved from VCC_IN to misspelled rail VCC_IN_",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 2,
+      "unrelated_new": 0,
+      "matched": [
+        "missing-decoupling: No capacitor from VCC_IN_ to ground; IC(s) U65 have no decoupling on this rail",
+        "single-pin-rail: Supply net VCC_IN_ connects only to U65.1/V_{IN}_1; check for a misspelled power label"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "vme_wren__rail_typo__4",
+      "bug": "rail_typo",
+      "detail": "IC30 supply pins moved from VCC_PSPLL to misspelled rail VCC_PSPLL_",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 2,
+      "unrelated_new": 0,
+      "matched": [
+        "missing-decoupling: No capacitor from VCC_PSPLL_ to ground; IC(s) IC30 have no decoupling on this rail",
+        "single-pin-rail: Supply net VCC_PSPLL_ connects only to IC30.23/VO_LDO_23; check for a misspelled power label"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "multichannel_mixer__rail_typo__5",
+      "bug": "rail_typo",
+      "detail": "IC5 supply pins moved from +12V to misspelled rail +12V0",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 3,
+      "unrelated_new": 0,
+      "matched": [
+        "missing-decoupling: No capacitor from +12V0 to ground; IC(s) IC5 have no decoupling on this rail",
+        "single-pin-rail: Supply net +12V0 connects only to IC5.8/V+_8; check for a misspelled power label",
+        "split-rail: Rails +12V, +12V0 all look like 12 V but are separate nets; if they should be the same supply, one side is not powered"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "tinytapeout_demo__rail_typo__6",
+      "bug": "rail_typo",
+      "detail": "U7 supply pins moved from +3V3 to misspelled rail +3.3V",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 3,
+      "unrelated_new": 0,
+      "matched": [
+        "missing-decoupling: No capacitor from +3.3V to ground; IC(s) U7 have no decoupling on this rail",
+        "single-pin-rail: Supply net +3.3V connects only to U7.8/VCC_8; check for a misspelled power label",
+        "split-rail: Rails +3.3V, +3V3 all look like 3.3 V but are separate nets; if they should be the same supply, one side is not powered"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "cm5_minima__rail_typo__7",
+      "bug": "rail_typo",
+      "detail": "U602 supply pins moved from +5V to misspelled rail +5V0",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 3,
+      "unrelated_new": 0,
+      "matched": [
+        "missing-decoupling: No capacitor from +5V0 to ground; IC(s) U602 have no decoupling on this rail",
+        "single-pin-rail: Supply net +5V0 connects only to U602.5/VCC_5; check for a misspelled power label",
+        "split-rail: Rails +5V, +5V0 all look like 5 V but are separate nets; if they should be the same supply, one side is not powered"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "royalblue54l_feather__rail_typo__8",
+      "bug": "rail_typo",
+      "detail": "U6 supply pins moved from VDD to misspelled rail VDD1",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 2,
+      "unrelated_new": 0,
+      "matched": [
+        "missing-decoupling: No capacitor from VDD1 to ground; IC(s) U6 have no decoupling on this rail",
+        "single-pin-rail: Supply net VDD1 connects only to U6.15/V_{CCB}_15; check for a misspelled power label"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "jetson_agx_thor_baseboard__rail_typo__9",
+      "bug": "rail_typo",
+      "detail": "U14 supply pins moved from +3V3 to misspelled rail +3.3V",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 3,
+      "unrelated_new": 0,
+      "matched": [
+        "missing-decoupling: No capacitor from +3.3V to ground; IC(s) U14 have no decoupling on this rail",
+        "single-pin-rail: Supply net +3.3V connects only to U14.1/VDD_1; check for a misspelled power label",
+        "split-rail: Rails +3.3V, +3V3, +3V3_AON, /DCDC/3V3_BOOT, /DCDC/3V3_FB, /DCDC/3V3_MODE1, /DCDC/3V3_MODE2, /DCDC/3V3_OUT, /DCDC/3V3_PHASE, /DCDC/3V3_SW, /DCDC/3V3_VDD, /DCDC/3V3_VDRV, /Expansion connector/+3V3_AUX, /Expansion connector/+3V3_FMC, /M.2/3V3_M2, /Power/3V3_LDO all look like 3.3 V but are separate nets; if they should be the same supply, one side is not powered"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "multichannel_mixer__rail_typo__10",
+      "bug": "rail_typo",
+      "detail": "IC4 supply pins moved from +12V to misspelled rail +12V0",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 3,
+      "unrelated_new": 0,
+      "matched": [
+        "missing-decoupling: No capacitor from +12V0 to ground; IC(s) IC4 have no decoupling on this rail",
+        "single-pin-rail: Supply net +12V0 connects only to IC4.8/V+_8; check for a misspelled power label",
+        "split-rail: Rails +12V, +12V0 all look like 12 V but are separate nets; if they should be the same supply, one side is not powered"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "tinytapeout_demo__rail_typo__11",
+      "bug": "rail_typo",
+      "detail": "U4 supply pins moved from +3V3 to misspelled rail +3.3V",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 3,
+      "unrelated_new": 0,
+      "matched": [
+        "missing-decoupling: No capacitor from +3.3V to ground; IC(s) U4 have no decoupling on this rail",
+        "single-pin-rail: Supply net +3.3V connects only to U4.16/VCC_16; check for a misspelled power label",
+        "split-rail: Rails +3.3V, +3V3 all look like 3.3 V but are separate nets; if they should be the same supply, one side is not powered"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "cm5_minima__remove_pullup__0",
+      "bug": "remove_pullup",
+      "detail": "removed pull-up R102 (/CM5/GPIO_VREF to +3V3_PI)",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "multichannel_mixer__remove_pullup__1",
+      "bug": "remove_pullup",
+      "detail": "removed pull-up R1 (Net-(IC1B-IN+) to +12V)",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "royalblue54l_feather__remove_pullup__2",
+      "bug": "remove_pullup",
+      "detail": "removed pull-up R5 (/nPM1300/NPM1300.SCL to VDD)",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "i2c-missing-pullup: I2C line /nPM1300/NPM1300.SCL has no pull-up resistor to a supply"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "jetson_agx_thor_baseboard__remove_pullup__3",
+      "bug": "remove_pullup",
+      "detail": "removed pull-up R103 (/USB Debug, PD/DEBUG_SCL to +3V3)",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "i2c-missing-pullup: I2C line /USB Debug, PD/DEBUG_SCL has no pull-up resistor to a supply"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "vme_wren__remove_pullup__4",
+      "bug": "remove_pullup",
+      "detail": "removed pull-up R206 (Net-(IC30-FB__L) to VCC_PSPLL)",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "tinytapeout_demo__remove_pullup__5",
+      "bug": "remove_pullup",
+      "detail": "removed pull-up R35 (/RP2040/QSPI_SD2 to +3V3)",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "cm5_minima__remove_pullup__6",
+      "bug": "remove_pullup",
+      "detail": "removed pull-up R107 (Net-(U1-CS) to +3V3_PI)",
+      "detected": true,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "floating-input: U1 (LIS3DH) input pin(s) left floating (no net, no no-connect flag): U1.8/CS_8"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "royalblue54l_feather__remove_pullup__7",
+      "bug": "remove_pullup",
+      "detail": "removed pull-up R2 (/Connectors/I2C.SCL to VDD)",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "i2c-missing-pullup: I2C line /Connectors/I2C.SCL has no pull-up resistor to a supply"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "jetson_agx_thor_baseboard__remove_pullup__8",
+      "bug": "remove_pullup",
+      "detail": "removed pull-up R46 (Net-(U21-USB2DN_DM3) to +3V3)",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "tinytapeout_demo__remove_pullup__9",
+      "bug": "remove_pullup",
+      "detail": "removed pull-up R45 (Net-(U7-IO3) to +3V3)",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "cm5_minima__remove_pullup__10",
+      "bug": "remove_pullup",
+      "detail": "removed pull-up R103 (/CM5/GPIO_VREF to +1V8)",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "royalblue54l_feather__remove_pullup__11",
+      "bug": "remove_pullup",
+      "detail": "removed pull-up R7 (/nPM1300/NPM1300.SDA to VDD)",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "i2c-missing-pullup: I2C line /nPM1300/NPM1300.SDA has no pull-up resistor to a supply"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "jetson_agx_thor_baseboard__pullup_to_ground__0",
+      "bug": "pullup_to_ground",
+      "detail": "pull-up R321 on /USB Hub/HUB_SPI_CE_N re-tied from +3V3 to GND (now a pull-down)",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "royalblue54l_feather__pullup_to_ground__1",
+      "bug": "pullup_to_ground",
+      "detail": "pull-up R7 on /nPM1300/NPM1300.SDA re-tied from VDD to GND (now a pull-down)",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "i2c-missing-pullup: I2C line /nPM1300/NPM1300.SDA has no pull-up resistor to a supply (R7 goes to ground instead: pull-down, not pull-up)"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "tinytapeout_demo__pullup_to_ground__2",
+      "bug": "pullup_to_ground",
+      "detail": "pull-up R43 on Caravel_CSB re-tied from +3V3 to GND (now a pull-down)",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "active-low-asserted: Active-low input U7.1/~{CS}_1 idles at 0.00 V via 10 k\u03a9 on Caravel_CSB at power-on (I/O high-Z, J4 open/unplugged): held permanently asserted"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "jetson_agx_thor_baseboard__pullup_to_ground__3",
+      "bug": "pullup_to_ground",
+      "detail": "pull-up R67 on /USB Hub/~{RESET} re-tied from +3V3 to GND (now a pull-down)",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "reset-floating: Reset input(s) U21.1/RESET_N_1 on /USB Hub/~{RESET} have no pull-up and no driver"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "royalblue54l_feather__pullup_to_ground__4",
+      "bug": "pullup_to_ground",
+      "detail": "pull-up R5 on /nPM1300/NPM1300.SCL re-tied from VDD to GND (now a pull-down)",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "i2c-missing-pullup: I2C line /nPM1300/NPM1300.SCL has no pull-up resistor to a supply (R5 goes to ground instead: pull-down, not pull-up)"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "tinytapeout_demo__pullup_to_ground__5",
+      "bug": "pullup_to_ground",
+      "detail": "pull-up R9 on boot_mode re-tied from +3V3 to GND (now a pull-down)",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "active-low-asserted: Active-low input U5.1/~{CS}_1 idles at 0.00 V via 10 k\u03a9 on boot_mode at power-on (I/O high-Z, J11 open/unplugged): held permanently asserted"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "jetson_agx_thor_baseboard__pullup_to_ground__6",
+      "bug": "pullup_to_ground",
+      "detail": "pull-up R116 on /SoM_IO2/DP0.AUX- re-tied from +3V3 to GND (now a pull-down)",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "jetson_agx_thor_baseboard__pullup_to_ground__7",
+      "bug": "pullup_to_ground",
+      "detail": "pull-up R289 on Net-(U70-~{CLR}) re-tied from +5V_AON to GND (now a pull-down)",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "jetson_agx_thor_baseboard__pullup_to_ground__8",
+      "bug": "pullup_to_ground",
+      "detail": "pull-up R344 on Net-(U71-~{RESET}) re-tied from +3V3 to GND (now a pull-down)",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "reset-floating: Reset input(s) U71.1/~{RESET}_1 on Net-(U71-~{RESET}) have no pull-up and no driver"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "jetson_agx_thor_baseboard__pullup_to_ground__9",
+      "bug": "pullup_to_ground",
+      "detail": "pull-up R288 on Net-(D54-A) re-tied from +5V_AON to GND (now a pull-down)",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "jetson_agx_thor_baseboard__pullup_to_ground__10",
+      "bug": "pullup_to_ground",
+      "detail": "pull-up R224 on Net-(U70-~{CLR}) re-tied from +5V_SOM to GND (now a pull-down)",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "jetson_agx_thor_baseboard__pullup_to_ground__11",
+      "bug": "pullup_to_ground",
+      "detail": "pull-up R167 on /CSI/I2C_MUX_RESET re-tied from +1V8 to GND (now a pull-down)",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "reset-floating: Reset input(s) U43.24/~{RESET}_24 on /CSI/I2C_MUX_RESET have no pull-up and no driver"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "cm5_minima__pullup_wrong_rail__0",
+      "bug": "pullup_wrong_rail",
+      "detail": "pull-up R102 on /CM5/GPIO_VREF moved from +3V3_PI to higher rail +5V",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "tinytapeout_demo__pullup_wrong_rail__1",
+      "bug": "pullup_wrong_rail",
+      "detail": "pull-up R47 on Caravel_D1 moved from +3V3 to higher rail +5V",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "bias-overvoltage: U7.2/DO(IO1)_2 idles at 5.00 V via 10 k\u03a9 on Caravel_D1, above its 3.6 V limit (U7 I/O rail 3.3 V + 0.3 V (inferred from supply pins))"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "jetson_agx_thor_baseboard__pullup_wrong_rail__2",
+      "bug": "pullup_wrong_rail",
+      "detail": "pull-up R321 on /USB Hub/HUB_SPI_CE_N moved from +3V3 to higher rail +20V",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "cm5_minima__pullup_wrong_rail__3",
+      "bug": "pullup_wrong_rail",
+      "detail": "pull-up R103 on /CM5/GPIO_VREF moved from +1V8 to higher rail +5V",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "tinytapeout_demo__pullup_wrong_rail__4",
+      "bug": "pullup_wrong_rail",
+      "detail": "pull-up R46 on Caravel_D0 moved from +3V3 to higher rail +5V",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "bias-overvoltage: U7.5/DI(IO0)_5 idles at 5.00 V via 10 k\u03a9 on Caravel_D0, above its 3.6 V limit (U7 I/O rail 3.3 V + 0.3 V (inferred from supply pins))"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "jetson_agx_thor_baseboard__pullup_wrong_rail__5",
+      "bug": "pullup_wrong_rail",
+      "detail": "pull-up R344 on Net-(U71-~{RESET}) moved from +3V3 to higher rail +20V",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "cm5_minima__pullup_wrong_rail__6",
+      "bug": "pullup_wrong_rail",
+      "detail": "pull-up R107 on Net-(U1-CS) moved from +3V3_PI to higher rail +5V",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "bias-overvoltage: U1.8/CS_8 idles at 5.00 V via 10 k\u03a9 on Net-(U1-CS), above its 3.6 V limit (U1 I/O rail 3.3 V + 0.3 V (inferred from supply pins))"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "tinytapeout_demo__pullup_wrong_rail__7",
+      "bug": "pullup_wrong_rail",
+      "detail": "pull-up R9 on boot_mode moved from +3V3 to higher rail +5V",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 2,
+      "unrelated_new": 0,
+      "matched": [
+        "bias-overvoltage: U5.1/~{CS}_1 idles at 5.00 V via 10 k\u03a9 on boot_mode, above its 3.6 V limit (U5 I/O rail 3.3 V + 0.3 V (inferred from supply pins))",
+        "bias-overvoltage: U6.56/QSPI_SS_56 idles at 5.00 V via 10 k\u03a9 on boot_mode, above its 3.6 V limit (U6 I/O rail 3.3 V + 0.3 V (inferred from supply pins))"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "jetson_agx_thor_baseboard__pullup_wrong_rail__8",
+      "bug": "pullup_wrong_rail",
+      "detail": "pull-up R159 on /CSI/I2C_MUX_A0 moved from +1V8 to higher rail +20V",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "tinytapeout_demo__pullup_wrong_rail__9",
+      "bug": "pullup_wrong_rail",
+      "detail": "pull-up R38 on /RP2040/QSPI_SD3 moved from +3V3 to higher rail +5V",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 2,
+      "unrelated_new": 0,
+      "matched": [
+        "bias-overvoltage: U5.7/IO3_7 idles at 5.00 V via 10 k\u03a9 on /RP2040/QSPI_SD3, above its 3.6 V limit (U5 I/O rail 3.3 V + 0.3 V (inferred from supply pins))",
+        "bias-overvoltage: U6.51/QSPI_SD3_51 idles at 5.00 V via 10 k\u03a9 on /RP2040/QSPI_SD3, above its 3.6 V limit (U6 I/O rail 3.3 V + 0.3 V (inferred from supply pins))"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "jetson_agx_thor_baseboard__pullup_wrong_rail__10",
+      "bug": "pullup_wrong_rail",
+      "detail": "pull-up R67 on /USB Hub/~{RESET} moved from +3V3 to higher rail +20V",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "tinytapeout_demo__pullup_wrong_rail__11",
+      "bug": "pullup_wrong_rail",
+      "detail": "pull-up R45 on Net-(U7-IO3) moved from +3V3 to higher rail +5V",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "bias-overvoltage: U7.7/IO3_7 idles at 5.00 V via 10 k\u03a9 on Net-(U7-IO3), above its 3.6 V limit (U7 I/O rail 3.3 V + 0.3 V (inferred from supply pins))"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "cm5_minima__cap_undervoltage__0",
+      "bug": "cap_undervoltage",
+      "detail": "C101 voltage rating set to 4 V on +5V",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "cap-overvoltage: C101 (100n 4V) rated 4 V sits on +5V (5 V)"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "tinytapeout_demo__cap_undervoltage__1",
+      "bug": "cap_undervoltage",
+      "detail": "C36 voltage rating set to 2.5 V on +3V3",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "cap-overvoltage: C36 (100nF 2.5V) rated 2.5 V sits on +3V3 (3.3 V)"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "multichannel_mixer__cap_undervoltage__2",
+      "bug": "cap_undervoltage",
+      "detail": "C39 voltage rating set to 10 V on +12V",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "cap-overvoltage: C39 (CC1206_100NF_50V_10%_X7R 10V) rated 10 V sits on +12V (12 V)"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "jetson_agx_thor_baseboard__cap_undervoltage__3",
+      "bug": "cap_undervoltage",
+      "detail": "C298 voltage rating set to 9.6 V on /DCDC/16V_OUT",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "cap-overvoltage: C298 (C_22u_25V_0805 9.6V) rated 9.6 V sits on /DCDC/16V_OUT (16 V)"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "vme_wren__cap_undervoltage__4",
+      "bug": "cap_undervoltage",
+      "detail": "C275 voltage rating set to 4 V on 5VREG",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "cap-overvoltage: C275 (CC0402_1UF_25V_10%_X5R 4V) rated 4 V sits on 5VREG (5 V)"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "openair_max__cap_undervoltage__5",
+      "bug": "cap_undervoltage",
+      "detail": "C43 voltage rating set to 4 V on +5VBAT",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "cap-overvoltage: C43 (10uF 4V) rated 4 V sits on +5VBAT (5 V)"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "cm5_minima__cap_undervoltage__6",
+      "bug": "cap_undervoltage",
+      "detail": "C102 voltage rating set to 4 V on +5V",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "cap-overvoltage: C102 (100n 4V) rated 4 V sits on +5V (5 V)"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "tinytapeout_demo__cap_undervoltage__7",
+      "bug": "cap_undervoltage",
+      "detail": "C59 voltage rating set to 2.5 V on +3V3",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "cap-overvoltage: C59 (1uF 2.5V) rated 2.5 V sits on +3V3 (3.3 V)"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "multichannel_mixer__cap_undervoltage__8",
+      "bug": "cap_undervoltage",
+      "detail": "C12 voltage rating set to 10 V on +12V",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "cap-overvoltage: C12 (CC1206_100NF_50V_10%_X7R 10V) rated 10 V sits on +12V (12 V)"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "jetson_agx_thor_baseboard__cap_undervoltage__9",
+      "bug": "cap_undervoltage",
+      "detail": "C13 voltage rating set to 4 V on +5V_SOM",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "cap-overvoltage: C13 (C_10u_0402 4V) rated 4 V sits on +5V_SOM (5 V)"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "vme_wren__cap_undervoltage__10",
+      "bug": "cap_undervoltage",
+      "detail": "C287 voltage rating set to 4 V on 5VREG",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "cap-overvoltage: C287 (CC0402_2.2UF_16V_10%_X5R 4V) rated 4 V sits on 5VREG (5 V)"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "openair_max__cap_undervoltage__11",
+      "bug": "cap_undervoltage",
+      "detail": "C6 voltage rating set to 2.5 V on +3V3",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "cap-overvoltage: C6 (22uF 2.5V) rated 2.5 V sits on +3V3 (3.3 V)"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "tinytapeout_demo__short_led_resistor__0",
+      "bug": "short_led_resistor",
+      "detail": "series resistor R15 of LED D1 replaced by a wire (Net-(D1-A) merged into +5V)",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "led-no-current-limit: LED D1 sits between GND and +5V with no series resistor or current driver: current is limited only by the driving pin"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "cm5_minima__short_led_resistor__1",
+      "bug": "short_led_resistor",
+      "detail": "series resistor R707 of LED D702 replaced by a wire (Net-(D702-K) merged into Net-(J701-DAS{slash}~{DSS}{slash}~{LED1}))",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "vme_wren__short_led_resistor__2",
+      "bug": "short_led_resistor",
+      "detail": "series resistor R251 of LED LD3 replaced by a wire (Net-(LD3-A) merged into P12V)",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "led-no-current-limit: LED LD3 sits between GND and P12V with no series resistor or current driver: current is limited only by the driving pin"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "jetson_agx_thor_baseboard__short_led_resistor__3",
+      "bug": "short_led_resistor",
+      "detail": "series resistor R182 of LED D28 replaced by a wire (Net-(D28-A) merged into /CSI/CSIA_3V3)",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "led-no-current-limit: LED D28 sits between GND and /CSI/CSIA_3V3 with no series resistor or current driver: current is limited only by the driving pin"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "tinytapeout_demo__short_led_resistor__4",
+      "bug": "short_led_resistor",
+      "detail": "series resistor R18 of LED D3 replaced by a wire (Net-(D3-A) merged into +1V8)",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "led-no-current-limit: LED D3 sits between GND and +1V8 with no series resistor or current driver: current is limited only by the driving pin"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "cm5_minima__short_led_resistor__5",
+      "bug": "short_led_resistor",
+      "detail": "series resistor R606 of LED D606 replaced by a wire (Net-(D606-K) merged into /CM5/nLED_ACTIVITY)",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "jetson_agx_thor_baseboard__short_led_resistor__6",
+      "bug": "short_led_resistor",
+      "detail": "series resistor R109 of LED D19 replaced by a wire (Net-(D19-A) merged into /USB Debug, PD/PDC_GPIO15)",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "led-no-current-limit: LED D19 sits between GND and /USB Debug, PD/PDC_GPIO15 with no series resistor or current driver: current is limited only by the driving pin"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "cm5_minima__short_led_resistor__7",
+      "bug": "short_led_resistor",
+      "detail": "series resistor R605 of LED D605 replaced by a wire (Net-(D605-K) merged into Net-(R605-Pad2))",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "led-no-current-limit: LED D605 sits between Net-(R605-Pad2) and +5V with no series resistor or current driver: current is limited only by the driving pin"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "jetson_agx_thor_baseboard__short_led_resistor__8",
+      "bug": "short_led_resistor",
+      "detail": "series resistor R242 of LED D41 replaced by a wire (Net-(D41-A) merged into /Peripherals/I2C_CONN1_3V3)",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "led-no-current-limit: LED D41 sits between GND and /Peripherals/I2C_CONN1_3V3 with no series resistor or current driver: current is limited only by the driving pin"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "jetson_agx_thor_baseboard__short_led_resistor__9",
+      "bug": "short_led_resistor",
+      "detail": "series resistor R178 of LED D27 replaced by a wire (Net-(D27-A) merged into /CSI/CSIB_5V)",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "led-no-current-limit: LED D27 sits between GND and /CSI/CSIB_5V with no series resistor or current driver: current is limited only by the driving pin"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "jetson_agx_thor_baseboard__short_led_resistor__10",
+      "bug": "short_led_resistor",
+      "detail": "series resistor R156 of LED D24 replaced by a wire (Net-(D24-A) merged into /USB Debug, PD/USBC0_VBUS)",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "led-no-current-limit: LED D24 sits between GND and /USB Debug, PD/USBC0_VBUS with no series resistor or current driver: current is limited only by the driving pin"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "jetson_agx_thor_baseboard__short_led_resistor__11",
+      "bug": "short_led_resistor",
+      "detail": "series resistor R157 of LED D25 replaced by a wire (Net-(D25-A) merged into /USB DP Alt mode/USBC1_VBUS)",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "led-no-current-limit: LED D25 sits between GND and /USB DP Alt mode/USBC1_VBUS with no series resistor or current driver: current is limited only by the driving pin"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "tinytapeout_demo__remove_crystal_caps__0",
+      "bug": "remove_crystal_caps",
+      "detail": "removed crystal X1 load capacitors C1, C10, C12, C14, C15, C16, C17, C18, C19, C23, C26, C27, C28, C31, C33, C34, C35, C36, C37, C38, C39, C4, C43, C5, C56, C57, C58, C59, C60, C61, C7, C8, C9",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 2,
+      "unrelated_new": 0,
+      "matched": [
+        "missing-decoupling: No capacitor from +3V3 to ground; IC(s) U3, U4, U5, U6, U7 have no decoupling on this rail",
+        "crystal-no-load-caps: Crystal X1 (20MHz) has no load capacitors to ground on xclk or +3V3; frequency will be off unless the oscillator has internal load caps"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "royalblue54l_feather__remove_crystal_caps__1",
+      "bug": "remove_crystal_caps",
+      "detail": "removed crystal Y2 load capacitors C18, C20",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "crystal-no-load-caps: Crystal Y2 (32MHz) has no load capacitors to ground on Net-(U5-XC1) or Net-(U5-XC2); frequency will be off unless the oscillator has internal load caps"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "tinytapeout_demo__remove_crystal_caps__2",
+      "bug": "remove_crystal_caps",
+      "detail": "removed crystal Y1 load capacitors C29, C30",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "crystal-no-load-caps: Crystal Y1 (12.0MHz) has no load capacitors to ground on Net-(U6-XIN) or Net-(C30-Pad1); frequency will be off unless the oscillator has internal load caps"
+      ],
+      "unmatched": []
+    }
+  ]
+}

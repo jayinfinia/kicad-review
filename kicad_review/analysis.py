@@ -3,8 +3,9 @@ supply rail, what voltage a rail carries, which parts are ICs/caps/resistors."""
 from __future__ import annotations
 
 import re
+from functools import lru_cache
 
-from .netlist import Component, Design, Pin
+from .netlist import Component, Design, Net, Pin
 
 _GND_RE = re.compile(r"^(GND\w*|\w*GND|VSS\w*|0V|EARTH|COM|AGND|DGND|PGND)$", re.I)
 _PWR_RE = re.compile(r"^([+-]\d+(\.\d+)?V\d*|[+-]?\d+V\d+|VCC\w*|VDD\w*|VBUS\w*|VBAT\w*|VIN\w*|V\+|VEE\w*|"
@@ -18,10 +19,12 @@ def leaf(net: str) -> str:
     return net.rsplit("/", 1)[-1] if net else ""
 
 
+@lru_cache(maxsize=None)
 def is_ground(net: str | None) -> bool:
     return bool(net) and bool(_GND_RE.match(leaf(net)))
 
 
+@lru_cache(maxsize=None)
 def is_power(net: str | None) -> bool:
     return bool(net) and not is_ground(net) and bool(_PWR_RE.match(leaf(net)))
 
@@ -72,9 +75,54 @@ _CONNECTOR_FP = re.compile(r"(Connector|PinHeader|PinSocket|Dsub|D-?SUB|USB_|Hea
                            r"IDC|BNC|SMA_|U\.FL|Jack|Banana|TestPoint)", re.I)
 
 
+@lru_cache(maxsize=None)
+def _is_connector(prefix: str, lib: str, part: str, footprint: str) -> bool:
+    return prefix in _CONNECTOR_PREFIXES or prefix == "TP" or "conn" in lib.lower() \
+        or "conn" in part.lower() or (prefix not in ("U", "IC") and bool(_CONNECTOR_FP.search(footprint or "")))
+
+
 def is_connector(c: Component) -> bool:
-    return c.prefix in _CONNECTOR_PREFIXES or c.prefix == "TP" or "conn" in c.lib.lower() \
-        or "conn" in c.part.lower() or (c.prefix not in ("U", "IC") and bool(_CONNECTOR_FP.search(c.footprint or "")))
+    return _is_connector(c.prefix, c.lib, c.part, c.footprint)
+
+
+def is_test_point(c: Component) -> bool:
+    """A probe pad. Connector-like in the parts list, but it never drives or biases a net."""
+    return c.prefix == "TP" or bool(re.search(r"test_?-?point", f"{c.part} {c.value} {c.footprint}", re.I))
+
+
+def is_led(c: Component) -> bool:
+    return c.prefix == "LED" or bool(re.search(r"(^|[_\-\s:])(RGB_?)?LED([_\-\s:]|$)", f"{c.part} {c.value} {c.footprint}", re.I))
+
+
+def is_clamp(c: Component) -> bool:
+    """ESD/TVS protection array: has a VCC pin, but draws no switching current that needs decoupling."""
+    return bool(re.search(r"(^|[^A-Z])(TVS|ESD)([^A-Z]|$)|USBLC6|^TPD\d|PRTR5V0|SP05\d\d", f"{c.value} {c.part} {c.description}", re.I))
+
+
+def is_supply_net(d: Design, net: str | None) -> bool:
+    """A supply by name, or by function: some part's power pin sits on it (switched rails such as PWR_SDCARD)."""
+    if not net or is_ground(net) or is_unconnected(net):
+        return False
+    if is_power(net):
+        return True
+    types = {p.base_type for p in d.pins_on(net)}
+    if "power_out" in types:
+        return True
+    # Symbols sometimes type an enable as power_in, so a power input alone needs a bypass capacitor beside it.
+    return "power_in" in types and any(
+        is_capacitor(c) and is_ground((other_pin(c, p) or p).net)
+        for p in d.pins_on(net) if (c := d.components.get(p.ref)))
+
+
+def is_differential(c: Component, pin: Pin) -> bool:
+    """True for the negative half of a differential pair (TXBBI-/TXBBI+, CLK_N/CLK_P), whose '-' or '_N'
+    is not an active-low mark."""
+    name = pin.name or ""
+    for neg, poss in (("-", ("+",)), ("_N", ("_P",)), ("_n", ("_p",))):
+        if name.endswith(neg):
+            stem = name[: -len(neg)]
+            return any((q.name or "") == stem + pos for q in c.pins.values() for pos in poss)
+    return False
 
 
 def is_ic(c: Component) -> bool:
@@ -93,20 +141,67 @@ def other_pin(c: Component, pin: Pin) -> Pin | None:
     return None
 
 
-_UNITS = {"p": 1e-12, "n": 1e-9, "u": 1e-6, "µ": 1e-6, "m": 1e-3, "k": 1e3, "K": 1e3, "M": 1e6, "R": 1.0, "": 1.0}
+_UNITS = {"p": 1e-12, "n": 1e-9, "u": 1e-6, "µ": 1e-6, "μ": 1e-6, "m": 1e-3, "k": 1e3, "K": 1e3, "M": 1e6, "R": 1.0,
+          "Ω": 1.0, "": 1.0}
+_CAP_UNITS = {"P": 1e-12, "N": 1e-9, "U": 1e-6}   # upper case only counts next to an F: 100NF, 4.7UF
+_INFIX = re.compile(r"(\d+)([pnuµμmkKMR])(\d+)")                       # 4k7, 2M2, 49R9
+_SUFFIX = re.compile(r"(\d+(?:\.\d+)?)\s?(?:([PNU])F|([pnuµμmkKMRΩ])(?:F|H|Ω|[Oo]hms?)?)(?![A-Za-z])")
 
 
-def parse_value(s: str) -> float | None:
-    """'4.7k' -> 4700, '4k7' -> 4700, '100n' -> 1e-7, '10K 1%' -> 10000, '1uF 10V' -> 1e-6."""
-    if not s:
-        return None
-    tok = s.strip().split()[0].replace(",", ".")
-    m = re.match(r"^(\d+)([pnuµmkKMR])(\d+)", tok)
+def _match_value(text: str, full: bool) -> float | None:
+    find = "fullmatch" if full else "match"
+    m = getattr(_INFIX, find)(text)
     if m:
         return float(f"{m.group(1)}.{m.group(3)}") * _UNITS[m.group(2)]
-    m = re.match(r"^(\d+(?:\.\d+)?)\s*([pnuµmkKMR]?)", tok)
+    m = getattr(_SUFFIX, find)(text)
     if m:
-        return float(m.group(1)) * _UNITS[m.group(2)]
+        return float(m.group(1)) * (_CAP_UNITS[m.group(2)] if m.group(2) else _UNITS[m.group(3)])
+    return None
+
+
+@lru_cache(maxsize=None)
+def parse_value(s: str) -> float | None:
+    """'4.7k' -> 4700, '4k7' -> 4700, '100n' -> 1e-7, '10K 1%' -> 10000, '1uF 10V' -> 1e-6.
+    Also finds the value inside a part name: 'R_10k_0402' -> 10000, 'CC0402_100NF_16V' -> 1e-7."""
+    if not s:
+        return None
+    s = s.strip().replace(",", ".")
+    v = _match_value(s, full=False)
+    if v is not None:
+        return v
+    m = re.match(r"\d+(?:\.\d+)?", s)
+    if m:
+        return float(m.group(0))
+    # Inside a name only tokens with an explicit unit count, so package sizes (0402) and tolerances don't.
+    for tok in re.split(r"[_\s/-]+", s):
+        v = _match_value(tok, full=True)
+        if v is not None:
+            return v
+    return None
+
+
+def not_fitted(c: Component) -> bool:
+    """Marked do-not-populate, by KiCad's DNP attribute or by the usual text in the value."""
+    return c.dnp or bool(re.search(r"(^|[\s_/(,-])(DNP|DNI|DNF|DNM)($|[\s_/),-])", c.value or "", re.I))
+
+
+def as_fitted(d: Design) -> Design:
+    """The board as assembled: passives marked do-not-populate are open circuits, so drop them."""
+    gone = {c.ref for c in d.components.values() if len(c.pins) == 2 and not_fitted(c)}
+    if not gone:
+        return d
+    out = Design(d.name, {r: c for r, c in d.components.items() if r not in gone}, raw=d.raw)
+    out.nets = {n: Net(n, net.code, [p for p in net.nodes if p.ref not in gone]) for n, net in d.nets.items()}
+    return out
+
+
+def supply_voltage(d: Design, net: str) -> float | None:
+    """Voltage of a rail, also when the name only contains it (M2_3V3) and a power pin confirms it is a supply."""
+    if is_power(net):
+        return rail_voltage(net)
+    m = re.search(r"(?:^|[_+-])(\d+)V(\d*)(?:$|_)", leaf(net), re.I)
+    if m and is_supply_net(d, net):
+        return float(f"{m.group(1)}.{m.group(2) or 0}")
     return None
 
 

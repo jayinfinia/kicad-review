@@ -11,6 +11,7 @@ import shutil
 import subprocess
 import tempfile
 from dataclasses import dataclass, field
+from functools import lru_cache
 from pathlib import Path
 
 from . import sexpr
@@ -48,6 +49,12 @@ class Pin:
         return f"{self.ref}.{self.num}{n}"
 
 
+@lru_cache(maxsize=None)
+def _ref_prefix(ref: str) -> str:
+    m = re.match(r"[A-Za-z#]+", ref)
+    return m.group(0).upper() if m else ""
+
+
 @dataclass
 class Component:
     ref: str
@@ -58,11 +65,11 @@ class Component:
     description: str = ""
     fields: dict[str, str] = field(default_factory=dict)
     pins: dict[str, Pin] = field(default_factory=dict)
+    dnp: bool = False       # KiCad's "do not populate" attribute
 
     @property
     def prefix(self) -> str:
-        m = re.match(r"[A-Za-z#]+", self.ref)
-        return m.group(0).upper() if m else ""
+        return _ref_prefix(self.ref)
 
 
 @dataclass
@@ -128,6 +135,7 @@ def parse(text: str, name: str = "design") -> Design:
         for f in find_all(find(c, "fields") or [], "field"):
             if len(f) > 2:
                 comp.fields[value(f, "name", "")] = str(f[2])
+        comp.dnp = any(value(p, "name") == "dnp" for p in find_all(c, "property"))
         for num, pname, ptype in libpins.get((comp.lib, comp.part), []):
             comp.pins[num] = Pin(comp.ref, num, pname, ptype)
         d.components[comp.ref] = comp
@@ -142,12 +150,23 @@ def parse(text: str, name: str = "design") -> Design:
                 pin = Pin(ref, num)
                 if comp:
                     comp.pins[num] = pin
-            pin.name = value(node, "pinfunction", pin.name) or pin.name
+            pin.name = _pin_name(value(node, "pinfunction", ""), pin.name, num)
             pin.type = norm_type(value(node, "pintype", pin.type)) or pin.type
             pin.net = net.name
             net.nodes.append(pin)
         d.nets[net.name] = net
     return d
+
+
+def _pin_name(function: str, lib_name: str, num: str) -> str:
+    """KiCad 10 writes the pin number after the name (pinfunction "~{RESET}_1" for pin 1). Take it off when
+    the symbol library confirms that it isn't part of the name."""
+    if not function:
+        return lib_name
+    stem = function.removesuffix(f"_{num}")
+    if stem != function and lib_name in (stem, "", "~", num):
+        return stem
+    return function
 
 
 def to_netlist_text(d: Design) -> str:

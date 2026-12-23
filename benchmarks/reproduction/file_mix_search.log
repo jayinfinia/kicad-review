@@ -1,0 +1,129 @@
+{('old', 'old'): (0, ''), ('old', 'head'): (0, ''), ('head', 'old'): (0, ''), ('head', 'head'): (0, '')}
+head_head_00000 match 13/16 **all** | **66** | **52** | **79%** | **0** | ['4', '3', '1', '7', '4', '4', '0', '2', '7', '0'] 
+head_head_00001 match 13/16 **all** | **66** | **52** | **79%** | **0** | ['4', '3', '1', '7', '4', '4', '0', '2', '7', '0'] 
+head_head_00010 ERR , in run     alone = dcbias.solve(d, standalone=True) TypeError: solve() got an unexpected keyword argument 'standalone'
+head_head_00011 ERR , in run     alone = dcbias.solve(d, standalone=True) TypeError: solve() got an unexpected keyword argument 'standalone'
+head_head_00100 match 13/16 **all** | **66** | **52** | **79%** | **0** | ['5', '3', '1', '7', '4', '4', '0', '2', '7', '0'] 
+head_head_00101 match 13/16 **all** | **66** | **52** | **79%** | **0** | ['5', '3', '1', '7', '4', '4', '0', '2', '7', '0'] 
+head_head_00110 match 3/16 **all** | **66** | **63** | **95%** | **38** | ['6', '6', '1', '22', '8', '17', '0', '2', '14', '0'] 
+head_head_00111 match 3/16 **all** | **66** | **65** | **98%** | **38** | ['6', '6', '2', '22', '8', '17', '0', '2', '14', '0'] 
+head_head_01000 match 13/16 **all** | **66** | **52** | **79%** | **0** | ['4', '3', '1', '7', '4', '4', '0', '2', '7', '0'] 
+head_head_01001 match 13/16 **all** | **66** | **52** | **79%** | **0** | ['4', '3', '1', '7', '4', '4', '0', '2', '7', '0'] 
+head_head_01010 ERR , in run     alone = dcbias.solve(d, standalone=True) TypeError: solve() got an unexpected keyword argument 'standalone'
+head_head_01011 ERR , in run     alone = dcbias.solve(d, standalone=True) TypeError: solve() got an unexpected keyword argument 'standalone'
+head_head_01100 match 13/16 **all** | **66** | **52** | **79%** | **0** | ['5', '3', '1', '7', '4', '4', '0', '2', '7', '0'] 
+head_head_01101 match 13/16 **all** | **66** | **52** | **79%** | **0** | ['5', '3', '1', '7', '4', '4', '0', '2', '7', '0'] 
+head_head_01110 match 3/16 **all** | **66** | **63** | **95%** | **38** | ['6', '6', '1', '22', '8', '17', '0', '2', '14', '0'] 
+head_head_01111 match 3/16 **all** | **66** | **65** | **98%** | **38** | ['6', '6', '2', '22', '8', '17', '0', '2', '14', '0'] 
+head_head_10000 match 13/16 **all** | **66** | **52** | **79%** | **0** | ['4', '3', '1', '7', '4', '4', '0', '2', '7', '0'] 
+head_head_10001 match 13/16 **all** | **66** | **52** | **79%** | **0** | ['4', '3', '1', '7', '4', '4', '0', '2', '7', '0'] 
+head_head_10010 ERR , in run     alone = dcbias.solve(d, standalone=True) TypeError: solve() got an unexpected keyword argument 'standalone'
+head_head_10011 ERR , in run     alone = dcbias.solve(d, standalone=True) TypeError: solve() got an unexpected keyword argument 'standalone'
+head_head_10100 match 13/16 **all** | **66** | **52** | **79%** | **0** | ['5', '3', '1', '7', '4', '4', '0', '2', '7', '0'] 
+head_head_10101 match 13/16 **all** | **66** | **52** | **79%** | **0** | ['5', '3', '1', '7', '4', '4', '0', '2', '7', '0'] 
+head_head_10110 match 10/16 **all** | **66** | **63** | **95%** | **0** | ['6', '6', '1', '20', '9', '17', '2', '2', '14', '0'] 
+head_head_10111 match 10/16 **all** | **66** | **65** | **98%** | **0** | ['6', '6', '2', '20', '9', '17', '2', '2', '14', '0'] 
+head_head_11000 match 13/16 **all** | **66** | **52** | **79%** | **0** | ['4', '3', '1', '7', '4', '4', '0', '2', '7', '0'] 
+head_head_11001 match 13/16 **all** | **66** | **52** | **79%** | **0** | ['4', '3', '1', '7', '4', '4', '0', '2', '7', '0'] 
+head_head_11010 ERR , in run     alone = dcbias.solve(d, standalone=True) TypeError: solve() got an unexpected keyword argument 'standalone'
+head_head_11011 ERR , in run     alone = dcbias.solve(d, standalone=True) TypeError: solve() got an unexpected keyword argument 'standalone'
+head_head_11100 match 13/16 **all** | **66** | **52** | **79%** | **0** | ['5', '3', '1', '7', '4', '4', '0', '2', '7', '0'] 
+head_head_11101 match 13/16 **all** | **66** | **52** | **79%** | **0** | ['5', '3', '1', '7', '4', '4', '0', '2', '7', '0'] 
+head_head_11110 match 10/16 **all** | **66** | **63** | **95%** | **0** | ['6', '6', '1', '20', '9', '17', '2', '2', '14', '0'] 
+head_head_11111 match 10/16 **all** | **66** | **65** | **98%** | **0** | ['6', '6', '2', '20', '9', '17', '2', '2', '14', '0'] 
+head_old_00000 match 12/16 **all** | **66** | **52** | **79%** | **0** | ['4', '3', '1', '7', '4', '4', '0', '2', '7', '0'] 
+head_old_00001 match 12/16 **all** | **66** | **52** | **79%** | **0** | ['4', '3', '1', '7', '4', '4', '0', '2', '7', '0'] 
+head_old_00010 ERR , in run     alone = dcbias.solve(d, standalone=True) TypeError: solve() got an unexpected keyword argument 'standalone'
+head_old_00011 ERR , in run     alone = dcbias.solve(d, standalone=True) TypeError: solve() got an unexpected keyword argument 'standalone'
+head_old_00100 match 12/16 **all** | **66** | **52** | **79%** | **0** | ['5', '3', '1', '7', '4', '4', '0', '2', '7', '0'] 
+head_old_00101 match 12/16 **all** | **66** | **52** | **79%** | **0** | ['5', '3', '1', '7', '4', '4', '0', '2', '7', '0'] 
+head_old_00110 match 10/16 **all** | **66** | **63** | **95%** | **0** | ['6', '6', '1', '22', '8', '17', '0', '2', '14', '0'] 
+head_old_00111 match 10/16 **all** | **66** | **65** | **98%** | **0** | ['6', '6', '2', '22', '8', '17', '0', '2', '14', '0'] 
+head_old_01000 match 12/16 **all** | **66** | **52** | **79%** | **0** | ['4', '3', '1', '7', '4', '4', '0', '2', '7', '0'] 
+head_old_01001 match 12/16 **all** | **66** | **52** | **79%** | **0** | ['4', '3', '1', '7', '4', '4', '0', '2', '7', '0'] 
+head_old_01010 ERR , in run     alone = dcbias.solve(d, standalone=True) TypeError: solve() got an unexpected keyword argument 'standalone'
+head_old_01011 ERR , in run     alone = dcbias.solve(d, standalone=True) TypeError: solve() got an unexpected keyword argument 'standalone'
+head_old_01100 match 12/16 **all** | **66** | **52** | **79%** | **0** | ['5', '3', '1', '7', '4', '4', '0', '2', '7', '0'] 
+head_old_01101 match 12/16 **all** | **66** | **52** | **79%** | **0** | ['5', '3', '1', '7', '4', '4', '0', '2', '7', '0'] 
+head_old_01110 match 10/16 **all** | **66** | **63** | **95%** | **0** | ['6', '6', '1', '22', '8', '17', '0', '2', '14', '0'] 
+head_old_01111 match 10/16 **all** | **66** | **65** | **98%** | **0** | ['6', '6', '2', '22', '8', '17', '0', '2', '14', '0'] 
+head_old_10000 match 12/16 **all** | **66** | **52** | **79%** | **0** | ['4', '3', '1', '7', '4', '4', '0', '2', '7', '0'] 
+head_old_10001 match 12/16 **all** | **66** | **52** | **79%** | **0** | ['4', '3', '1', '7', '4', '4', '0', '2', '7', '0'] 
+head_old_10010 ERR , in run     alone = dcbias.solve(d, standalone=True) TypeError: solve() got an unexpected keyword argument 'standalone'
+head_old_10011 ERR , in run     alone = dcbias.solve(d, standalone=True) TypeError: solve() got an unexpected keyword argument 'standalone'
+head_old_10100 match 12/16 **all** | **66** | **52** | **79%** | **0** | ['5', '3', '1', '7', '4', '4', '0', '2', '7', '0'] 
+head_old_10101 match 12/16 **all** | **66** | **52** | **79%** | **0** | ['5', '3', '1', '7', '4', '4', '0', '2', '7', '0'] 
+head_old_10110 match 10/16 **all** | **66** | **63** | **95%** | **0** | ['6', '6', '1', '20', '9', '17', '2', '2', '14', '0'] 
+head_old_10111 match 10/16 **all** | **66** | **65** | **98%** | **0** | ['6', '6', '2', '20', '9', '17', '2', '2', '14', '0'] 
+head_old_11000 match 12/16 **all** | **66** | **52** | **79%** | **0** | ['4', '3', '1', '7', '4', '4', '0', '2', '7', '0'] 
+head_old_11001 match 12/16 **all** | **66** | **52** | **79%** | **0** | ['4', '3', '1', '7', '4', '4', '0', '2', '7', '0'] 
+head_old_11010 ERR , in run     alone = dcbias.solve(d, standalone=True) TypeError: solve() got an unexpected keyword argument 'standalone'
+head_old_11011 ERR , in run     alone = dcbias.solve(d, standalone=True) TypeError: solve() got an unexpected keyword argument 'standalone'
+head_old_11100 match 12/16 **all** | **66** | **52** | **79%** | **0** | ['5', '3', '1', '7', '4', '4', '0', '2', '7', '0'] 
+head_old_11101 match 12/16 **all** | **66** | **52** | **79%** | **0** | ['5', '3', '1', '7', '4', '4', '0', '2', '7', '0'] 
+head_old_11110 match 10/16 **all** | **66** | **63** | **95%** | **0** | ['6', '6', '1', '20', '9', '17', '2', '2', '14', '0'] 
+head_old_11111 match 10/16 **all** | **66** | **65** | **98%** | **0** | ['6', '6', '2', '20', '9', '17', '2', '2', '14', '0'] 
+old_head_00000 match 11/16 **all** | **66** | **52** | **79%** | **0** | ['4', '3', '1', '7', '4', '4', '0', '2', '7', '0'] 
+old_head_00001 match 11/16 **all** | **66** | **52** | **79%** | **0** | ['4', '3', '1', '7', '4', '4', '0', '2', '7', '0'] 
+old_head_00010 ERR , in run     alone = dcbias.solve(d, standalone=True) TypeError: solve() got an unexpected keyword argument 'standalone'
+old_head_00011 ERR , in run     alone = dcbias.solve(d, standalone=True) TypeError: solve() got an unexpected keyword argument 'standalone'
+old_head_00100 match 11/16 **all** | **66** | **52** | **79%** | **0** | ['5', '3', '1', '7', '4', '4', '0', '2', '7', '0'] 
+old_head_00101 match 11/16 **all** | **66** | **52** | **79%** | **0** | ['5', '3', '1', '7', '4', '4', '0', '2', '7', '0'] 
+old_head_00110 match 3/16 **all** | **66** | **57** | **86%** | **34** | ['6', '6', '1', '22', '8', '17', '0', '2', '14', '0'] 
+old_head_00111 match 3/16 **all** | **66** | **59** | **89%** | **34** | ['6', '6', '2', '22', '8', '17', '0', '2', '14', '0'] 
+old_head_01000 match 11/16 **all** | **66** | **52** | **79%** | **0** | ['4', '3', '1', '7', '4', '4', '0', '2', '7', '0'] 
+old_head_01001 match 11/16 **all** | **66** | **52** | **79%** | **0** | ['4', '3', '1', '7', '4', '4', '0', '2', '7', '0'] 
+old_head_01010 ERR , in run     alone = dcbias.solve(d, standalone=True) TypeError: solve() got an unexpected keyword argument 'standalone'
+old_head_01011 ERR , in run     alone = dcbias.solve(d, standalone=True) TypeError: solve() got an unexpected keyword argument 'standalone'
+old_head_01100 match 11/16 **all** | **66** | **52** | **79%** | **0** | ['5', '3', '1', '7', '4', '4', '0', '2', '7', '0'] 
+old_head_01101 match 11/16 **all** | **66** | **52** | **79%** | **0** | ['5', '3', '1', '7', '4', '4', '0', '2', '7', '0'] 
+old_head_01110 match 3/16 **all** | **66** | **57** | **86%** | **34** | ['6', '6', '1', '22', '8', '17', '0', '2', '14', '0'] 
+old_head_01111 match 3/16 **all** | **66** | **59** | **89%** | **34** | ['6', '6', '2', '22', '8', '17', '0', '2', '14', '0'] 
+old_head_10000 match 11/16 **all** | **66** | **52** | **79%** | **0** | ['4', '3', '1', '7', '4', '4', '0', '2', '7', '0'] 
+old_head_10001 match 11/16 **all** | **66** | **52** | **79%** | **0** | ['4', '3', '1', '7', '4', '4', '0', '2', '7', '0'] 
+old_head_10010 ERR , in run     alone = dcbias.solve(d, standalone=True) TypeError: solve() got an unexpected keyword argument 'standalone'
+old_head_10011 ERR , in run     alone = dcbias.solve(d, standalone=True) TypeError: solve() got an unexpected keyword argument 'standalone'
+old_head_10100 match 11/16 **all** | **66** | **52** | **79%** | **0** | ['5', '3', '1', '7', '4', '4', '0', '2', '7', '0'] 
+old_head_10101 match 11/16 **all** | **66** | **52** | **79%** | **0** | ['5', '3', '1', '7', '4', '4', '0', '2', '7', '0'] 
+old_head_10110 match 10/16 **all** | **66** | **55** | **83%** | **0** | ['6', '6', '1', '20', '9', '17', '2', '2', '14', '0'] 
+old_head_10111 match 10/16 **all** | **66** | **57** | **86%** | **0** | ['6', '6', '2', '20', '9', '17', '2', '2', '14', '0'] 
+old_head_11000 match 11/16 **all** | **66** | **52** | **79%** | **0** | ['4', '3', '1', '7', '4', '4', '0', '2', '7', '0'] 
+old_head_11001 match 11/16 **all** | **66** | **52** | **79%** | **0** | ['4', '3', '1', '7', '4', '4', '0', '2', '7', '0'] 
+old_head_11010 ERR , in run     alone = dcbias.solve(d, standalone=True) TypeError: solve() got an unexpected keyword argument 'standalone'
+old_head_11011 ERR , in run     alone = dcbias.solve(d, standalone=True) TypeError: solve() got an unexpected keyword argument 'standalone'
+old_head_11100 match 11/16 **all** | **66** | **52** | **79%** | **0** | ['5', '3', '1', '7', '4', '4', '0', '2', '7', '0'] 
+old_head_11101 match 11/16 **all** | **66** | **52** | **79%** | **0** | ['5', '3', '1', '7', '4', '4', '0', '2', '7', '0'] 
+old_head_11110 match 10/16 **all** | **66** | **55** | **83%** | **0** | ['6', '6', '1', '20', '9', '17', '2', '2', '14', '0'] 
+old_head_11111 match 10/16 **all** | **66** | **57** | **86%** | **0** | ['6', '6', '2', '20', '9', '17', '2', '2', '14', '0'] 
+old_old_00000 match 12/16 **all** | **66** | **52** | **79%** | **0** | ['4', '3', '1', '7', '4', '4', '0', '2', '7', '0'] 
+old_old_00001 match 12/16 **all** | **66** | **52** | **79%** | **0** | ['4', '3', '1', '7', '4', '4', '0', '2', '7', '0'] 
+old_old_00010 ERR , in run     alone = dcbias.solve(d, standalone=True) TypeError: solve() got an unexpected keyword argument 'standalone'
+old_old_00011 ERR , in run     alone = dcbias.solve(d, standalone=True) TypeError: solve() got an unexpected keyword argument 'standalone'
+old_old_00100 match 12/16 **all** | **66** | **52** | **79%** | **0** | ['5', '3', '1', '7', '4', '4', '0', '2', '7', '0'] 
+old_old_00101 match 12/16 **all** | **66** | **52** | **79%** | **0** | ['5', '3', '1', '7', '4', '4', '0', '2', '7', '0'] 
+old_old_00110 match 10/16 **all** | **66** | **55** | **83%** | **0** | ['6', '6', '1', '22', '8', '17', '0', '2', '14', '0'] 
+old_old_00111 match 10/16 **all** | **66** | **57** | **86%** | **0** | ['6', '6', '2', '22', '8', '17', '0', '2', '14', '0'] 
+old_old_01000 match 12/16 **all** | **66** | **52** | **79%** | **0** | ['4', '3', '1', '7', '4', '4', '0', '2', '7', '0'] 
+old_old_01001 match 12/16 **all** | **66** | **52** | **79%** | **0** | ['4', '3', '1', '7', '4', '4', '0', '2', '7', '0'] 
+old_old_01010 ERR , in run     alone = dcbias.solve(d, standalone=True) TypeError: solve() got an unexpected keyword argument 'standalone'
+old_old_01011 ERR , in run     alone = dcbias.solve(d, standalone=True) TypeError: solve() got an unexpected keyword argument 'standalone'
+old_old_01100 match 12/16 **all** | **66** | **52** | **79%** | **0** | ['5', '3', '1', '7', '4', '4', '0', '2', '7', '0'] 
+old_old_01101 match 12/16 **all** | **66** | **52** | **79%** | **0** | ['5', '3', '1', '7', '4', '4', '0', '2', '7', '0'] 
+old_old_01110 match 10/16 **all** | **66** | **55** | **83%** | **0** | ['6', '6', '1', '22', '8', '17', '0', '2', '14', '0'] 
+old_old_01111 match 10/16 **all** | **66** | **57** | **86%** | **0** | ['6', '6', '2', '22', '8', '17', '0', '2', '14', '0'] 
+old_old_10000 match 12/16 **all** | **66** | **52** | **79%** | **0** | ['4', '3', '1', '7', '4', '4', '0', '2', '7', '0'] 
+old_old_10001 match 12/16 **all** | **66** | **52** | **79%** | **0** | ['4', '3', '1', '7', '4', '4', '0', '2', '7', '0'] 
+old_old_10010 ERR , in run     alone = dcbias.solve(d, standalone=True) TypeError: solve() got an unexpected keyword argument 'standalone'
+old_old_10011 ERR , in run     alone = dcbias.solve(d, standalone=True) TypeError: solve() got an unexpected keyword argument 'standalone'
+old_old_10100 match 12/16 **all** | **66** | **52** | **79%** | **0** | ['5', '3', '1', '7', '4', '4', '0', '2', '7', '0'] 
+old_old_10101 match 12/16 **all** | **66** | **52** | **79%** | **0** | ['5', '3', '1', '7', '4', '4', '0', '2', '7', '0'] 
+old_old_10110 match 10/16 **all** | **66** | **55** | **83%** | **0** | ['6', '6', '1', '20', '9', '17', '2', '2', '14', '0'] 
+old_old_10111 match 10/16 **all** | **66** | **57** | **86%** | **0** | ['6', '6', '2', '20', '9', '17', '2', '2', '14', '0'] 
+old_old_11000 match 12/16 **all** | **66** | **52** | **79%** | **0** | ['4', '3', '1', '7', '4', '4', '0', '2', '7', '0'] 
+old_old_11001 match 12/16 **all** | **66** | **52** | **79%** | **0** | ['4', '3', '1', '7', '4', '4', '0', '2', '7', '0'] 
+old_old_11010 ERR , in run     alone = dcbias.solve(d, standalone=True) TypeError: solve() got an unexpected keyword argument 'standalone'
+old_old_11011 ERR , in run     alone = dcbias.solve(d, standalone=True) TypeError: solve() got an unexpected keyword argument 'standalone'
+old_old_11100 match 12/16 **all** | **66** | **52** | **79%** | **0** | ['5', '3', '1', '7', '4', '4', '0', '2', '7', '0'] 
+old_old_11101 match 12/16 **all** | **66** | **52** | **79%** | **0** | ['5', '3', '1', '7', '4', '4', '0', '2', '7', '0'] 
+old_old_11110 match 10/16 **all** | **66** | **55** | **83%** | **0** | ['6', '6', '1', '20', '9', '17', '2', '2', '14', '0'] 
+old_old_11111 match 10/16 **all** | **66** | **57** | **86%** | **0** | ['6', '6', '2', '20', '9', '17', '2', '2', '14', '0'] 

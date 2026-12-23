@@ -21,7 +21,7 @@ from dataclasses import dataclass
 
 import numpy as np
 
-from .analysis import is_connector, is_ground, is_power, is_resistor, is_unconnected, parse_value, rail_voltage
+from .analysis import is_connector, is_ground, is_power, is_resistor, is_unconnected, parse_value, rail_voltage, supply_voltage
 from .netlist import Design
 
 UNKNOWN_RAIL_V = 5.0  # VCC/VDD with no voltage in the name: the classic default, flagged as assumed
@@ -30,6 +30,7 @@ _DRIVER_TYPES = {"output", "bidirectional", "tri_state", "power_out", "open_coll
 _SHORT_PREFIXES = ("L", "FB", "NT")         # inductors, ferrite beads, net ties: always shorts at DC
 _JUMPER_PREFIXES = ("JP", "W", "SJ", "J_", "BR")  # jumpers / wire links: closed as drawn, open when standalone
 R_SHORT = 0.1
+R_UNREADABLE = 10e3  # a resistor whose value can't be parsed still biases its net
 
 
 def is_jumper(c) -> bool:
@@ -78,18 +79,22 @@ def fixed_voltage(net: str) -> tuple[float | None, bool]:
 _NONLINEAR_PREFIXES = ("Q", "T", "D", "F", "LED", "ZD", "VR", "K", "RV", "TR")
 
 
+GATE_DRIVE_PIN = re.compile(r"^(HDRV|LDRV|DRVH|DRVL|DH|DL|HO|LO|GATE\w*|GH|GL|UG|LG|TG|BG|OUT\w*|VOUT|SW)$", re.I)
+
+
 def can_drive(comp, p, standalone: bool = False, d=None) -> bool:
     """Could this pin set the net's level? Outputs obviously; also IC pins whose library type is
     passive/unspecified (common for FPGAs and old symbols), transistors, diodes, fuses, and
     (unless the board is considered on its own) connectors."""
-    from .analysis import is_ic
+    from .analysis import is_ic, is_test_point
+    if is_test_point(comp):
+        return False
     if comp.prefix.startswith("Q") or comp.prefix == "T":
         # A transistor's control terminal is a load, not a source.
         if re.match(r"^(G|GATE|B|BASE)$", p.name or p.num or "", re.I) or re.match(r"^(G|B)$", p.num or "") \
                 or p.base_type == "input":
             return False
-    if is_ic(comp) and re.match(r"^(HDRV|LDRV|DRVH|DRVL|DH|DL|HO|LO|GATE\w*|GH|GL|UG|LG|TG|BG|OUT\w*|VOUT|SW)$",
-                                 p.name or "", re.I):
+    if is_ic(comp) and GATE_DRIVE_PIN.match(p.name or ""):
         return True  # gate-driver / output pins mistyped as inputs in the symbol library
     if standalone:
         # Power-on reset state: MCU/FPGA I/O (bidirectional, tri-state, open-drain, unconfigured
@@ -104,6 +109,9 @@ def can_drive(comp, p, standalone: bool = False, d=None) -> bool:
         # A diode passes a level only from a net that can both source and sink (rail or push-pull output);
         # behind an open-collector it can only pull one way (wired-OR reset lines).
         far = [x for x in comp.pins.values() if x is not p]
+        from .analysis import is_clamp, is_ground as _g
+        if is_clamp(comp) or (far and _g(far[0].net) and re.match(r"^(K|C|CATHODE)$", p.name or "", re.I)):
+            return False  # ESD clamp or reverse-biased diode to ground: limits the level, never sets it
         if far and far[0].net:
             from .analysis import is_power as _pw, is_ground as _gnd
             if _pw(far[0].net) or _gnd(far[0].net):
@@ -142,6 +150,8 @@ def solve(d: Design, standalone: bool = False) -> dict[str, Bias]:
     fixed, assumed = {}, set()
     for n in nets:
         v, a = fixed_voltage(n)
+        if v is None:
+            v = supply_voltage(d, n)
         if v is not None:
             fixed[n] = v
             if a:
@@ -161,8 +171,7 @@ def solve(d: Design, standalone: bool = False) -> dict[str, Bias]:
             continue
         if is_resistor(c):
             r = parse_value(c.value)
-            if not r or r <= 0:
-                continue
+            r = R_UNREADABLE if r is None else max(r, R_SHORT)  # 0R links are shorts
         elif c.prefix in _SHORT_PREFIXES or (is_jumper(c) and not standalone):
             r = R_SHORT
         else:
