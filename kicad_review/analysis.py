@@ -3,6 +3,7 @@ supply rail, what voltage a rail carries, which parts are ICs/caps/resistors."""
 from __future__ import annotations
 
 import re
+from functools import lru_cache
 
 from .netlist import Component, Design, Pin
 
@@ -18,10 +19,12 @@ def leaf(net: str) -> str:
     return net.rsplit("/", 1)[-1] if net else ""
 
 
+@lru_cache(maxsize=None)
 def is_ground(net: str | None) -> bool:
     return bool(net) and bool(_GND_RE.match(leaf(net)))
 
 
+@lru_cache(maxsize=None)
 def is_power(net: str | None) -> bool:
     return bool(net) and not is_ground(net) and bool(_PWR_RE.match(leaf(net)))
 
@@ -72,9 +75,14 @@ _CONNECTOR_FP = re.compile(r"(Connector|PinHeader|PinSocket|Dsub|D-?SUB|USB_|Hea
                            r"IDC|BNC|SMA_|U\.FL|Jack|Banana|TestPoint)", re.I)
 
 
+@lru_cache(maxsize=None)
+def _is_connector(prefix: str, lib: str, part: str, footprint: str) -> bool:
+    return prefix in _CONNECTOR_PREFIXES or prefix == "TP" or "conn" in lib.lower() \
+        or "conn" in part.lower() or (prefix not in ("U", "IC") and bool(_CONNECTOR_FP.search(footprint or "")))
+
+
 def is_connector(c: Component) -> bool:
-    return c.prefix in _CONNECTOR_PREFIXES or c.prefix == "TP" or "conn" in c.lib.lower() \
-        or "conn" in c.part.lower() or (c.prefix not in ("U", "IC") and bool(_CONNECTOR_FP.search(c.footprint or "")))
+    return _is_connector(c.prefix, c.lib, c.part, c.footprint)
 
 
 def is_ic(c: Component) -> bool:

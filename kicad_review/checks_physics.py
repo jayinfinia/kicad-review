@@ -137,6 +137,7 @@ def _pin_findings(d: Design, c: Component, p: Pin, b: dcbias.Bias, entry: dict, 
 
 def check_bias(d: Design, bias: dict[str, dcbias.Bias], alone: dict[str, dcbias.Bias]) -> list[Finding]:
     out = []
+    offboard: dict[str, str] = {}  # net -> connectors/jumpers near it (every pin on a net shares the answer)
     for c in d.components.values():
         entry = parts.lookup(c) or {}
         if not is_ic(c) and not entry.get("connector"):
@@ -177,7 +178,10 @@ def check_bias(d: Design, bias: dict[str, dcbias.Bias], alone: dict[str, dcbias.
             # Over-voltage on a signal pin: holds whenever the net is released (open-drain, tri-state, input).
             # Checked as drawn and with jumpers open (a jumper to GND can hide a pull-up to the wrong rail).
             ba = alone.get(p.net)
-            for bb, st in ((b, ""), (ba, f" with {_offboard(d, p.net) or _offboard_island(d, p.net)} open")):
+            if p.net not in offboard:
+                offboard[p.net] = _offboard(d, p.net) or _offboard_island(d, p.net)
+            ext = offboard[p.net]
+            for bb, st in ((b, ""), (ba, f" with {ext} open")):
                 if bb is None or bb.volts is None or vmax is None or bb.volts <= vmax or bb.assumed \
                         or p.net in flagged_nets or ANALOG_PIN.search(p.name or "") or (st and st == " with  open"):
                     continue
@@ -192,7 +196,6 @@ def check_bias(d: Design, bias: dict[str, dcbias.Bias], alone: dict[str, dcbias.
                                    refs=[c.ref] + _bias_resistors(d, p.net), nets=[p.net]))
             # Two board states: as drawn (jumpers closed, headers may drive) and on its own (jumpers open,
             # headers unplugged). A level that only one state produces is a configuration choice.
-            ext = _offboard(d, p.net) or _offboard_island(d, p.net)
             fa = _pin_findings(d, c, p, b, entry, vmax, why, "")
             ba = alone.get(p.net)
             st = " at power-on (I/O high-Z" + (f", {ext} open/unplugged)" if ext else ")")

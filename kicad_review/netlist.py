@@ -11,6 +11,7 @@ import shutil
 import subprocess
 import tempfile
 from dataclasses import dataclass, field
+from functools import lru_cache
 from pathlib import Path
 
 from . import sexpr
@@ -48,6 +49,12 @@ class Pin:
         return f"{self.ref}.{self.num}{n}"
 
 
+@lru_cache(maxsize=None)
+def _ref_prefix(ref: str) -> str:
+    m = re.match(r"[A-Za-z#]+", ref)
+    return m.group(0).upper() if m else ""
+
+
 @dataclass
 class Component:
     ref: str
@@ -61,8 +68,7 @@ class Component:
 
     @property
     def prefix(self) -> str:
-        m = re.match(r"[A-Za-z#]+", self.ref)
-        return m.group(0).upper() if m else ""
+        return _ref_prefix(self.ref)
 
 
 @dataclass
