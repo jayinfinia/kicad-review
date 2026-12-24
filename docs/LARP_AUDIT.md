@@ -80,7 +80,8 @@ not show what makes noise on the next 42.
   DisplayPort AUX and op-amp bias variants look doubtful too. None was removed.
 - **Few boards.** Seven fresh and 57 GitLab boards. Many GitLab boards are hobby projects.
 - **The LLM pass has never been evaluated.** No claim should mention it as a result.
-- **Netlist only.** Placement, routing and PCB geometry are not checked. No SPICE simulation, no hardware.
+- **Netlist only.** Placement, routing and PCB geometry are not checked. Checked against ngspice since 24 December
+  (`eval/spice_check.py`), but only the arithmetic. No hardware.
 
 ## Changes on this branch
 
