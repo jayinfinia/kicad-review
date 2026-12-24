@@ -5,6 +5,7 @@ Checked on 24 December 2026.
 | Item | State | Evidence |
 |---|---|---|
 | Runs from the documented steps | Done | `pip install -e .` then `python examples/demo.py`, also run in CI |
+| Works after a normal `pip install .`, outside the repository | Done | Broken until 24 December: the datasheet limits were left out of the package. Now a CI step |
 | Tests pass on Python 3.10 and 3.13 | Run in CI on each push | `.github/workflows/tests.yml` |
 | Static analysis | Done | `ruff check .`, in CI |
 | Solver checked against a second simulator | Done | `benchmarks/spice/result.json`, small version in CI |

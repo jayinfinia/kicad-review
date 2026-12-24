@@ -19,6 +19,9 @@ build-backend = "setuptools.build_meta"
 [tool.setuptools]
 packages = ["kicad_review"]
 
+[tool.setuptools.package-data]
+kicad_review = ["data/*.json"]
+
 [tool.ruff.lint]
 select = ["E9", "F", "B"]
 ignore = ["B007", "B905"]
