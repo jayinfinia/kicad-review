@@ -6,7 +6,8 @@ requires-python = ">=3.10"
 dependencies = ["numpy>=1.24", "pydantic>=2", "anthropic>=0.80"]
 
 [project.optional-dependencies]
-dev = ["pytest"]
+dev = ["pytest", "ruff"]
+media = ["matplotlib>=3.8", "pillow>=10"]  # only for docs/img: charts and the demo recording
 
 [project.scripts]
 kicad-review = "kicad_review.cli:main"
@@ -17,3 +18,10 @@ build-backend = "setuptools.build_meta"
 
 [tool.setuptools]
 packages = ["kicad_review"]
+
+[tool.setuptools.package-data]
+kicad_review = ["data/*.json"]
+
+[tool.ruff.lint]
+select = ["E9", "F", "B"]
+ignore = ["B007", "B905"]

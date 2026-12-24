@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass
+from functools import lru_cache
 
 import numpy as np
 
@@ -33,8 +34,13 @@ R_SHORT = 0.1
 R_UNREADABLE = 10e3  # a resistor whose value can't be parsed still biases its net
 
 
+@lru_cache(maxsize=None)
+def _is_jumper(prefix: str, part: str) -> bool:
+    return prefix in _JUMPER_PREFIXES or bool(re.search(r"jumper|solder_?jumper|bridge", part or "", re.I))
+
+
 def is_jumper(c) -> bool:
-    return c.prefix in _JUMPER_PREFIXES or bool(re.search(r"jumper|solder_?jumper|bridge", c.part or "", re.I))
+    return _is_jumper(c.prefix, c.part)
 
 
 @dataclass

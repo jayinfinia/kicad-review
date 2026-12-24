@@ -11,7 +11,7 @@ import shutil
 import subprocess
 import tempfile
 from dataclasses import dataclass, field
-from functools import lru_cache
+from functools import cached_property, lru_cache
 from pathlib import Path
 
 from . import sexpr
@@ -70,6 +70,11 @@ class Component:
     @property
     def prefix(self) -> str:
         return _ref_prefix(self.ref)
+
+    @cached_property
+    def pin_text(self) -> str:
+        """All pin names in one string. Cached: names never change after loading, only nets and types do."""
+        return " ".join(p.name or "" for p in self.pins.values())
 
 
 @dataclass

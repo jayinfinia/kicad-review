@@ -91,9 +91,14 @@ def is_connector(c: Component) -> bool:
     return _is_connector(c.prefix, c.lib, c.part, c.footprint)
 
 
+@lru_cache(maxsize=None)
+def _is_test_point(prefix: str, part: str, value: str, footprint: str) -> bool:
+    return prefix == "TP" or bool(re.search(r"test_?-?point", f"{part} {value} {footprint}", re.I))
+
+
 def is_test_point(c: Component) -> bool:
     """A probe pad. Connector-like in the parts list, but it never drives or biases a net."""
-    return c.prefix == "TP" or bool(re.search(r"test_?-?point", f"{c.part} {c.value} {c.footprint}", re.I))
+    return _is_test_point(c.prefix, c.part, c.value, c.footprint)
 
 
 def is_led(c: Component) -> bool:
@@ -131,18 +136,27 @@ def is_differential(c: Component, pin: Pin) -> bool:
     return False
 
 
-def is_resistor_network(c: Component) -> bool:
-    text = f"{c.part} {c.value} {c.description}"
-    if c.prefix in ("RN", "RR", "RP", "RA"):
+@lru_cache(maxsize=None)
+def _is_resistor_network(prefix: str, part: str, value: str, description: str) -> bool:
+    text = f"{part} {value} {description}"
+    if prefix in ("RN", "RR", "RP", "RA"):
         return True
     if re.search(r"R_Pack|R_Network|RPACK|(resistor|^R|[^A-Z]R)[_\- ]?(array|network)", text, re.I):
         return True
-    return c.prefix not in ("U", "IC") and "SIP" in text.upper()  # an IC can be a SiP module too
+    return prefix not in ("U", "IC") and "SIP" in text.upper()  # an IC can be a SiP module too
+
+
+def is_resistor_network(c: Component) -> bool:
+    return _is_resistor_network(c.prefix, c.part, c.value, c.description)
+
+
+@lru_cache(maxsize=None)
+def _is_relay(names: str) -> bool:
+    return bool(re.search(r"coil", names, re.I) and re.search(r"contact|^NO$|^NC$|^COM$", names, re.I))
 
 
 def is_relay(c: Component) -> bool:
-    names = " ".join(p.name or "" for p in c.pins.values())
-    return bool(re.search(r"coil", names, re.I) and re.search(r"contact|^NO$|^NC$|^COM$", names, re.I))
+    return _is_relay(c.pin_text)
 
 
 def is_ic(c: Component) -> bool:

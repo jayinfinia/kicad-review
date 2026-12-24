@@ -54,16 +54,16 @@ def q(s):
     return '"' + s.replace('"', '\\"') + '"'
 
 
-def build() -> str:
-    pins = {ref: {n: (nm, t) for n, nm, t in p[4]} for ref, p in PARTS.items()}
+def build(parts=PARTS, nets=NETS) -> str:
+    pins = {ref: {n: (nm, t) for n, nm, t in p[4]} for ref, p in parts.items()}
     out = ['(export (version "E")', '  (design (source "demo_board.kicad_sch") (tool "make_demo_board.py"))',
            "  (components"]
-    for ref, (val, lib, part, desc, _) in PARTS.items():
+    for ref, (val, lib, part, desc, _) in parts.items():
         out.append(f"    (comp (ref {q(ref)}) (value {q(val)}) (libsource (lib {q(lib)}) (part {q(part)}) "
                    f"(description {q(desc)})))")
     out += ["  )", "  (libparts"]
     seen = set()
-    for ref, (val, lib, part, desc, pl) in PARTS.items():
+    for _, lib, part, _, pl in parts.values():
         if (lib, part) in seen:
             continue
         seen.add((lib, part))
@@ -72,7 +72,7 @@ def build() -> str:
     out += ["  )", "  (nets"]
     used = set()
     code = 1
-    for name, nodes in NETS.items():
+    for name, nodes in nets.items():
         out.append(f"    (net (code {q(str(code))}) (name {q(name)})")
         code += 1
         for node in nodes:
@@ -81,7 +81,7 @@ def build() -> str:
             used.add(node)
             out.append(f"      (node (ref {q(ref)}) (pin {q(n)}) (pinfunction {q(nm)}) (pintype {q(t)}))")
         out.append("    )")
-    for ref, p in PARTS.items():
+    for ref, p in parts.items():
         for n, nm, t in p[4]:
             if f"{ref}.{n}" not in used:
                 t2 = t if t.endswith("no_connect") or t != "no_connect" else t

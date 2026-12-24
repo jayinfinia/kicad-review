@@ -1,0 +1,72 @@
+{
+ "boards": 21,
+ "commits": [
+  "097bec5",
+  "d5128c4"
+ ],
+ "total": [
+  120,
+  111
+ ],
+ "open-drain-no-pullup": [
+  14,
+  5
+ ],
+ "removed": [
+  [
+   "eps_pcb",
+   "open-drain-no-pullup",
+   "warning",
+   "Open-drain/collector output(s) MCP4.6/~{PG} on PG-1 have no pull-up resistor"
+  ],
+  [
+   "eps_pcb",
+   "open-drain-no-pullup",
+   "warning",
+   "Open-drain/collector output(s) MCP4.7/STAT2 on STAT2-1 have no pull-up resistor"
+  ],
+  [
+   "eps_pcb",
+   "open-drain-no-pullup",
+   "warning",
+   "Open-drain/collector output(s) MCP4.8/STAT1/~{LBO} on STAT1-1 have no pull-up resistor"
+  ],
+  [
+   "eps_pcb",
+   "open-drain-no-pullup",
+   "warning",
+   "Open-drain/collector output(s) MCP5.6/~{PG} on PG-2 have no pull-up resistor"
+  ],
+  [
+   "eps_pcb",
+   "open-drain-no-pullup",
+   "warning",
+   "Open-drain/collector output(s) MCP5.7/STAT2 on STAT2-2 have no pull-up resistor"
+  ],
+  [
+   "eps_pcb",
+   "open-drain-no-pullup",
+   "warning",
+   "Open-drain/collector output(s) MCP5.8/STAT1/~{LBO} on STAT1-2 have no pull-up resistor"
+  ],
+  [
+   "eps_pcb",
+   "open-drain-no-pullup",
+   "warning",
+   "Open-drain/collector output(s) MCP6.6/~{PG} on PG-3 have no pull-up resistor"
+  ],
+  [
+   "eps_pcb",
+   "open-drain-no-pullup",
+   "warning",
+   "Open-drain/collector output(s) MCP6.7/STAT2 on STAT2-3 have no pull-up resistor"
+  ],
+  [
+   "eps_pcb",
+   "open-drain-no-pullup",
+   "warning",
+   "Open-drain/collector output(s) MCP6.8/STAT1/~{LBO} on STAT1-3 have no pull-up resistor"
+  ]
+ ],
+ "added": []
+}

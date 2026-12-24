@@ -1,0 +1,840 @@
+{
+ "command": "python eval/spice_check.py examples/demo_board.net examples/netlists/StickHub.net examples/netlists/complex_hierarchy.net examples/netlists/ecc83-pp.net examples/netlists/interf_u.net examples/netlists/kit-dev-coldfire-xilinx_5213.net examples/netlists/pic_programmer.net examples/netlists/sonde_xilinx.net examples/netlists/video.net examples/heldout_netlists/Ottercast_OtterCastAudioV2_OtterCastAudioV2.net examples/heldout_netlists/badgeteam_mch2022-badge-hardware_mch2022.net examples/heldout_netlists/cardonabits_haxo-hw_haxophone001.net examples/heldout_netlists/hackrf_marzipan.net examples/heldout_netlists/hackrf_neapolitan.net examples/heldout_netlists/hackrf_one.net examples/heldout_netlists/hackrf_operacake.net examples/heldout_netlists/scottbez1_splitflap_sensor_smd.net examples/heldout_netlists/skot_bitaxe_bitaxeUltra.net examples/heldout_netlists/stack-chan_stack-chan_m5-pantilt.net examples/fresh_netlists/cm5_minima.net examples/fresh_netlists/jetson_agx_thor_baseboard.net examples/fresh_netlists/multichannel_mixer.net examples/fresh_netlists/openair_max.net examples/fresh_netlists/royalblue54l_feather.net examples/fresh_netlists/tinytapeout_demo.net examples/fresh_netlists/vme_wren.net examples/gitlab_netlists/aprs_micronode.net examples/gitlab_netlists/biere.net examples/gitlab_netlists/carrier.net examples/gitlab_netlists/driveway_gate.net examples/gitlab_netlists/f7_flightcontroller.net examples/gitlab_netlists/jp8_voice.net examples/gitlab_netlists/lora_motion_sensor.net examples/gitlab_netlists/morfeas_rpi_hat.net examples/gitlab_netlists/multispeq_main.net examples/gitlab_netlists/picodvi.net examples/gitlab_netlists/pixie.net examples/gitlab_netlists/plango.net examples/gitlab_netlists/power_electronics_ii.net examples/gitlab_netlists/rp2040_dev.net examples/gitlab_netlists/ulp_lora.net -o benchmarks/spice/result.json",
+ "commit": "67e8dad",
+ "simulator": "ngspice-42",
+ "tolerance": {
+  "volts": 0.001,
+  "thevenin": 0.001
+ },
+ "total": {
+  "solved": 3762,
+  "floating": 11666,
+  "rth_checked": 1064,
+  "boards": 41,
+  "mismatches": 0,
+  "max_volt_error": 3.032993893903324e-05,
+  "max_rth_error": 1.024703462661282e-05
+ },
+ "boards": [
+  {
+   "board": "demo_board",
+   "state": "as drawn",
+   "solved": 3,
+   "floating": 4,
+   "rth_checked": 3,
+   "max_volt_error": 3.2999998733629354e-08,
+   "max_rth_error": 1.0000022120948416e-08,
+   "mismatches": []
+  },
+  {
+   "board": "demo_board",
+   "state": "power-on",
+   "solved": 3,
+   "floating": 4,
+   "rth_checked": 3,
+   "max_volt_error": 3.2999998733629354e-08,
+   "max_rth_error": 1.0000022120948416e-08,
+   "mismatches": []
+  },
+  {
+   "board": "StickHub",
+   "state": "as drawn",
+   "solved": 5,
+   "floating": 36,
+   "rth_checked": 5,
+   "max_volt_error": 3.299999669081899e-07,
+   "max_rth_error": 9.999998947023416e-08,
+   "mismatches": []
+  },
+  {
+   "board": "StickHub",
+   "state": "power-on",
+   "solved": 5,
+   "floating": 36,
+   "rth_checked": 5,
+   "max_volt_error": 3.299999669081899e-07,
+   "max_rth_error": 9.999998947023416e-08,
+   "mismatches": []
+  },
+  {
+   "board": "complex_hierarchy",
+   "state": "as drawn",
+   "solved": 6,
+   "floating": 41,
+   "rth_checked": 6,
+   "max_volt_error": 0.0,
+   "max_rth_error": 2.1999995184490795e-07,
+   "mismatches": []
+  },
+  {
+   "board": "complex_hierarchy",
+   "state": "power-on",
+   "solved": 6,
+   "floating": 41,
+   "rth_checked": 6,
+   "max_volt_error": 0.0,
+   "max_rth_error": 2.1999995184490795e-07,
+   "mismatches": []
+  },
+  {
+   "board": "ecc83-pp",
+   "state": "as drawn",
+   "solved": 3,
+   "floating": 5,
+   "rth_checked": 3,
+   "max_volt_error": 0.0,
+   "max_rth_error": 9.999998990679161e-08,
+   "mismatches": []
+  },
+  {
+   "board": "ecc83-pp",
+   "state": "power-on",
+   "solved": 3,
+   "floating": 5,
+   "rth_checked": 3,
+   "max_volt_error": 0.0,
+   "max_rth_error": 9.999998990679161e-08,
+   "mismatches": []
+  },
+  {
+   "board": "interf_u",
+   "state": "as drawn",
+   "solved": 9,
+   "floating": 99,
+   "rth_checked": 9,
+   "max_volt_error": 4.999999969612645e-08,
+   "max_rth_error": 9.999933354265522e-09,
+   "mismatches": []
+  },
+  {
+   "board": "interf_u",
+   "state": "power-on",
+   "solved": 9,
+   "floating": 99,
+   "rth_checked": 9,
+   "max_volt_error": 4.999999969612645e-08,
+   "max_rth_error": 9.999933354265522e-09,
+   "mismatches": []
+  },
+  {
+   "board": "kit-dev-coldfire-xilinx_5213",
+   "state": "as drawn",
+   "solved": 36,
+   "floating": 168,
+   "rth_checked": 20,
+   "max_volt_error": 3.2999998733629354e-08,
+   "max_rth_error": 3.9999996988626594e-08,
+   "mismatches": []
+  },
+  {
+   "board": "kit-dev-coldfire-xilinx_5213",
+   "state": "power-on",
+   "solved": 34,
+   "floating": 170,
+   "rth_checked": 20,
+   "max_volt_error": 3.2999998733629354e-08,
+   "max_rth_error": 3.9999996988626594e-08,
+   "mismatches": []
+  },
+  {
+   "board": "pic_programmer",
+   "state": "as drawn",
+   "solved": 18,
+   "floating": 12,
+   "rth_checked": 18,
+   "max_volt_error": 3.099999803524156e-07,
+   "max_rth_error": 6.600002052437066e-08,
+   "mismatches": []
+  },
+  {
+   "board": "pic_programmer",
+   "state": "power-on",
+   "solved": 18,
+   "floating": 12,
+   "rth_checked": 18,
+   "max_volt_error": 3.099999803524156e-07,
+   "max_rth_error": 6.600002052437066e-08,
+   "mismatches": []
+  },
+  {
+   "board": "sonde_xilinx",
+   "state": "as drawn",
+   "solved": 2,
+   "floating": 22,
+   "rth_checked": 2,
+   "max_volt_error": 5.150004955822851e-08,
+   "max_rth_error": 1.0201862236359533e-08,
+   "mismatches": []
+  },
+  {
+   "board": "sonde_xilinx",
+   "state": "power-on",
+   "solved": 2,
+   "floating": 22,
+   "rth_checked": 2,
+   "max_volt_error": 5.150004955822851e-08,
+   "max_rth_error": 1.0201862236359533e-08,
+   "mismatches": []
+  },
+  {
+   "board": "video",
+   "state": "as drawn",
+   "solved": 102,
+   "floating": 266,
+   "rth_checked": 20,
+   "max_volt_error": 4.999999969612645e-08,
+   "max_rth_error": 9.999933354265522e-09,
+   "mismatches": []
+  },
+  {
+   "board": "video",
+   "state": "power-on",
+   "solved": 100,
+   "floating": 268,
+   "rth_checked": 20,
+   "max_volt_error": 4.999999969612645e-08,
+   "max_rth_error": 9.999933354265522e-09,
+   "mismatches": []
+  },
+  {
+   "board": "Ottercast_OtterCastAudioV2_OtterCastAudioV2",
+   "state": "as drawn",
+   "solved": 52,
+   "floating": 109,
+   "rth_checked": 20,
+   "max_volt_error": 1.550999928490171e-07,
+   "max_rth_error": 1.9999995987745935e-07,
+   "mismatches": []
+  },
+  {
+   "board": "Ottercast_OtterCastAudioV2_OtterCastAudioV2",
+   "state": "power-on",
+   "solved": 52,
+   "floating": 109,
+   "rth_checked": 20,
+   "max_volt_error": 1.550999928490171e-07,
+   "max_rth_error": 1.9999995987745935e-07,
+   "mismatches": []
+  },
+  {
+   "board": "badgeteam_mch2022-badge-hardware_mch2022",
+   "state": "as drawn",
+   "solved": 75,
+   "floating": 99,
+   "rth_checked": 20,
+   "max_volt_error": 6.601539683792623e-07,
+   "max_rth_error": 3.0004653978729275e-07,
+   "mismatches": []
+  },
+  {
+   "board": "badgeteam_mch2022-badge-hardware_mch2022",
+   "state": "power-on",
+   "solved": 75,
+   "floating": 99,
+   "rth_checked": 20,
+   "max_volt_error": 6.601539683792623e-07,
+   "max_rth_error": 2.9995173438040295e-07,
+   "mismatches": []
+  },
+  {
+   "board": "cardonabits_haxo-hw_haxophone001",
+   "state": "as drawn",
+   "solved": 5,
+   "floating": 49,
+   "rth_checked": 5,
+   "max_volt_error": 3.2999998733629354e-08,
+   "max_rth_error": 1.0000022120948416e-08,
+   "mismatches": []
+  },
+  {
+   "board": "cardonabits_haxo-hw_haxophone001",
+   "state": "power-on",
+   "solved": 5,
+   "floating": 49,
+   "rth_checked": 5,
+   "max_volt_error": 3.2999998733629354e-08,
+   "max_rth_error": 1.0000022120948416e-08,
+   "mismatches": []
+  },
+  {
+   "board": "hackrf_marzipan",
+   "state": "as drawn",
+   "solved": 46,
+   "floating": 328,
+   "rth_checked": 20,
+   "max_volt_error": 1.0019486662571353e-07,
+   "max_rth_error": 1.7843455134252887e-06,
+   "mismatches": []
+  },
+  {
+   "board": "hackrf_marzipan",
+   "state": "power-on",
+   "solved": 46,
+   "floating": 328,
+   "rth_checked": 20,
+   "max_volt_error": 1.0019486662571353e-07,
+   "max_rth_error": 1.0371127847296325e-06,
+   "mismatches": []
+  },
+  {
+   "board": "hackrf_neapolitan",
+   "state": "as drawn",
+   "solved": 33,
+   "floating": 213,
+   "rth_checked": 20,
+   "max_volt_error": 5.876692175554865e-06,
+   "max_rth_error": 1.6921333648969456e-06,
+   "mismatches": []
+  },
+  {
+   "board": "hackrf_neapolitan",
+   "state": "power-on",
+   "solved": 33,
+   "floating": 213,
+   "rth_checked": 20,
+   "max_volt_error": 5.876692175554865e-06,
+   "max_rth_error": 1.6921333648969456e-06,
+   "mismatches": []
+  },
+  {
+   "board": "hackrf_one",
+   "state": "as drawn",
+   "solved": 47,
+   "floating": 268,
+   "rth_checked": 20,
+   "max_volt_error": 1.219852866496396e-07,
+   "max_rth_error": 1.3207523772851105e-07,
+   "mismatches": []
+  },
+  {
+   "board": "hackrf_one",
+   "state": "power-on",
+   "solved": 47,
+   "floating": 268,
+   "rth_checked": 20,
+   "max_volt_error": 1.219852866496396e-07,
+   "max_rth_error": 1.0865853621661154e-07,
+   "mismatches": []
+  },
+  {
+   "board": "hackrf_operacake",
+   "state": "as drawn",
+   "solved": 16,
+   "floating": 185,
+   "rth_checked": 16,
+   "max_volt_error": 1.516499832376894e-07,
+   "max_rth_error": 3.0000023252796395e-08,
+   "mismatches": []
+  },
+  {
+   "board": "hackrf_operacake",
+   "state": "power-on",
+   "solved": 16,
+   "floating": 185,
+   "rth_checked": 16,
+   "max_volt_error": 1.516499832376894e-07,
+   "max_rth_error": 3.0000023252796395e-08,
+   "mismatches": []
+  },
+  {
+   "board": "scottbez1_splitflap_sensor_smd",
+   "state": "as drawn",
+   "solved": 2,
+   "floating": 1,
+   "rth_checked": 2,
+   "max_volt_error": 5.000999614424018e-09,
+   "max_rth_error": 6.077471026433301e-09,
+   "mismatches": []
+  },
+  {
+   "board": "scottbez1_splitflap_sensor_smd",
+   "state": "power-on",
+   "solved": 0,
+   "floating": 3,
+   "rth_checked": 0,
+   "max_volt_error": 0.0,
+   "max_rth_error": 0.0,
+   "mismatches": []
+  },
+  {
+   "board": "skot_bitaxe_bitaxeUltra",
+   "state": "as drawn",
+   "solved": 15,
+   "floating": 35,
+   "rth_checked": 15,
+   "max_volt_error": 3.299996699901442e-06,
+   "max_rth_error": 9.999989990610628e-07,
+   "mismatches": []
+  },
+  {
+   "board": "skot_bitaxe_bitaxeUltra",
+   "state": "power-on",
+   "solved": 15,
+   "floating": 35,
+   "rth_checked": 15,
+   "max_volt_error": 3.299996699901442e-06,
+   "max_rth_error": 9.999989990610628e-07,
+   "mismatches": []
+  },
+  {
+   "board": "stack-chan_stack-chan_m5-pantilt",
+   "state": "as drawn",
+   "solved": 13,
+   "floating": 24,
+   "rth_checked": 13,
+   "max_volt_error": 8.282999797160073e-08,
+   "max_rth_error": 2.172249854547712e-08,
+   "mismatches": []
+  },
+  {
+   "board": "stack-chan_stack-chan_m5-pantilt",
+   "state": "power-on",
+   "solved": 13,
+   "floating": 24,
+   "rth_checked": 13,
+   "max_volt_error": 8.282999797160073e-08,
+   "max_rth_error": 2.172249854547712e-08,
+   "mismatches": []
+  },
+  {
+   "board": "cm5_minima",
+   "state": "as drawn",
+   "solved": 13,
+   "floating": 139,
+   "rth_checked": 13,
+   "max_volt_error": 1.0999999844329977e-07,
+   "max_rth_error": 9.999998990679161e-08,
+   "mismatches": []
+  },
+  {
+   "board": "cm5_minima",
+   "state": "power-on",
+   "solved": 13,
+   "floating": 139,
+   "rth_checked": 13,
+   "max_volt_error": 1.0999999844329977e-07,
+   "max_rth_error": 9.999998990679161e-08,
+   "mismatches": []
+  },
+  {
+   "board": "jetson_agx_thor_baseboard",
+   "state": "as drawn",
+   "solved": 224,
+   "floating": 580,
+   "rth_checked": 20,
+   "max_volt_error": 2.494998755153688e-06,
+   "max_rth_error": 2.126031046090598e-07,
+   "mismatches": []
+  },
+  {
+   "board": "jetson_agx_thor_baseboard",
+   "state": "power-on",
+   "solved": 224,
+   "floating": 580,
+   "rth_checked": 20,
+   "max_volt_error": 2.494998755153688e-06,
+   "max_rth_error": 1.999995999969542e-06,
+   "mismatches": []
+  },
+  {
+   "board": "multichannel_mixer",
+   "state": "as drawn",
+   "solved": 1,
+   "floating": 76,
+   "rth_checked": 1,
+   "max_volt_error": 2.999999981767587e-08,
+   "max_rth_error": 5.000110468245112e-09,
+   "mismatches": []
+  },
+  {
+   "board": "multichannel_mixer",
+   "state": "power-on",
+   "solved": 1,
+   "floating": 76,
+   "rth_checked": 1,
+   "max_volt_error": 2.999999981767587e-08,
+   "max_rth_error": 5.000110468245112e-09,
+   "mismatches": []
+  },
+  {
+   "board": "openair_max",
+   "state": "as drawn",
+   "solved": 42,
+   "floating": 75,
+   "rth_checked": 20,
+   "max_volt_error": 3.299999669081899e-07,
+   "max_rth_error": 1.024703462661282e-05,
+   "mismatches": []
+  },
+  {
+   "board": "openair_max",
+   "state": "power-on",
+   "solved": 42,
+   "floating": 75,
+   "rth_checked": 20,
+   "max_volt_error": 3.299999669081899e-07,
+   "max_rth_error": 8.999906960564286e-06,
+   "mismatches": []
+  },
+  {
+   "board": "royalblue54l_feather",
+   "state": "as drawn",
+   "solved": 8,
+   "floating": 58,
+   "rth_checked": 8,
+   "max_volt_error": 5.000089231543825e-11,
+   "max_rth_error": 6.077471026433301e-09,
+   "mismatches": []
+  },
+  {
+   "board": "royalblue54l_feather",
+   "state": "power-on",
+   "solved": 6,
+   "floating": 60,
+   "rth_checked": 6,
+   "max_volt_error": 5.000089231543825e-11,
+   "max_rth_error": 4.700000124315959e-10,
+   "mismatches": []
+  },
+  {
+   "board": "tinytapeout_demo",
+   "state": "as drawn",
+   "solved": 38,
+   "floating": 66,
+   "rth_checked": 20,
+   "max_volt_error": 6.929999774030193e-08,
+   "max_rth_error": 1.527225524776859e-07,
+   "mismatches": []
+  },
+  {
+   "board": "tinytapeout_demo",
+   "state": "power-on",
+   "solved": 38,
+   "floating": 66,
+   "rth_checked": 20,
+   "max_volt_error": 6.92999959639451e-08,
+   "max_rth_error": 1.4099997512876144e-07,
+   "mismatches": []
+  },
+  {
+   "board": "vme_wren",
+   "state": "as drawn",
+   "solved": 465,
+   "floating": 858,
+   "rth_checked": 20,
+   "max_volt_error": 2.3502998658386787e-08,
+   "max_rth_error": 2.6731420143391536e-07,
+   "mismatches": []
+  },
+  {
+   "board": "vme_wren",
+   "state": "power-on",
+   "solved": 465,
+   "floating": 858,
+   "rth_checked": 20,
+   "max_volt_error": 2.3502998658386787e-08,
+   "max_rth_error": 2.67314401334735e-07,
+   "mismatches": []
+  },
+  {
+   "board": "aprs_micronode",
+   "state": "as drawn",
+   "solved": 4,
+   "floating": 29,
+   "rth_checked": 4,
+   "max_volt_error": 1.2133805071812276e-09,
+   "max_rth_error": 9.999998990679161e-08,
+   "mismatches": []
+  },
+  {
+   "board": "aprs_micronode",
+   "state": "power-on",
+   "solved": 4,
+   "floating": 29,
+   "rth_checked": 4,
+   "max_volt_error": 1.2133805071812276e-09,
+   "max_rth_error": 9.999998990679161e-08,
+   "mismatches": []
+  },
+  {
+   "board": "biere",
+   "state": "as drawn",
+   "solved": 54,
+   "floating": 58,
+   "rth_checked": 20,
+   "max_volt_error": 1.1299014293086884e-06,
+   "max_rth_error": 9.404004743889998e-08,
+   "mismatches": []
+  },
+  {
+   "board": "biere",
+   "state": "power-on",
+   "solved": 54,
+   "floating": 58,
+   "rth_checked": 20,
+   "max_volt_error": 1.1299014293086884e-06,
+   "max_rth_error": 9.399949414054303e-08,
+   "mismatches": []
+  },
+  {
+   "board": "carrier",
+   "state": "as drawn",
+   "solved": 192,
+   "floating": 1074,
+   "rth_checked": 20,
+   "max_volt_error": 1.946999876878408e-07,
+   "max_rth_error": 2.0001977645802353e-08,
+   "mismatches": []
+  },
+  {
+   "board": "carrier",
+   "state": "power-on",
+   "solved": 192,
+   "floating": 1074,
+   "rth_checked": 20,
+   "max_volt_error": 1.946999876878408e-07,
+   "max_rth_error": 4.6999997798690295e-08,
+   "mismatches": []
+  },
+  {
+   "board": "driveway_gate",
+   "state": "as drawn",
+   "solved": 4,
+   "floating": 44,
+   "rth_checked": 4,
+   "max_volt_error": 1.089000045695343e-08,
+   "max_rth_error": 9.999999929277692e-09,
+   "mismatches": []
+  },
+  {
+   "board": "driveway_gate",
+   "state": "power-on",
+   "solved": 4,
+   "floating": 44,
+   "rth_checked": 4,
+   "max_volt_error": 1.089000045695343e-08,
+   "max_rth_error": 9.999999929277692e-09,
+   "mismatches": []
+  },
+  {
+   "board": "f7_flightcontroller",
+   "state": "as drawn",
+   "solved": 18,
+   "floating": 67,
+   "rth_checked": 18,
+   "max_volt_error": 3.2999998733629354e-08,
+   "max_rth_error": 2.499999344581739e-07,
+   "mismatches": []
+  },
+  {
+   "board": "f7_flightcontroller",
+   "state": "power-on",
+   "solved": 18,
+   "floating": 67,
+   "rth_checked": 18,
+   "max_volt_error": 3.2999998733629354e-08,
+   "max_rth_error": 2.499999344581739e-07,
+   "mismatches": []
+  },
+  {
+   "board": "jp8_voice",
+   "state": "as drawn",
+   "solved": 140,
+   "floating": 209,
+   "rth_checked": 20,
+   "max_volt_error": 3.032993893903324e-05,
+   "max_rth_error": 3.016050649732102e-07,
+   "mismatches": []
+  },
+  {
+   "board": "jp8_voice",
+   "state": "power-on",
+   "solved": 140,
+   "floating": 209,
+   "rth_checked": 20,
+   "max_volt_error": 3.032993893903324e-05,
+   "max_rth_error": 3.999998047947888e-07,
+   "mismatches": []
+  },
+  {
+   "board": "lora_motion_sensor",
+   "state": "as drawn",
+   "solved": 8,
+   "floating": 36,
+   "rth_checked": 8,
+   "max_volt_error": 1.249999939112456e-07,
+   "max_rth_error": 4.999999859137461e-08,
+   "mismatches": []
+  },
+  {
+   "board": "lora_motion_sensor",
+   "state": "power-on",
+   "solved": 5,
+   "floating": 39,
+   "rth_checked": 5,
+   "max_volt_error": 1.249999939112456e-07,
+   "max_rth_error": 4.999999859137461e-08,
+   "mismatches": []
+  },
+  {
+   "board": "morfeas_rpi_hat",
+   "state": "as drawn",
+   "solved": 11,
+   "floating": 48,
+   "rth_checked": 11,
+   "max_volt_error": 1.3439999335673747e-07,
+   "max_rth_error": 4.823571757964709e-09,
+   "mismatches": []
+  },
+  {
+   "board": "morfeas_rpi_hat",
+   "state": "power-on",
+   "solved": 11,
+   "floating": 48,
+   "rth_checked": 11,
+   "max_volt_error": 1.3439999335673747e-07,
+   "max_rth_error": 4.823571757964709e-09,
+   "mismatches": []
+  },
+  {
+   "board": "multispeq_main",
+   "state": "as drawn",
+   "solved": 82,
+   "floating": 114,
+   "rth_checked": 20,
+   "max_volt_error": 4.2899994401324193e-07,
+   "max_rth_error": 9.999998990679161e-08,
+   "mismatches": []
+  },
+  {
+   "board": "multispeq_main",
+   "state": "power-on",
+   "solved": 82,
+   "floating": 114,
+   "rth_checked": 20,
+   "max_volt_error": 4.2899994401324193e-07,
+   "max_rth_error": 2.5999993074667385e-07,
+   "mismatches": []
+  },
+  {
+   "board": "picodvi",
+   "state": "as drawn",
+   "solved": 4,
+   "floating": 58,
+   "rth_checked": 4,
+   "max_volt_error": 1.541100047575128e-08,
+   "max_rth_error": 4.429486270891201e-09,
+   "mismatches": []
+  },
+  {
+   "board": "picodvi",
+   "state": "power-on",
+   "solved": 4,
+   "floating": 58,
+   "rth_checked": 4,
+   "max_volt_error": 1.541100047575128e-08,
+   "max_rth_error": 4.429486270891201e-09,
+   "mismatches": []
+  },
+  {
+   "board": "pixie",
+   "state": "as drawn",
+   "solved": 6,
+   "floating": 47,
+   "rth_checked": 6,
+   "max_volt_error": 7.094997220846722e-07,
+   "max_rth_error": 3.8657879784678745e-07,
+   "mismatches": []
+  },
+  {
+   "board": "pixie",
+   "state": "power-on",
+   "solved": 6,
+   "floating": 47,
+   "rth_checked": 6,
+   "max_volt_error": 7.094997220846722e-07,
+   "max_rth_error": 3.8657879784678745e-07,
+   "mismatches": []
+  },
+  {
+   "board": "plango",
+   "state": "as drawn",
+   "solved": 24,
+   "floating": 69,
+   "rth_checked": 20,
+   "max_volt_error": 4.999999969612645e-08,
+   "max_rth_error": 1.0000022120948416e-08,
+   "mismatches": []
+  },
+  {
+   "board": "plango",
+   "state": "power-on",
+   "solved": 24,
+   "floating": 69,
+   "rth_checked": 20,
+   "max_volt_error": 4.999999969612645e-08,
+   "max_rth_error": 1.0000022120948416e-08,
+   "mismatches": []
+  },
+  {
+   "board": "power_electronics_ii",
+   "state": "as drawn",
+   "solved": 15,
+   "floating": 43,
+   "rth_checked": 15,
+   "max_volt_error": 1.4186517516279196e-08,
+   "max_rth_error": 1.6849935331570589e-06,
+   "mismatches": []
+  },
+  {
+   "board": "power_electronics_ii",
+   "state": "power-on",
+   "solved": 15,
+   "floating": 43,
+   "rth_checked": 15,
+   "max_volt_error": 1.4186517516279196e-08,
+   "max_rth_error": 1.6849935331570589e-06,
+   "mismatches": []
+  },
+  {
+   "board": "rp2040_dev",
+   "state": "as drawn",
+   "solved": 39,
+   "floating": 83,
+   "rth_checked": 20,
+   "max_volt_error": 4.025999933432445e-08,
+   "max_rth_error": 3.009999933883863e-08,
+   "mismatches": []
+  },
+  {
+   "board": "rp2040_dev",
+   "state": "power-on",
+   "solved": 39,
+   "floating": 83,
+   "rth_checked": 20,
+   "max_volt_error": 4.025999933432445e-08,
+   "max_rth_error": 3.009999933883863e-08,
+   "mismatches": []
+  },
+  {
+   "board": "ulp_lora",
+   "state": "as drawn",
+   "solved": 8,
+   "floating": 31,
+   "rth_checked": 8,
+   "max_volt_error": 3.2999998733629354e-08,
+   "max_rth_error": 1.6999969940276488e-06,
+   "mismatches": []
+  },
+  {
+   "board": "ulp_lora",
+   "state": "power-on",
+   "solved": 5,
+   "floating": 34,
+   "rth_checked": 5,
+   "max_volt_error": 3.2999998733629354e-08,
+   "max_rth_error": 1.6999969940276488e-06,
+   "mismatches": []
+  }
+ ]
+}

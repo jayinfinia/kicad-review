@@ -9,7 +9,6 @@ correct finding should point at). Sites are sampled with a fixed seed.
 from __future__ import annotations
 
 import argparse
-import copy
 import json
 import random
 import re
@@ -21,7 +20,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from kicad_review import netlist  # noqa: E402
 from seed_analysis import (ic_supply_rails, is_capacitor, is_ground, is_ic, is_power,  # noqa: E402
                            is_resistor, is_unconnected, other_pin, rail_voltage, supply_pin_name)
-from kicad_review.netlist import Component, Design, Net, Pin  # noqa: E402
+from kicad_review.netlist import Design, Net, Pin  # noqa: E402
 
 
 # ---------------------------------------------------------------- mutation helpers
