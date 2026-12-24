@@ -1,5 +1,22 @@
 # kicad-review
 
+Finds wiring mistakes in KiCad schematics before the board is made. It solves for the voltage every net rests at and
+compares that with what each chip can take. **On 42 open-source boards it had never seen, it caught 234 of 262
+planted faults (89%). Connection rules alone caught 157 (60%).** It still gives too many false warnings, and
+[that is measured too](#false-positives-on-unmodified-designs).
+
+![Recording of the tool finding six planted mistakes on a demo board](docs/img/demo.gif)
+
+```
+pip install -e .
+python examples/demo.py     # the recording above, about two minutes with --step
+```
+
+[Architecture](docs/ARCHITECTURE.md) · [Benchmarks](benchmarks/README.md) · [What sets it apart](docs/PORTFOLIO.md) ·
+[Bring-up plan](docs/BRINGUP_AND_TEST.md) · [Claims](CLAIMS.md) · [Release checklist](docs/RELEASE_CHECKLIST.md)
+
+## What it does
+
 Automated schematic design review for KiCad. It reads a schematic or netlist and runs four kinds of
 analysis. The first three are deterministic and need no API key. The fourth is an optional Claude pass
 that reviews the results of the first three:
@@ -47,6 +64,10 @@ The solver runs twice, for two board states:
   Only push-pull outputs of ICs drive. This is the state where a missing or inverted pull-up matters,
   and it is reported only when a jumper or connector makes it differ from the drawn state.
 
+The solver is checked against ngspice, an independent circuit simulator: on 41 boards in both states the two agree
+on all 3,762 voltages (within 0.03 mV), on which nets float, and on 1,064 sampled source resistances
+(`eval/spice_check.py`). This shows the arithmetic is right. It does not show that the simplified model matches a real board.
+
 Transistor gates and bases never count as drivers. Diodes count as drivers only when fed from a rail or
 a push-pull net. Old KiCad 5 pin types (`BiDi`, `3state`, `openCol`) are normalised.
 
@@ -66,7 +87,7 @@ Checks on the result:
 
 ### Part-constraint database (`data/parts.json`)
 
-About sixteen part families, matched by regex on value or library part. Each entry can set an I/O
+28 part families, matched by regex on value or library part. Each entry can set an I/O
 voltage limit, pins with internal pull-ups, open-drain pins, and requirements for each pin
 (`connected`, `high`, `low`, `cap_to_gnd` with a minimum µF). Each entry has a `source` field citing
 the datasheet, and that citation is printed with the finding. Adding a part is a JSON edit.
@@ -94,12 +115,7 @@ adaptive thinking, `high` effort) returns a Pydantic-validated `Review`. That co
 each finding (dismissed findings stay in the report as info, with the reason) and new findings with a
 confidence score.
 
-```
-.kicad_sch ─kicad-cli─▶ .net ─▶ netlist.py ─▶ Design ─┬─▶ checks.py ──────────────┐
-                                                     ├─▶ dcbias.py ─▶ checks_physics.py (+ parts.json)
-                                                     └─▶ llm.py (optional) ◀─────┘ findings + bias table
-                                                                   └─▶ report.py (Markdown / JSON)
-```
+Diagrams, failure behaviour and where the time goes: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ## Evaluation
 
@@ -112,7 +128,7 @@ resistor away). Precision is the share of new findings that point at the planted
 Two sets of source designs:
 
 - **Development:** eight demo projects that ship with KiCad 7 (USB hub, PIC programmer, ColdFire dev
-  kit, video board, tube amp and others, 15–189 parts). Two random splits, seeds 7 and 42, were used
+  kit, video board, tube amp and others, 15 to 189 parts). Two random splits, seeds 7 and 42, were used
   while writing the rules.
 - **Held-out:** ten designs from open-source hardware on GitHub, scored once before any tuning on them:
   OtterCast Audio V2, the MCH2022 badge, Haxophone, HackRF One, Marzipan, Neapolitan and Opera Cake,
@@ -148,21 +164,31 @@ structural-only score reproduces exactly. Details are in [docs/LARP_AUDIT.md](do
 
 ### Unseen boards: the numbers to quote
 
-Two more board sets were chosen, and their scoring rules committed, before the analyser ran on them.
+Three more board sets were chosen, and their scoring rules committed, before the analyser ran on them.
 
-- **GitLab set** ([protocol](benchmarks/PROTOCOL_PULLUPS.md)): fifteen boards from public GitLab projects,
-  238 seeded variants. This is the clean score for the current code.
+- **Second GitLab set** ([protocol](benchmarks/PROTOCOL_FALSE_ALARMS.md)): 42 boards from public GitLab projects,
+  262 seeded variants. This is the clean score for the current code (scored at `097bec5`).
+- **First GitLab set** ([protocol](benchmarks/PROTOCOL_PULLUPS.md)): fifteen boards, 238 variants. It gave a clean score
+  for the code before the false-alarm work. Its warnings were then judged one by one and used to change the
+  rules, so it is now tuned.
 - **Fresh set** ([protocol](benchmarks/PROTOCOL.md)): seven KiCad 10 demo boards, 123 variants. It gave a
   clean score for the earlier code. Its misses were then used to fix the pull-up checks, so it is now tuned.
 
-| GitLab boards, current code | Detected | 95% interval |
+| Second GitLab set, current code | Detected | 95% interval |
 |---|---|---|
-| Structural rules only | 152/238 (64%) | 58% to 70% |
-| **Full analysis** | **198/238 (83%)** | 78% to 87% |
-| Pull-up faults only | 33/72 (46%) | 35% to 57% |
-| All other faults | 165/166 (99%) | 97% to 100% |
+| Structural rules only | 157/262 (60%) | 54% to 66% |
+| **Full analysis** | **234/262 (89%)** | 85% to 93% |
+| Pull-up faults only | 47/72 (65%) | 54% to 75% |
+| All other faults | 187/190 (98%) | 95% to 99% |
 
-The fresh set gave a similar picture for the earlier code: 103/123 (84%) overall, 18/36 (50%) on pull-ups.
+![Share of planted faults detected by type, connection rules against full analysis](docs/img/detection.png)
+
+Of the 77 extra faults, 31 are pull-up faults found with the solved voltages. The other 46 are LED and crystal faults
+found by circuit-shape rules that don't need the solver.
+
+This is not an improvement over the first GitLab set's 198/238 (83%, pull-ups 33/72). The boards are different, and the
+previous code scores 237/262 on them. The fresh set gave 103/123 (84%) for the earliest code, 18/36 on pull-ups.
+Expect somewhere in the eighties on a new board, and about half of the pull-up faults.
 
 ### Did the pull-up work help?
 
@@ -191,30 +217,57 @@ The intervals treat variants as independent. Several share a board, so the real 
 "Precision of new findings" in the result files is a weak metric, because each variant differs from its
 clean board by one fault and almost any new finding will point at it.
 
+### Did the false-alarm work help?
+
+A lot on the boards it was tuned on, and very little on new ones.
+
+![Warnings before and after the false-alarm work, on tuned and unseen boards](docs/img/warnings.png)
+
+| | Before (`95b9eb0`) | After (`097bec5`) |
+|---|---|---|
+| Warnings on the first GitLab set (tuned on) | 185 | 50 |
+| Faults caught there | 198/238 | 198/238 |
+| **Warnings on the second GitLab set (unseen)** | **254** | **240** |
+| **Faults caught there** | **237/262** | **234/262** |
+
+Of the 138 findings judged false alarms, 128 are gone. On 42 new boards only 6% of the warnings went away: ten boards got
+fewer, none got more. Most of the first set's noise had causes that belonged to one or two boards, such as one
+carrier board with 74 warnings. The three faults lost are all planted on parts marked do-not-fit, whose open pins
+are no longer reported, so nothing on the assembled board is missed. They still count as misses. The recall guard
+in the protocol (at most two points) held.
+
+On the new boards the largest groups are floating signals (50), open-drain lines without a pull-up (41) and floating
+inputs (39). In a random sample of 49 warnings, an AI review called 31 false, 13 real and 5 unclear
+([details](benchmarks/warning_sample/README.md)); no person has checked that. The most common repeating cause was the
+open-drain rule. A fix for it removed 25 of 120 warnings on the boards it came from and none of 120 on 21 unread boards
+([details](benchmarks/open_drain/README.md)). Its first version wrongly removed nine there and was corrected after
+scoring, so that last figure is not a clean held-out result. Tuning rule by rule has stopped: it does not carry over. One fault on the fresh set is also no
+longer caught: a DisplayPort AUX resistor that used to be flagged by accident, as if AUX- were an active-low signal.
+
 ### False positives on unmodified designs
 
 Every warning or error on a board with no planted fault:
 
-| Boards | Original tool | After noise fixes | After pull-up work |
-|---|---|---|---|
-| Development (8) | 24 | 18 | 18 |
-| First held-out (10) | 78 | 38 | 37 |
-| Fresh (7) | 93 | 76 (unseen at that point) | 77 |
-| **GitLab (15), unseen** | not run | **197** | **185** |
+| Boards | Original tool | After noise fixes | After pull-up work | After false-alarm work |
+|---|---|---|---|---|
+| Development (8) | 24 | 18 | 18 | 16 |
+| First held-out (10) | 78 | 38 | 37 | 36 |
+| Fresh (7) | 93 | 76 (unseen at that point) | 77 | 73 |
+| First GitLab (15) | not run | 197 (unseen) | 185 (unseen) | 50 |
+| **Second GitLab (42), unseen** | not run | not run | **254** | **240** |
 
-185 findings on fifteen boards is too many. One large carrier board accounts for 74. These are upper bounds on
-false positives, not counts of them. An AI review of the 185 ([details](benchmarks/clean_findings/README.md)) called
-138 false alarms, 31 real and 16 unclear. No person has checked those verdicts yet. Part of the later drop
+240 findings on 42 boards is still too many. Half the boards have three or fewer, and one has 44. These are upper bounds
+on false positives, not counts of them. An AI review of the earlier 185 ([details](benchmarks/clean_findings/README.md))
+called 138 false alarms, 31 real and 16 unclear. No person has checked those verdicts yet. Part of the drop
 comes from grouping: a control level or floating gate repeated across a net or a numbered array is now one
 finding that names every part. An SD bus with no pull-ups at all is `info`, and ESP32 GPIO0 is trusted to its
 internal pull-up.
 
 ### Run time
 
-Parsing plus checks, median of five trials per board, on a 2.1 GHz Xeon (`benchmarks/runtime_*.json`): VME WREN,
-the largest at 1,507 parts, went from 7.1 s with the original code to 3.6 s. The rule checks alone went from 5.0 s to
-0.7 s. The Jetson board did not get faster (about 1.0 s both times), because its resistors are now solved.
-KiCad's netlist export and Python start-up are not included.
+The largest board (VME WREN, 1,507 parts) takes 3.2 s, down from 6.5 s with the original code: parsing plus checks, median
+of three rounds on a 2.6 GHz Xeon. Smaller boards take under a second and did not get clearly faster. Nine of 25 are
+slower, because more resistors are now solved and more rules run. [Details](benchmarks/README.md#analysis-time-in-detail).
 
 ### LLM results: not run yet
 
@@ -245,21 +298,25 @@ examples/export_kicad_demos.sh                # -> examples/netlists/*.net
 examples/export_heldout.sh                    # -> examples/heldout_netlists/*.net
 examples/export_fresh.sh                      # -> examples/fresh_netlists/*.net (needs KiCad 10)
 examples/export_gitlab.sh                     # -> examples/gitlab_netlists/*.net (git only)
+examples/export_gitlab2.sh                    # -> examples/gitlab2_netlists/*.net (needs KiCad 10)
 python eval/seed_bugs.py examples/netlists/*.net -o eval/variants_test --seed 42
 python eval/seed_bugs.py examples/heldout_netlists/*.net -o eval/variants_heldout --seed 1
 python eval/seed_bugs.py examples/fresh_netlists/*.net -o eval/variants_fresh --seed 1 --per-type 12
 python eval/seed_bugs.py examples/gitlab_netlists/*.net -o eval/variants_gitlab --seed 1 --per-type 24
+python eval/seed_bugs.py examples/gitlab2_netlists/*.net -o eval/variants_gitlab2 --seed 1 --per-type 24
 python eval/run_eval.py --variants eval/variants_heldout --mode rules         # full deterministic analysis
 python eval/run_eval.py --variants eval/variants_heldout --mode rules-basic   # structural rules only
+python eval/spice_check.py examples/demo_board.net examples/netlists/*.net     # needs ngspice
 pytest
+ruff check .
 ```
 
 ## Next steps
 
 - Run the LLM and hybrid evals and add the numbers above.
-- Infer pin needs for old symbols with unnamed pins, from the part number. Score it on a new board set: both
-  unseen sets have now been looked at.
-- Have a person check the clean-board verdicts, then fix the common false alarms and score them on a new board set.
+- Infer pin needs for old symbols with unnamed pins, from the part number. Score it on a new board set.
+- Have a person check the warning verdicts.
+- Check clock speed against supply voltage. The demo board breaks that limit and no rule notices.
 - Grow the parts DB, ideally by extracting pin constraints from datasheet PDFs.
 - Give Claude datasheet excerpts for the parts on the board instead of relying on memory.
 - Add PCB-level checks from `.kicad_pcb` (decoupling cap distance to pin, return paths).

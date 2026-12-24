@@ -18,10 +18,11 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass
+from functools import lru_cache
 
 import numpy as np
 
-from .analysis import is_connector, is_ground, is_power, is_resistor, is_unconnected, parse_value, rail_voltage, supply_voltage
+from .analysis import is_connector, is_ground, is_power, is_resistor, is_resistor_network, is_unconnected, parse_value, rail_voltage, supply_voltage
 from .netlist import Design
 
 UNKNOWN_RAIL_V = 5.0  # VCC/VDD with no voltage in the name: the classic default, flagged as assumed
@@ -33,8 +34,13 @@ R_SHORT = 0.1
 R_UNREADABLE = 10e3  # a resistor whose value can't be parsed still biases its net
 
 
+@lru_cache(maxsize=None)
+def _is_jumper(prefix: str, part: str) -> bool:
+    return prefix in _JUMPER_PREFIXES or bool(re.search(r"jumper|solder_?jumper|bridge", part or "", re.I))
+
+
 def is_jumper(c) -> bool:
-    return c.prefix in _JUMPER_PREFIXES or bool(re.search(r"jumper|solder_?jumper|bridge", c.part or "", re.I))
+    return _is_jumper(c.prefix, c.part)
 
 
 @dataclass
@@ -121,11 +127,6 @@ def can_drive(comp, p, standalone: bool = False, d=None) -> bool:
     if comp.prefix in _NONLINEAR_PREFIXES or comp.prefix.startswith("Q"):
         return True
     return is_connector(comp) and not standalone
-
-
-def is_resistor_network(c) -> bool:
-    return c.prefix in ("RN", "RR", "RP", "RA") or bool(re.search(r"R_Pack|R_Network|RPACK|SIP|resistor.?(array|network)",
-                                                                   (c.part or "") + (c.description or ""), re.I))
 
 
 def network_pairs(c):

@@ -10,9 +10,11 @@ import re
 from collections import defaultdict
 from dataclasses import asdict, dataclass, field
 
-from .analysis import (as_fitted, cap_voltage_rating, is_clamp, is_connector, fmt_value, ground_pin_name, ic_supply_rails,
-                       is_capacitor, is_ground, is_ic, is_led, is_power, is_resistor, is_supply_net, is_test_point,
-                       is_unconnected, leaf, other_pin, parse_value, rail_voltage, supply_pin_name)
+from .analysis import (as_fitted, cap_voltage_rating, fmt_value, ground_pin_name, ic_supply_rails, is_capacitor, is_clamp,
+                       is_connector, is_ground, is_ic, is_led, is_power, is_resistor, is_supply_net, is_test_point,
+                       is_unconnected, leaf, not_fitted, other_pin, parse_value, rail_voltage, supply_pin_name,
+                       with_usable_types)
+from . import parts
 from .dcbias import GATE_DRIVE_PIN
 from .netlist import Design
 
@@ -36,19 +38,30 @@ class Finding:
 
 # --------------------------------------------------------------------------- connectivity
 
+# Unused by design: "NC" pins, timing and trim pins with a built-in default, and status outputs typed as inputs.
+_MAY_FLOAT = re.compile(r"^(N/?C\d*|DNC|CT|TRIM|~?\{?(PG|PGOOD|CHG|RDY|BSY)\}?|RDY/~?\{?BSY\}?|DIO\d)$|(^|_)NC(_|$)", re.I)
+_MISTYPED_POWER = re.compile(r"(^|/)(IO_?\w*\d\w*|GPIO_?\d+|[RT]XD?\d*)($|/)", re.I)
+
+
 def check_unconnected_pins(d: Design) -> list[Finding]:
     out = []
     for c in d.components.values():
+        if not_fitted(c):
+            continue
         floating_inputs, floating_power = [], []
+        may_float = (parts.lookup(c) or {}).get("may_float")
+        oscillator = c.prefix in ("X", "Y") or "oscillator" in f"{c.lib} {c.footprint}".lower()
         for p in c.pins.values():
-            if p.no_connect:
+            if p.no_connect or parts.pin_matches(may_float, p.name) or _MAY_FLOAT.search(p.name or ""):
                 continue
+            if oscillator and re.match(r"^~?\{?(OE|EN|ST|E/D)\}?$", p.name or "", re.I):
+                continue  # packaged oscillators have a pull-up on the enable pin
             # A pin alone on a *named* rail is attached to a power symbol: that's connected.
             alone = is_unconnected(p.net) or (p.net in d.nets and len(d.nets[p.net].nodes) == 1
                                               and not is_power(p.net) and not is_ground(p.net))
             if not alone:
                 continue
-            if p.base_type == "power_in":
+            if p.base_type == "power_in" and not _MISTYPED_POWER.search(p.name or ""):
                 floating_power.append(p)
             elif p.base_type == "input" and not is_connector(c):  # an unused connector contact is not an input
                 floating_inputs.append(p)
@@ -150,7 +163,7 @@ def check_rails(d: Design) -> list[Finding]:
             continue
         consumers = [p for p in net.nodes if p.base_type == "power_in"
                      and not (p.ref in d.components and is_connector(d.components[p.ref]))]
-        if not consumers:
+        if not consumers or len(net.nodes) == 1:  # one pin alone is already an unconnected power pin
             continue
         drivers = [p for p in net.nodes if p.base_type in ("power_out", "output", "passive", "bidirectional", "tri_state")]
         if not drivers:
@@ -174,13 +187,30 @@ def _stacked_supply(d: Design, rail: str, other: str | None) -> bool:
     return len(ics) == 1 and any(p.ref in ics and p.base_type == "power_in" for p in d.pins_on(other))
 
 
+_RETURN_PIN = re.compile(r"(RTN|RET|RETURN|NEG|VSS|VEE)\w{0,2}$|^-?V(IN)?-|^-V|^IN-", re.I)
+
+
+def _floating_supply(d: Design, rail: str, other: str | None) -> bool:
+    """An isolated input (48 V and its return): one part takes both nets as its supply, one of them by a pin
+    named as a return, and has no supply pin on ground. Its bypass capacitor belongs between the two nets."""
+    for p in d.pins_on(rail) if other else ():
+        c = d.components.get(p.ref)
+        if c and p.base_type == "power_in":
+            supply = [q for q in c.pins.values() if q.base_type == "power_in"]
+            pair = [q for q in supply if q.net in (rail, other)]
+            if any(q.net == other for q in pair) and any(_RETURN_PIN.search(q.name or "") for q in pair) \
+                    and not any(is_ground(q.net) for q in supply):
+                return True
+    return False
+
+
 def _decoupling_caps(d: Design, rail: str) -> list[str]:
     caps = []
     for p in d.pins_on(rail):
         c = d.components.get(p.ref)
         if c and is_capacitor(c):
             o = other_pin(c, p)
-            if o and (is_ground(o.net) or _stacked_supply(d, rail, o.net)):
+            if o and (is_ground(o.net) or _stacked_supply(d, rail, o.net) or _floating_supply(d, rail, o.net)):
                 caps.append(c.ref)
     return sorted(set(caps))
 
@@ -192,6 +222,8 @@ def check_decoupling(d: Design) -> list[Finding]:
         if not is_ic(c) or is_clamp(c):
             continue
         for rail in ic_supply_rails(d, c):
+            if len(d.pins_on(rail)) == 1 and not is_power(rail):
+                continue  # not connected at all: reported as such
             rail_ics[rail].append(c.ref)
     for rail, ics in sorted(rail_ics.items()):
         caps = _decoupling_caps(d, rail)
@@ -224,11 +256,22 @@ def _resistors_to(d: Design, net: str):
             yield c.ref, parse_value(c.value), (o.net if o else None)
 
 
+def _through_series(d: Design, net: str) -> set[str]:
+    """The net and what lies behind a series resistor of up to 1k: a driver there drives the net."""
+    return {net} | {far for _, v, far in _resistors_to(d, net)
+                    if v is not None and v <= 1000 and far and not is_ground(far) and not is_supply_net(d, far)}
+
+
 def _is_i2c_net(d: Design, net: str) -> bool:
     if re.search(r"I2S", leaf(net), re.I):
         return False  # I2S audio data lines are also called SDA; they are push-pull
+    ics = [p for p in d.pins_on(net) if d.components.get(p.ref) and is_ic(d.components[p.ref])]
+    if any(p.base_type == "output" and p.name and not _I2C_RE.search(p.name) for p in d.pins_on(net)):
+        return False  # a push-pull output such as SDO drives it
     if _I2C_RE.search(leaf(net)):
         return True
+    if not leaf(net).startswith("Net-(") and len(ics) > 1 and sum(bool(_I2C_RE.search(p.name or "")) for p in ics) == 1:
+        return False  # one SCL pin used as plain I/O on a net named for something else
     return any(_I2C_RE.fullmatch(p.name or "") or (p.name or "").upper() in ("SDA", "SCL")
                for p in d.pins_on(net) if d.components.get(p.ref) and is_ic(d.components[p.ref]))
 
@@ -237,6 +280,56 @@ def _sinks_led(d: Design, net: str) -> bool:
     """An LED on the net, directly or behind its series resistor: the open-drain pin sinks LED current."""
     near = {net} | {far for _, _, far in _resistors_to(d, net) if far and not is_supply_net(d, far)}
     return any(is_led(d.components[p.ref]) for m in near for p in d.pins_on(m) if p.ref in d.components)
+
+
+_LOAD_NAME = re.compile(r"motor|stepper|relay|solenoid|coil|valve|buzzer|(^|[^A-Z])fan([^A-Z]|$)", re.I)
+_LOAD_DRIVER = re.compile(r"ULN2\d{3}|ULQ2\d{3}|TBD62\d{3}|TPIC6\w+|darlington", re.I)
+
+
+def _reaches_supply(d: Design, net: str, hops: int = 3) -> bool:
+    """A path of resistors and inductors leads from the net to a supply, so the net is pulled up already."""
+    seen, edge = {net}, [net]
+    for _ in range(hops):
+        step = []
+        for n in edge:
+            for p in d.pins_on(n):
+                c = d.components.get(p.ref)
+                if not c or len(c.pins) != 2 or not (is_resistor(c) or c.prefix in ("L", "FB")):
+                    continue
+                o = other_pin(c, p)
+                if not o or not o.net or o.net in seen or is_ground(o.net):
+                    continue
+                if is_supply_net(d, o.net):
+                    return True
+                seen.add(o.net)
+                step.append(o.net)
+        edge = step
+    return False
+
+
+def _needs_pullup(d: Design, net: str) -> bool:
+    """An open-drain output needs a pull-up only if something reads its voltage: another chip, a transistor or a
+    plug, directly or behind a resistor. A coil on the net, or a plug for one, is a load and not a reader."""
+    if _reaches_supply(d, net):
+        return False
+    nets = {net} | {far for _, _, far in _resistors_to(d, net) if far and not is_ground(far)}
+    readers = False
+    for n in nets:
+        for p in d.pins_on(n):
+            c = d.components.get(p.ref)
+            if not c or is_test_point(c):
+                continue
+            if n == net and (c.prefix in ("L", "K", "M") or _LOAD_NAME.search(f"{c.value} {c.part}")):
+                return False
+            if n == net and p.base_type == "open_collector":
+                if _LOAD_DRIVER.search(f"{c.value} {c.part} {c.description}") \
+                        and all(is_connector(d.components[q.ref]) for q in d.pins_on(net)
+                                if q.ref != p.ref and q.ref in d.components):
+                    return False  # a relay or motor driver whose output leaves the board
+                continue
+            # Any part but a resistor or capacitor. Asking for a known chip prefix would miss one named STM1.
+            readers |= not (is_resistor(c) or is_capacitor(c))
+    return readers
 
 
 def check_pullups(d: Design) -> list[Finding]:
@@ -264,15 +357,16 @@ def check_pullups(d: Design) -> list[Finding]:
         # Pull-up to a too-high rail and active-low pins held low: see checks_physics (DC bias solve).
 
         oc = [p for p in net.nodes if p.base_type == "open_collector"]
-        if oc and not ups and not _sinks_led(d, n) and not any(p.base_type in ("open_emitter", "output", "power_out") for p in net.nodes):
+        if oc and not ups and not _sinks_led(d, n) and _needs_pullup(d, n) and not any(p.base_type in ("open_emitter", "output", "power_out") for p in net.nodes):
             out.append(Finding("open-drain-no-pullup", "pullup", "warning",
                                f"Open-drain/collector output(s) {', '.join(p.label() for p in oc)} on {n} "
                                "have no pull-up resistor",
                                refs=sorted({p.ref for p in oc}), nets=[n]))
 
         resets = [p for p in ic_pins if p.base_type == "input" and _RESET_RE.match(p.name or "")]
-        if resets and not ups and not any(p.base_type in ("output", "open_collector", "power_out", "bidirectional", "tri_state")
-                                           for p in net.nodes if p not in resets):
+        if resets and not ups and not any(p.base_type in ("output", "open_collector", "power_out", "bidirectional", "tri_state",
+                                                           "unspecified", "free", "")
+                                           for m in _through_series(d, n) for p in d.pins_on(m) if p not in resets):
             if not any(d.components.get(p.ref) and d.components[p.ref].prefix in ("SW", "J", "P", "CONN") for p in net.nodes):
                 out.append(Finding("reset-floating", "pullup", "warning",
                                    f"Reset input(s) {', '.join(p.label() for p in resets)} on {n} have no pull-up "
@@ -285,7 +379,7 @@ ALL_CHECKS = [check_unconnected_pins, check_power_pin_nets, check_rails, check_d
 
 
 def run_all(d: Design, physics: bool = True) -> list[Finding]:
-    drawn, d = d, as_fitted(d)
+    drawn, d = d, with_usable_types(as_fitted(d))
     out = []
     for chk in ALL_CHECKS:
         out.extend(chk(d))

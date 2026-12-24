@@ -1,0 +1,3500 @@
+{
+  "summary": "## Results: mode=rules-basic, min severity=warning\n\n| Bug type | Variants | Detected | Recall | Unrelated new findings |\n|---|---|---|---|---|\n| remove_decoupling | 24 | 24 | 100% | 0 |\n| float_input | 24 | 23 | 96% | 0 |\n| float_power_pin | 24 | 22 | 92% | 0 |\n| supply_to_ground | 24 | 24 | 100% | 0 |\n| rail_typo | 24 | 24 | 100% | 0 |\n| remove_pullup | 24 | 13 | 54% | 0 |\n| pullup_to_ground | 24 | 3 | 12% | 0 |\n| pullup_wrong_rail | 24 | 0 | 0% | 0 |\n| cap_undervoltage | 24 | 24 | 100% | 0 |\n| short_led_resistor | 24 | 0 | 0% | 0 |\n| remove_crystal_caps | 22 | 0 | 0% | 1 |\n| **all** | **262** | **157** | **60%** | **1** |\n\nPrecision of new findings (point at the seeded bug): 99% (195 of 196)\n\nFindings on the unmodified designs (not scored; may be real issues or false positives): arm_m0_wireless_sensor_and_development_board 7, blastoff 0, can_daq 1, catch_the_light_pcb 0, ch32v303cbt6_dev_board 0, dragino_lgt92_fork_kicad_hardware 1, dragon64 4, dspic30f4013 1, dwc_5cm 0, ece299_clock_radio_hardware 5, eps_pcb 38, esp12_battery_breakout 3, esp32_motherboard 3, esp_aquarium_controller_hardware 3, explorerbadge_rp2040 0, fakekeyboardmouse 0, flight_controller 2, imx6_openrex_kicad_port 1, keyboard_hardware 0, kria_pci104e_carrier 8, lavarand_trng 0, librerouter_boards 2, mhi_ac_ctrl_pcb 5, noodleboard 0, obc_pcb 6, ohmpi 2, openflexure_microscope_expansion_board 18, pcba_system_i_a_rebuild_card1 9, pf_gpsdo 4, pic_programmer_pico2 4, piconsole 9, picuno 0, piwo_rx_rp2040 6, rp2040_nfc_login 0, rs485_feeder 0, sarcat_main_pcb 2, sensor_board 0, sensor_board_pcb 2, simple_add_on_tester_pcbs 1, usb_port_tester 0, usbc_simplepd 2, usbsid_pico 5\n\nRecall 157/262, 95% Wilson interval 54% to 66%. Strict recall (the finding also has the bug's category) 148/262, 50% to 62%.\nWarnings and errors on the unmodified designs: 154 in total.",
+  "rows": [
+    {
+      "id": "usbc_simplepd__remove_decoupling__0",
+      "bug": "remove_decoupling",
+      "detail": "removed all decoupling caps C7, C8 on VBUS_I",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "missing-decoupling: No capacitor from VBUS_I to ground; IC(s) U4 have no decoupling on this rail"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "flight_controller__remove_decoupling__1",
+      "bug": "remove_decoupling",
+      "detail": "removed all decoupling caps C12, C13 on +BATT",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "missing-decoupling: No capacitor from +BATT to ground; IC(s) U3 have no decoupling on this rail"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "dragon64__remove_decoupling__2",
+      "bug": "remove_decoupling",
+      "detail": "removed all decoupling caps C10, C25 on -12V",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "missing-decoupling: No capacitor from -12V to ground; IC(s) IC3 have no decoupling on this rail"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "esp_aquarium_controller_hardware__remove_decoupling__3",
+      "bug": "remove_decoupling",
+      "detail": "removed all decoupling caps C2, C6, C8, C9 on +3V3",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "missing-decoupling: No capacitor from +3V3 to ground; IC(s) U1, U2 have no decoupling on this rail"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "fakekeyboardmouse__remove_decoupling__4",
+      "bug": "remove_decoupling",
+      "detail": "removed all decoupling caps C12, C13, C14 on +1V1",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "missing-decoupling: No capacitor from +1V1 to ground; IC(s) U2 have no decoupling on this rail"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "librerouter_boards__remove_decoupling__5",
+      "bug": "remove_decoupling",
+      "detail": "removed all decoupling caps C35, C36, C38, C71 on /SFP_frontend/Vdd_33",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "missing-decoupling: No capacitor from /SFP_frontend/Vdd_33 to ground; IC(s) U8 have no decoupling on this rail"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "usbsid_pico__remove_decoupling__6",
+      "bug": "remove_decoupling",
+      "detail": "removed all decoupling caps C16, C17 on 5v",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "missing-decoupling: No capacitor from 5v to ground; IC(s) U2, U3 have no decoupling on this rail"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "usb_port_tester__remove_decoupling__7",
+      "bug": "remove_decoupling",
+      "detail": "removed all decoupling caps C1, C2, C3 on /VBUS",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "missing-decoupling: No capacitor from /VBUS to ground; IC(s) U2, U3 have no decoupling on this rail"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "ece299_clock_radio_hardware__remove_decoupling__8",
+      "bug": "remove_decoupling",
+      "detail": "removed all decoupling caps C1, C5 on VCC",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "missing-decoupling: No capacitor from VCC to ground; IC(s) U3 have no decoupling on this rail"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "blastoff__remove_decoupling__9",
+      "bug": "remove_decoupling",
+      "detail": "removed all decoupling caps C1, C2 on +5V",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "missing-decoupling: No capacitor from +5V to ground; IC(s) U1 have no decoupling on this rail"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "lavarand_trng__remove_decoupling__10",
+      "bug": "remove_decoupling",
+      "detail": "removed all decoupling caps C12, C18, C6 on +3.3VA",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "missing-decoupling: No capacitor from +3.3VA to ground; IC(s) U5, U6 have no decoupling on this rail"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "ch32v303cbt6_dev_board__remove_decoupling__11",
+      "bug": "remove_decoupling",
+      "detail": "removed all decoupling caps C8, C9 on VBUS",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "missing-decoupling: No capacitor from VBUS to ground; IC(s) U2 have no decoupling on this rail"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "sensor_board_pcb__remove_decoupling__12",
+      "bug": "remove_decoupling",
+      "detail": "removed all decoupling caps C1, C2, C3, C4 on +6V",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "missing-decoupling: No capacitor from +6V to ground; IC(s) U1, U3 have no decoupling on this rail"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "dwc_5cm__remove_decoupling__13",
+      "bug": "remove_decoupling",
+      "detail": "removed all decoupling caps C35, C37, C39, C40, C42, C43, C45, C46, C48, C49, C51, C52 on VPP",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "missing-decoupling: No capacitor from VPP to ground; IC(s) U1, U2, U3, U4, U5 have no decoupling on this rail"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "simple_add_on_tester_pcbs__remove_decoupling__14",
+      "bug": "remove_decoupling",
+      "detail": "removed all decoupling caps C6, C7, C8 on +1V1",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "missing-decoupling: No capacitor from +1V1 to ground; IC(s) U3 have no decoupling on this rail"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "can_daq__remove_decoupling__15",
+      "bug": "remove_decoupling",
+      "detail": "removed all decoupling caps C1, C4 on +5V",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "missing-decoupling: No capacitor from +5V to ground; IC(s) U1, U2 have no decoupling on this rail"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "keyboard_hardware__remove_decoupling__16",
+      "bug": "remove_decoupling",
+      "detail": "removed all decoupling caps C10, C11, C12, C16, C4, C5, C6, C7, C8, C9 on +3V3",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "missing-decoupling: No capacitor from +3V3 to ground; IC(s) U1, U2 have no decoupling on this rail"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "pcba_system_i_a_rebuild_card1__remove_decoupling__17",
+      "bug": "remove_decoupling",
+      "detail": "removed all decoupling caps C3 on +12V",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "missing-decoupling: No capacitor from +12V to ground; IC(s) U1 have no decoupling on this rail"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "dragino_lgt92_fork_kicad_hardware__remove_decoupling__18",
+      "bug": "remove_decoupling",
+      "detail": "removed all decoupling caps C12, C13, C22, C23, C3, C4, C5 on +3V3",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "missing-decoupling: No capacitor from +3V3 to ground; IC(s) U4 have no decoupling on this rail"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "dspic30f4013__remove_decoupling__19",
+      "bug": "remove_decoupling",
+      "detail": "removed all decoupling caps C12 on Net-(U3-VI)",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "missing-decoupling: No capacitor from Net-(U3-VI) to ground; IC(s) U3 have no decoupling on this rail"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "pic_programmer_pico2__remove_decoupling__20",
+      "bug": "remove_decoupling",
+      "detail": "removed all decoupling caps C9 on VREF",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "missing-decoupling: No capacitor from VREF to ground; IC(s) U8 have no decoupling on this rail"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "obc_pcb__remove_decoupling__21",
+      "bug": "remove_decoupling",
+      "detail": "removed all decoupling caps C19 on /ADCS module/TEMP_FUSE_1",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "missing-decoupling: No capacitor from /ADCS module/TEMP_FUSE_1 to ground; IC(s) U12 have no decoupling on this rail"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "explorerbadge_rp2040__remove_decoupling__22",
+      "bug": "remove_decoupling",
+      "detail": "removed all decoupling caps C11, C12, C13 on /1V1",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "missing-decoupling: No capacitor from /1V1 to ground; IC(s) U1 have no decoupling on this rail"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "eps_pcb__remove_decoupling__23",
+      "bug": "remove_decoupling",
+      "detail": "removed all decoupling caps C22, C24 on MPPT_OUT",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "missing-decoupling: No capacitor from MPPT_OUT to ground; IC(s) MCP4, MCP5, MCP6 have no decoupling on this rail"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "blastoff__float_input__0",
+      "bug": "float_input",
+      "detail": "removed tie-off: U2.8/CC no longer tied to GND",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "floating-input: U2 (SM420561N) input pin(s) left floating (no net, no no-connect flag): U2.8/CC"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "can_daq__float_input__1",
+      "bug": "float_input",
+      "detail": "disconnected input U1.8/STBY from STBY",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "floating-input: U1 (MCP2561-E-SN) input pin(s) left floating (no net, no no-connect flag): U1.8/STBY"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "usb_port_tester__float_input__2",
+      "bug": "float_input",
+      "detail": "disconnected input U2.8/- from /TAP3",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "floating-input: U2 (LM339) input pin(s) left floating (no net, no no-connect flag): U2.8/-"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "explorerbadge_rp2040__float_input__3",
+      "bug": "float_input",
+      "detail": "disconnected input U6.6/SCL from /SCL",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "floating-input: U6 (CAT24C16W) input pin(s) left floating (no net, no no-connect flag): U6.6/SCL"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "openflexure_microscope_expansion_board__float_input__4",
+      "bug": "float_input",
+      "detail": "disconnected input U6.6/I6 from AUX_1",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "floating-input: U6 (ULN2803) input pin(s) left floating (no net, no no-connect flag): U6.6/I6"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "rs485_feeder__float_input__5",
+      "bug": "float_input",
+      "detail": "disconnected input U1.4/NRST from /MCU/RST",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "floating-input: U1 (STM32F030K6T6) input pin(s) left floating (no net, no no-connect flag): U1.4/NRST"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "fakekeyboardmouse__float_input__6",
+      "bug": "float_input",
+      "detail": "disconnected input U2.24/SWCLK from /SWCLK",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "floating-input: U2 (RP2040) input pin(s) left floating (no net, no no-connect flag): U2.24/SWCLK"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "dragino_lgt92_fork_kicad_hardware__float_input__7",
+      "bug": "float_input",
+      "detail": "removed tie-off: U6.C@1/VI no longer tied to +5V",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "floating-input: U6 (ME6210A33PG) input pin(s) left floating (no net, no no-connect flag): U6.C@1/VI"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "sensor_board__float_input__8",
+      "bug": "float_input",
+      "detail": "disconnected input U1.1/REST from Net-(U1-REST)",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "floating-input: U1 (ESP-12E) input pin(s) left floating (no net, no no-connect flag): U1.1/REST"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "esp12_battery_breakout__float_input__9",
+      "bug": "float_input",
+      "detail": "disconnected input U2.3/EN from Net-(U2-EN)",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "floating-input: U2 (ESP-12E) input pin(s) left floating (no net, no no-connect flag): U2.3/EN"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "ohmpi__float_input__10",
+      "bug": "float_input",
+      "detail": "disconnected input U2.16/A1 from Addr1",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "floating-input: U2 (MCP23017_SP) input pin(s) left floating (no net, no no-connect flag): U2.16/A1"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "dragon64__float_input__11",
+      "bug": "float_input",
+      "detail": "disconnected input IC40.2/A1 from /S1",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "floating-input: IC40 (74LS138) input pin(s) left floating (no net, no no-connect flag): IC40.2/A1"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "flight_controller__float_input__12",
+      "bug": "float_input",
+      "detail": "disconnected input U6.1/~{CS} from /Storage/FLASH_CS",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "floating-input: U6 (W25Q128JVE) input pin(s) left floating (no net, no no-connect flag): U6.1/~{CS}"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "sarcat_main_pcb__float_input__13",
+      "bug": "float_input",
+      "detail": "disconnected input Module1.123/MIPI0_D1_P from /DPHY0_D1_P",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "dspic30f4013__float_input__14",
+      "bug": "float_input",
+      "detail": "disconnected input U4.11/T1IN from Net-(SW3-C)",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "floating-input: U4 (MAX232) input pin(s) left floating (no net, no no-connect flag): U4.8/R2IN, U4.10/T2IN, U4.11/T1IN"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "pic_programmer_pico2__float_input__15",
+      "bug": "float_input",
+      "detail": "disconnected input U9.5/DIR from DIR1",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "floating-input: U9 (SN74LVC1T45) input pin(s) left floating (no net, no no-connect flag): U9.5/DIR"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "simple_add_on_tester_pcbs__float_input__16",
+      "bug": "float_input",
+      "detail": "disconnected input U2.6/CLK from /QSPI_SCLK",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "floating-input: U2 (W25Q128JVS) input pin(s) left floating (no net, no no-connect flag): U2.6/CLK"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "pcba_system_i_a_rebuild_card1__float_input__17",
+      "bug": "float_input",
+      "detail": "disconnected input U6.3/A7 from A7",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "floating-input: U6 (FM1808B-SG) input pin(s) left floating (no net, no no-connect flag): U6.3/A7"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "mhi_ac_ctrl_pcb__float_input__18",
+      "bug": "float_input",
+      "detail": "disconnected input U1.4/A3 from /CLK_5V",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "floating-input: U1 (TXU0304) input pin(s) left floating (no net, no no-connect flag): U1.4/A3"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "imx6_openrex_kicad_port__float_input__19",
+      "bug": "float_input",
+      "detail": "disconnected input U4.J7/CK from /CPU-DDR3, DDR3 MEM/DRAM_CLK0_P",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "floating-input: U4 (MT41J128M16HA-15E_D_TR) input pin(s) left floating (no net, no no-connect flag): U4.J7/CK"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "arm_m0_wireless_sensor_and_development_board__float_input__20",
+      "bug": "float_input",
+      "detail": "removed tie-off: U4.6/VDD no longer tied to +3V3_MSPM0",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "floating-input: U4 (MSPM0G3507SPTR) input pin(s) left floating (no net, no no-connect flag): U4.6/VDD"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "picuno__float_input__21",
+      "bug": "float_input",
+      "detail": "disconnected input U1.26/RUN from Net-(U1-RUN)",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "floating-input: U1 (RP2040) input pin(s) left floating (no net, no no-connect flag): U1.26/RUN"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "lavarand_trng__float_input__22",
+      "bug": "float_input",
+      "detail": "disconnected input U5.2/- from /FB_A1",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "floating-input: U5 (MCP6022) input pin(s) left floating (no net, no no-connect flag): U5.2/-"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "piwo_rx_rp2040__float_input__23",
+      "bug": "float_input",
+      "detail": "disconnected input U3.26/RUN from /RP2040/RUN",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "floating-input: U3 (RP2040) input pin(s) left floating (no net, no no-connect flag): U3.26/RUN"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "dragon64__float_power_pin__0",
+      "bug": "float_power_pin",
+      "detail": "disconnected supply pin IC23.14/VCC from +5V",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 2,
+      "unrelated_new": 0,
+      "matched": [
+        "unconnected-power-pin: IC23 (74LS393) power pin(s) not connected: IC23.14/VCC",
+        "thin-decoupling: +5V feeds 37 ICs (IC1, IC10, IC11, IC12, IC13, IC14, IC15, IC16, IC17, IC18, IC19, IC20, IC21, IC22, IC24, IC25, IC26, IC27, IC28, IC29, IC30, IC31, IC32, IC33, IC34, IC35, IC36, IC37, IC38, IC39, IC4, IC40, IC5, IC6, IC7, IC8, IC9) but has only 32 capacitor(s) to ground (C11, C12, C18, C19, C26, C27, C28, C34, C38, C39, C40, C41, C42, C43, C44, C45, C46, C47, C50, C51, C52, C53, C56, C57, C58, C59, C60, C61, C62, C63, C64, C7); expect at least one per IC"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "pf_gpsdo__float_power_pin__1",
+      "bug": "float_power_pin",
+      "detail": "disconnected supply pin U1.1/IOVDD from +3V3",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "unconnected-power-pin: U1 (RP2040) power pin(s) not connected: U1.1/IOVDD"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "mhi_ac_ctrl_pcb__float_power_pin__2",
+      "bug": "float_power_pin",
+      "detail": "disconnected supply pin U5.8/VCC from +12V",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "dspic30f4013__float_power_pin__3",
+      "bug": "float_power_pin",
+      "detail": "disconnected supply pin U1.40/AVDD from VDDA",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "unconnected-power-pin: U1 (dsPIC30F4013-P) power pin(s) not connected: U1.40/AVDD"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "esp32_motherboard__float_power_pin__4",
+      "bug": "float_power_pin",
+      "detail": "disconnected supply pin U4.1/VCC from +3V3",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "unconnected-power-pin: U4 (DHT22) power pin(s) not connected: U4.1/VCC"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "simple_add_on_tester_pcbs__float_power_pin__5",
+      "bug": "float_power_pin",
+      "detail": "disconnected supply pin U3.22/IOVDD from +3V3",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "unconnected-power-pin: U3 (RP2040) power pin(s) not connected: U3.22/IOVDD"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "sensor_board_pcb__float_power_pin__6",
+      "bug": "float_power_pin",
+      "detail": "disconnected supply pin U4.8/AVDD_VCSEL from +2V8",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "ohmpi__float_power_pin__7",
+      "bug": "float_power_pin",
+      "detail": "disconnected supply pin U1.9/VDD from +5V",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "unconnected-power-pin: U1 (MCP23017_SP) power pin(s) not connected: U1.9/VDD"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "dwc_5cm__float_power_pin__8",
+      "bug": "float_power_pin",
+      "detail": "disconnected supply pin U4.5/V+ from VPP",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "unconnected-power-pin: U4 (OPA694) power pin(s) not connected: U4.5/V+"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "openflexure_microscope_expansion_board__float_power_pin__9",
+      "bug": "float_power_pin",
+      "detail": "disconnected supply pin U1.44/VREG_IN from +3V3",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "unconnected-power-pin: U1 (RP2040) power pin(s) not connected: U1.44/VREG_IN"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "ece299_clock_radio_hardware__float_power_pin__10",
+      "bug": "float_power_pin",
+      "detail": "disconnected supply pin U3.6/V+ from VCC",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "unconnected-power-pin: U3 (LM386) power pin(s) not connected: U3.6/V+"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "picuno__float_power_pin__11",
+      "bug": "float_power_pin",
+      "detail": "disconnected supply pin U1.48/USB_VDD from +3.3V",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "unconnected-power-pin: U1 (RP2040) power pin(s) not connected: U1.48/USB_VDD"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "fakekeyboardmouse__float_power_pin__12",
+      "bug": "float_power_pin",
+      "detail": "disconnected supply pin U2.44/VREG_VIN from +3V3",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "unconnected-power-pin: U2 (RP2040) power pin(s) not connected: U2.44/VREG_VIN"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "usb_port_tester__float_power_pin__13",
+      "bug": "float_power_pin",
+      "detail": "disconnected supply pin U3.8/V+ from /VBUS",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "unconnected-power-pin: U3 (LM393) power pin(s) not connected: U3.8/V+"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "can_daq__float_power_pin__14",
+      "bug": "float_power_pin",
+      "detail": "disconnected supply pin U2.21/5V from +5V",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "unconnected-power-pin: U2 (ESP32-S3-DevKitC) power pin(s) not connected: U2.21/5V"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "rp2040_nfc_login__float_power_pin__15",
+      "bug": "float_power_pin",
+      "detail": "disconnected supply pin RP1.50/DVDD from +1V1",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "unconnected-power-pin: RP1 (RP2040) power pin(s) not connected: RP1.50/DVDD"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "pic_programmer_pico2__float_power_pin__16",
+      "bug": "float_power_pin",
+      "detail": "disconnected supply pin U16.14/VCC from +3V3",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "unconnected-power-pin: U16 (74HC32) power pin(s) not connected: U16.14/VCC"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "obc_pcb__float_power_pin__17",
+      "bug": "float_power_pin",
+      "detail": "disconnected supply pin U8.1/VIN from /OBC module/Overvoltage-RP protection/3V3_OC_PROT",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "unconnected-power-pin: U8 (LTC4367) power pin(s) not connected: U8.1/VIN"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "usbsid_pico__float_power_pin__18",
+      "bug": "float_power_pin",
+      "detail": "disconnected supply pin U1.36/3V3 from 3v3",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 2,
+      "unrelated_new": 0,
+      "matched": [
+        "unconnected-power-pin: U1 (Pico) power pin(s) not connected: U1.36/3V3",
+        "single-pin-rail: Supply net 3v3 connects only to R1.1; check for a misspelled power label"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "dragino_lgt92_fork_kicad_hardware__float_power_pin__19",
+      "bug": "float_power_pin",
+      "detail": "disconnected supply pin U4.13/3.3V from +3V3",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "unconnected-power-pin: U4 (RFM95_98W) power pin(s) not connected: U4.13/3.3V"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "sensor_board__float_power_pin__20",
+      "bug": "float_power_pin",
+      "detail": "disconnected supply pin U2.3/VI from +5V",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "unconnected-power-pin: U2 (AMS1117-3.3) power pin(s) not connected: U2.3/VI"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "eps_pcb__float_power_pin__21",
+      "bug": "float_power_pin",
+      "detail": "disconnected supply pin TEMP9.8/+Vs from +3V3",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "unconnected-power-pin: TEMP9 (LM75B) power pin(s) not connected: TEMP9.8/+Vs"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "arm_m0_wireless_sensor_and_development_board__float_power_pin__22",
+      "bug": "float_power_pin",
+      "detail": "disconnected supply pin U8.9/VLED+ from +3V3_MSPM0",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "unconnected-power-pin: U8 (MAX30102) power pin(s) not connected: U8.9/VLED+"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "usbc_simplepd__float_power_pin__23",
+      "bug": "float_power_pin",
+      "detail": "disconnected supply pin U4.3/VI from VBUS_I",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "unconnected-power-pin: U4 (TPL820F33-89TR) power pin(s) not connected: U4.3/VI"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "picuno__supply_to_ground__0",
+      "bug": "supply_to_ground",
+      "detail": "supply pin U1.23/DVDD moved from +1V1 to GND",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "supply-pin-on-ground: U1.23/DVDD looks like a supply pin but is tied to ground net GND"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "dwc_5cm__supply_to_ground__1",
+      "bug": "supply_to_ground",
+      "detail": "supply pin U5.5/V+ moved from VPP to GND",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "supply-pin-on-ground: U5.5/V+ looks like a supply pin but is tied to ground net GND"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "librerouter_boards__supply_to_ground__2",
+      "bug": "supply_to_ground",
+      "detail": "supply pin U4.12/Vcc moved from /3V3 to GND",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "supply-pin-on-ground: U4.12/Vcc looks like a supply pin but is tied to ground net GND"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "rp2040_nfc_login__supply_to_ground__3",
+      "bug": "supply_to_ground",
+      "detail": "supply pin RP1.50/DVDD moved from +1V1 to GND",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "supply-pin-on-ground: RP1.50/DVDD looks like a supply pin but is tied to ground net GND"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "flight_controller__supply_to_ground__4",
+      "bug": "supply_to_ground",
+      "detail": "supply pin U1.100/VDD moved from +3.3V to GND",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "supply-pin-on-ground: U1.100/VDD looks like a supply pin but is tied to ground net GND"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "explorerbadge_rp2040__supply_to_ground__5",
+      "bug": "supply_to_ground",
+      "detail": "supply pin U7.4/VDD moved from +5V to GND",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "supply-pin-on-ground: U7.4/VDD looks like a supply pin but is tied to ground net GND"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "ece299_clock_radio_hardware__supply_to_ground__6",
+      "bug": "supply_to_ground",
+      "detail": "supply pin U3.6/V+ moved from VCC to GND",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "supply-pin-on-ground: U3.6/V+ looks like a supply pin but is tied to ground net GND"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "keyboard_hardware__supply_to_ground__7",
+      "bug": "supply_to_ground",
+      "detail": "supply pin U1.1/IOVDD moved from +3V3 to GND",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "supply-pin-on-ground: U1.1/IOVDD looks like a supply pin but is tied to ground net GND"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "fakekeyboardmouse__supply_to_ground__8",
+      "bug": "supply_to_ground",
+      "detail": "supply pin U2.23/DVDD moved from +1V1 to GND",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "supply-pin-on-ground: U2.23/DVDD looks like a supply pin but is tied to ground net GND"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "obc_pcb__supply_to_ground__9",
+      "bug": "supply_to_ground",
+      "detail": "supply pin U7.33/VDD moved from /OBC module/3V3_LCLPROT_MRAM to GND",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "supply-pin-on-ground: U7.33/VDD looks like a supply pin but is tied to ground net GND"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "arm_m0_wireless_sensor_and_development_board__supply_to_ground__10",
+      "bug": "supply_to_ground",
+      "detail": "supply pin U8.11/VDD moved from +1V8 to GND",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "supply-pin-on-ground: U8.11/VDD looks like a supply pin but is tied to ground net GND"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "kria_pci104e_carrier__supply_to_ground__11",
+      "bug": "supply_to_ground",
+      "detail": "supply pin U4.8/VIN moved from 12V_IN to GND",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "supply-pin-on-ground: U4.8/VIN looks like a supply pin but is tied to ground net GND"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "noodleboard__supply_to_ground__12",
+      "bug": "supply_to_ground",
+      "detail": "supply pin U1.1/IOVDD moved from +3V3 to GND",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "supply-pin-on-ground: U1.1/IOVDD looks like a supply pin but is tied to ground net GND"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "usbc_simplepd__supply_to_ground__13",
+      "bug": "supply_to_ground",
+      "detail": "supply pin U3.9/VDD moved from 3V3 to GND",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "supply-pin-on-ground: U3.9/VDD looks like a supply pin but is tied to ground net GND"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "simple_add_on_tester_pcbs__supply_to_ground__14",
+      "bug": "supply_to_ground",
+      "detail": "supply pin U1.A9/VBUS moved from VBUS to GND",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "supply-pin-on-ground: U1.A9/VBUS looks like a supply pin but is tied to ground net GND"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "blastoff__supply_to_ground__15",
+      "bug": "supply_to_ground",
+      "detail": "supply pin U1.1/VCC moved from +5V to GND",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "supply-pin-on-ground: U1.1/VCC looks like a supply pin but is tied to ground net GND"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "esp_aquarium_controller_hardware__supply_to_ground__16",
+      "bug": "supply_to_ground",
+      "detail": "supply pin U2.8/Vdd moved from +3V3 to GND",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "supply-pin-on-ground: U2.8/Vdd looks like a supply pin but is tied to ground net GND"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "dragon64__supply_to_ground__17",
+      "bug": "supply_to_ground",
+      "detail": "supply pin IC26.8/VDD moved from +5V to GND",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 2,
+      "unrelated_new": 0,
+      "matched": [
+        "supply-pin-on-ground: IC26.8/VDD looks like a supply pin but is tied to ground net GND",
+        "thin-decoupling: +5V feeds 37 ICs (IC1, IC10, IC11, IC12, IC13, IC14, IC15, IC16, IC17, IC18, IC19, IC20, IC21, IC22, IC23, IC24, IC25, IC27, IC28, IC29, IC30, IC31, IC32, IC33, IC34, IC35, IC36, IC37, IC38, IC39, IC4, IC40, IC5, IC6, IC7, IC8, IC9) but has only 32 capacitor(s) to ground (C11, C12, C18, C19, C26, C27, C28, C34, C38, C39, C40, C41, C42, C43, C44, C45, C46, C47, C50, C51, C52, C53, C56, C57, C58, C59, C60, C61, C62, C63, C64, C7); expect at least one per IC"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "catch_the_light_pcb__supply_to_ground__18",
+      "bug": "supply_to_ground",
+      "detail": "supply pin U1.L3/5V moved from +5V to GND",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "supply-pin-on-ground: U1.L3/5V looks like a supply pin but is tied to ground net GND"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "esp12_battery_breakout__supply_to_ground__19",
+      "bug": "supply_to_ground",
+      "detail": "supply pin U2.8/VCC moved from +3V3 to GND",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "supply-pin-on-ground: U2.8/VCC looks like a supply pin but is tied to ground net GND"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "pf_gpsdo__supply_to_ground__20",
+      "bug": "supply_to_ground",
+      "detail": "supply pin U5.1/VDD moved from +3V3 to GND",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "supply-pin-on-ground: U5.1/VDD looks like a supply pin but is tied to ground net GND"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "piconsole__supply_to_ground__21",
+      "bug": "supply_to_ground",
+      "detail": "supply pin U4.40/VBUS moved from VBUS to GND",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 2,
+      "unrelated_new": 0,
+      "matched": [
+        "supply-pin-on-ground: U4.40/VBUS looks like a supply pin but is tied to ground net GND",
+        "thin-decoupling: VBUS feeds 2 ICs (U1, U8) but has only 1 capacitor(s) to ground (C1); expect at least one per IC"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "openflexure_microscope_expansion_board__supply_to_ground__22",
+      "bug": "supply_to_ground",
+      "detail": "supply pin U1.23/DVDD moved from +1V1 to GND",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "supply-pin-on-ground: U1.23/DVDD looks like a supply pin but is tied to ground net GND"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "pcba_system_i_a_rebuild_card1__supply_to_ground__23",
+      "bug": "supply_to_ground",
+      "detail": "supply pin U14.16/VCC moved from +5V to GND",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "supply-pin-on-ground: U14.16/VCC looks like a supply pin but is tied to ground net GND"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "ch32v303cbt6_dev_board__rail_typo__0",
+      "bug": "rail_typo",
+      "detail": "U2 supply pins moved from VBUS to misspelled rail VBUS_",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 2,
+      "unrelated_new": 0,
+      "matched": [
+        "missing-decoupling: No capacitor from VBUS_ to ground; IC(s) U2 have no decoupling on this rail",
+        "single-pin-rail: Supply net VBUS_ connects only to U2.3/VIN; check for a misspelled power label"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "sensor_board__rail_typo__1",
+      "bug": "rail_typo",
+      "detail": "U2 supply pins moved from +5V to misspelled rail +5V0",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 3,
+      "unrelated_new": 0,
+      "matched": [
+        "missing-decoupling: No capacitor from +5V0 to ground; IC(s) U2 have no decoupling on this rail",
+        "single-pin-rail: Supply net +5V0 connects only to U2.3/VI; check for a misspelled power label",
+        "split-rail: Rails +5V, +5V0 all look like 5 V but are separate nets; if they should be the same supply, one side is not powered"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "simple_add_on_tester_pcbs__rail_typo__2",
+      "bug": "rail_typo",
+      "detail": "U1 supply pins moved from VBUS to misspelled rail VBUS_",
+      "detected": true,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "missing-decoupling: No capacitor from VBUS_ to ground; IC(s) U1 have no decoupling on this rail"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "librerouter_boards__rail_typo__3",
+      "bug": "rail_typo",
+      "detail": "U4 supply pins moved from /3V3 to misspelled rail /3V3_",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 2,
+      "unrelated_new": 0,
+      "matched": [
+        "missing-decoupling: No capacitor from /3V3_ to ground; IC(s) U4 have no decoupling on this rail",
+        "undriven-supply: Supply pin(s) U4.12/Vcc, U4.34/Vcc, U4.37/Vcc, U4.39/Vcc on net /3V3_ with nothing that could supply it"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "ece299_clock_radio_hardware__rail_typo__4",
+      "bug": "rail_typo",
+      "detail": "DISP1 supply pins moved from +3V3 to misspelled rail +3.3V",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 4,
+      "unrelated_new": 0,
+      "matched": [
+        "missing-decoupling: No capacitor from +3.3V to ground; IC(s) DISP1 have no decoupling on this rail",
+        "missing-decoupling: No capacitor from +3V3 to ground; IC(s) U2 have no decoupling on this rail",
+        "single-pin-rail: Supply net +3.3V connects only to DISP1.2/VDD; check for a misspelled power label"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "rs485_feeder__rail_typo__5",
+      "bug": "rail_typo",
+      "detail": "U4 supply pins moved from VBUS to misspelled rail VBUS_",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 2,
+      "unrelated_new": 0,
+      "matched": [
+        "missing-decoupling: No capacitor from VBUS_ to ground; IC(s) U4 have no decoupling on this rail",
+        "single-pin-rail: Supply net VBUS_ connects only to U4.3/VI; check for a misspelled power label"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "explorerbadge_rp2040__rail_typo__6",
+      "bug": "rail_typo",
+      "detail": "U6 supply pins moved from VCC to misspelled rail VCC1",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 2,
+      "unrelated_new": 0,
+      "matched": [
+        "missing-decoupling: No capacitor from VCC1 to ground; IC(s) U6 have no decoupling on this rail",
+        "single-pin-rail: Supply net VCC1 connects only to U6.8/VCC; check for a misspelled power label"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "obc_pcb__rail_typo__7",
+      "bug": "rail_typo",
+      "detail": "U15 supply pins moved from /ADCS module/Over-voltage Protection/3V3_OC_PROT to misspelled rail /ADCS module/Over-voltage Protection/3V3_OC_PROT_",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 2,
+      "unrelated_new": 0,
+      "matched": [
+        "missing-decoupling: No capacitor from /ADCS module/Over-voltage Protection/3V3_OC_PROT_ to ground; IC(s) U15 have no decoupling on this rail",
+        "single-pin-rail: Supply net /ADCS module/Over-voltage Protection/3V3_OC_PROT_ connects only to U15.1/VIN; check for a misspelled power label"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "imx6_openrex_kicad_port__rail_typo__8",
+      "bug": "rail_typo",
+      "detail": "U5 supply pins moved from +1V5_DDR to misspelled rail +1V5_DDR_",
+      "detected": true,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "missing-decoupling: No capacitor from +1V5_DDR_ to ground; IC(s) U5 have no decoupling on this rail"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "keyboard_hardware__rail_typo__9",
+      "bug": "rail_typo",
+      "detail": "U2 supply pins moved from +3V3 to misspelled rail +3.3V",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 3,
+      "unrelated_new": 0,
+      "matched": [
+        "missing-decoupling: No capacitor from +3.3V to ground; IC(s) U2 have no decoupling on this rail",
+        "single-pin-rail: Supply net +3.3V connects only to U2.8/VCC; check for a misspelled power label",
+        "split-rail: Rails +3.3V, +3V3 all look like 3.3 V but are separate nets; if they should be the same supply, one side is not powered"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "dragon64__rail_typo__10",
+      "bug": "rail_typo",
+      "detail": "IC12 supply pins moved from +5V to misspelled rail +5V0",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 4,
+      "unrelated_new": 0,
+      "matched": [
+        "missing-decoupling: No capacitor from +5V0 to ground; IC(s) IC12 have no decoupling on this rail",
+        "thin-decoupling: +5V feeds 37 ICs (IC1, IC10, IC11, IC13, IC14, IC15, IC16, IC17, IC18, IC19, IC20, IC21, IC22, IC23, IC24, IC25, IC26, IC27, IC28, IC29, IC30, IC31, IC32, IC33, IC34, IC35, IC36, IC37, IC38, IC39, IC4, IC40, IC5, IC6, IC7, IC8, IC9) but has only 32 capacitor(s) to ground (C11, C12, C18, C19, C26, C27, C28, C34, C38, C39, C40, C41, C42, C43, C44, C45, C46, C47, C50, C51, C52, C53, C56, C57, C58, C59, C60, C61, C62, C63, C64, C7); expect at least one per IC",
+        "single-pin-rail: Supply net +5V0 connects only to IC12.14/VCC; check for a misspelled power label"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "catch_the_light_pcb__rail_typo__11",
+      "bug": "rail_typo",
+      "detail": "U4 supply pins moved from +5V to misspelled rail +5V0",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 3,
+      "unrelated_new": 0,
+      "matched": [
+        "missing-decoupling: No capacitor from +5V0 to ground; IC(s) U4 have no decoupling on this rail",
+        "single-pin-rail: Supply net +5V0 connects only to U4.24/VCC; check for a misspelled power label",
+        "split-rail: Rails +5V, +5V0 all look like 5 V but are separate nets; if they should be the same supply, one side is not powered"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "piwo_rx_rp2040__rail_typo__12",
+      "bug": "rail_typo",
+      "detail": "U13 supply pins moved from +17V to misspelled rail +17V_",
+      "detected": true,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "unconnected-power-pin: U13 (AL8860MP) power pin(s) not connected: U13.8/VIN"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "can_daq__rail_typo__13",
+      "bug": "rail_typo",
+      "detail": "U1 supply pins moved from +5V to misspelled rail +5V0",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 3,
+      "unrelated_new": 0,
+      "matched": [
+        "missing-decoupling: No capacitor from +5V0 to ground; IC(s) U1 have no decoupling on this rail",
+        "single-pin-rail: Supply net +5V0 connects only to U1.3/VDD; check for a misspelled power label",
+        "split-rail: Rails +5V, +5V0 all look like 5 V but are separate nets; if they should be the same supply, one side is not powered"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "ohmpi__rail_typo__14",
+      "bug": "rail_typo",
+      "detail": "U2 supply pins moved from +5V to misspelled rail +5V0",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 3,
+      "unrelated_new": 0,
+      "matched": [
+        "missing-decoupling: No capacitor from +5V0 to ground; IC(s) U2 have no decoupling on this rail",
+        "single-pin-rail: Supply net +5V0 connects only to U2.9/VDD; check for a misspelled power label",
+        "split-rail: Rails +5V, +5V0 all look like 5 V but are separate nets; if they should be the same supply, one side is not powered"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "picuno__rail_typo__15",
+      "bug": "rail_typo",
+      "detail": "U3 supply pins moved from +3.3V to misspelled rail +3V3",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 3,
+      "unrelated_new": 0,
+      "matched": [
+        "missing-decoupling: No capacitor from +3V3 to ground; IC(s) U3 have no decoupling on this rail",
+        "single-pin-rail: Supply net +3V3 connects only to U3.8/VCC; check for a misspelled power label",
+        "split-rail: Rails +3.3V, +3V3 all look like 3.3 V but are separate nets; if they should be the same supply, one side is not powered"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "pf_gpsdo__rail_typo__16",
+      "bug": "rail_typo",
+      "detail": "U5 supply pins moved from +3V3 to misspelled rail +3.3V",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 3,
+      "unrelated_new": 0,
+      "matched": [
+        "missing-decoupling: No capacitor from +3.3V to ground; IC(s) U5 have no decoupling on this rail",
+        "single-pin-rail: Supply net +3.3V connects only to U5.1/VDD; check for a misspelled power label",
+        "split-rail: Rails +3.3V, +3V3 all look like 3.3 V but are separate nets; if they should be the same supply, one side is not powered"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "dspic30f4013__rail_typo__17",
+      "bug": "rail_typo",
+      "detail": "U2 supply pins moved from VDD to misspelled rail VDD1",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 2,
+      "unrelated_new": 0,
+      "matched": [
+        "missing-decoupling: No capacitor from VDD1 to ground; IC(s) U2 have no decoupling on this rail",
+        "single-pin-rail: Supply net VDD1 connects only to U2.1/VI; check for a misspelled power label"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "usb_port_tester__rail_typo__18",
+      "bug": "rail_typo",
+      "detail": "U3 supply pins moved from /VBUS to misspelled rail /VBUS_",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 2,
+      "unrelated_new": 0,
+      "matched": [
+        "missing-decoupling: No capacitor from /VBUS_ to ground; IC(s) U3 have no decoupling on this rail",
+        "single-pin-rail: Supply net /VBUS_ connects only to U3.8/V+; check for a misspelled power label"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "arm_m0_wireless_sensor_and_development_board__rail_typo__19",
+      "bug": "rail_typo",
+      "detail": "U5 supply pins moved from +3V3_MSPM0 to misspelled rail +3V3_MSPM0_",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 2,
+      "unrelated_new": 0,
+      "matched": [
+        "missing-decoupling: No capacitor from +3V3_MSPM0_ to ground; IC(s) U5 have no decoupling on this rail",
+        "single-pin-rail: Supply net +3V3_MSPM0_ connects only to U5.1/VIN; check for a misspelled power label"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "mhi_ac_ctrl_pcb__rail_typo__20",
+      "bug": "rail_typo",
+      "detail": "U4 supply pins moved from +3V3 to misspelled rail +3.3V",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 4,
+      "unrelated_new": 0,
+      "matched": [
+        "missing-decoupling: No capacitor from +3.3V to ground; IC(s) U4 have no decoupling on this rail",
+        "missing-decoupling: No capacitor from +3V3 to ground; IC(s) U1 have no decoupling on this rail",
+        "single-pin-rail: Supply net +3.3V connects only to U4.3/V_{DD}; check for a misspelled power label"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "usbc_simplepd__rail_typo__21",
+      "bug": "rail_typo",
+      "detail": "U3 supply pins moved from 3V3 to misspelled rail 3V3_",
+      "detected": true,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "unconnected-power-pin: U3 (CH32V003F4P6) power pin(s) not connected: U3.9/VDD"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "openflexure_microscope_expansion_board__rail_typo__22",
+      "bug": "rail_typo",
+      "detail": "U3 supply pins moved from +5V to misspelled rail +5V0",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 3,
+      "unrelated_new": 0,
+      "matched": [
+        "missing-decoupling: No capacitor from +5V0 to ground; IC(s) U3 have no decoupling on this rail",
+        "single-pin-rail: Supply net +5V0 connects only to U3.3/VI; check for a misspelled power label",
+        "split-rail: Rails +5V, +5V0 all look like 5 V but are separate nets; if they should be the same supply, one side is not powered"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "sensor_board_pcb__rail_typo__23",
+      "bug": "rail_typo",
+      "detail": "U1 supply pins moved from +6V to misspelled rail +6V_",
+      "detected": true,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "unconnected-power-pin: U1 (XC6206P282MR) power pin(s) not connected: U1.3/VI"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "sarcat_main_pcb__remove_pullup__0",
+      "bug": "remove_pullup",
+      "detail": "removed pull-up R16 (/SWITCH_5 to +3V3)",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "eps_pcb__remove_pullup__1",
+      "bug": "remove_pullup",
+      "detail": "removed pull-up R17 (Net-(3V3-FB) to +3V3)",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "pf_gpsdo__remove_pullup__2",
+      "bug": "remove_pullup",
+      "detail": "removed pull-up R5 (/DAC/I2C.SCL to +3V3)",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "i2c-missing-pullup: I2C line /DAC/I2C.SCL has no pull-up resistor to a supply"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "rp2040_nfc_login__remove_pullup__3",
+      "bug": "remove_pullup",
+      "detail": "removed pull-up R4 (/QSPI_SS to +3.3V)",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "noodleboard__remove_pullup__4",
+      "bug": "remove_pullup",
+      "detail": "removed pull-up R6 (/QSPI_SS to +3V3)",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "esp32_motherboard__remove_pullup__5",
+      "bug": "remove_pullup",
+      "detail": "removed pull-up R5 (Net-(U3-IO13) to +3V3)",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "open-drain-no-pullup: Open-drain/collector output(s) U5.7/SQW/OUT, U6.7/SQW/OUT on Net-(U3-IO13) have no pull-up resistor"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "dragino_lgt92_fork_kicad_hardware__remove_pullup__6",
+      "bug": "remove_pullup",
+      "detail": "removed pull-up R29 (SWCLK to +3V3)",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "flight_controller__remove_pullup__7",
+      "bug": "remove_pullup",
+      "detail": "removed pull-up R3 (/MCU/MCU_RESET to +3.3V)",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "open-drain-no-pullup: Open-drain/collector output(s) J1.3/~{RESET} on /MCU/MCU_RESET have no pull-up resistor"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "ece299_clock_radio_hardware__remove_pullup__8",
+      "bug": "remove_pullup",
+      "detail": "removed pull-up R8 (/RADIO_SDA to +3V3)",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "i2c-missing-pullup: I2C line /RADIO_SDA has no pull-up resistor to a supply"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "catch_the_light_pcb__remove_pullup__9",
+      "bug": "remove_pullup",
+      "detail": "removed pull-up R227 (/g0 to +12V)",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "esp_aquarium_controller_hardware__remove_pullup__10",
+      "bug": "remove_pullup",
+      "detail": "removed pull-up R5 (SCL to +3V3)",
+      "detected": true,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "floating-input: U2 (RX8130CE_B0) input pin(s) left floating (no net, no no-connect flag): U2.2/SCL"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "obc_pcb__remove_pullup__11",
+      "bug": "remove_pullup",
+      "detail": "removed pull-up R46 (Net-(U8-~{SHDN}) to /OBC module/Overvoltage-RP protection/3V3_OC_PROT)",
+      "detected": true,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "floating-input: U8 (LTC4367) input pin(s) left floating (no net, no no-connect flag): U8.5/~{SHDN}"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "arm_m0_wireless_sensor_and_development_board__remove_pullup__12",
+      "bug": "remove_pullup",
+      "detail": "removed pull-up R12 (/Oximeter and 3D Gyro/SCL_L to +1V8)",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "i2c-missing-pullup: I2C line /Oximeter and 3D Gyro/SCL_L has no pull-up resistor to a supply"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "dspic30f4013__remove_pullup__13",
+      "bug": "remove_pullup",
+      "detail": "removed pull-up R7 (Net-(U5-VI) to VDD)",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "pcba_system_i_a_rebuild_card1__remove_pullup__14",
+      "bug": "remove_pullup",
+      "detail": "removed pull-up R10 (/Memory/BNK3 to +5V)",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "openflexure_microscope_expansion_board__remove_pullup__15",
+      "bug": "remove_pullup",
+      "detail": "removed pull-up R4 (USB_BOOT to +3V3)",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "kria_pci104e_carrier__remove_pullup__16",
+      "bug": "remove_pullup",
+      "detail": "removed pull-up R27 (Net-(U13-EN) to 12V_EN)",
+      "detected": true,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "floating-input: U13 (MP8772GQ) input pin(s) left floating (no net, no no-connect flag): U13.3/EN"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "sensor_board_pcb__remove_pullup__17",
+      "bug": "remove_pullup",
+      "detail": "removed pull-up R11 (/SCL to +2V8)",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 2,
+      "unrelated_new": 0,
+      "matched": [
+        "i2c-missing-pullup: I2C line /SCL has no pull-up resistor to a supply",
+        "open-drain-no-pullup: Open-drain/collector output(s) U4.5/SCL on /SCL have no pull-up resistor"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "usbc_simplepd__remove_pullup__18",
+      "bug": "remove_pullup",
+      "detail": "removed pull-up R20 (/MCU_CH32V003F4P6/SDA to 3V3)",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "i2c-missing-pullup: I2C line /MCU_CH32V003F4P6/SDA has no pull-up resistor to a supply"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "rs485_feeder__remove_pullup__19",
+      "bug": "remove_pullup",
+      "detail": "removed pull-up R1 (/MCU/RST to +3.3V)",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "dragon64__remove_pullup__20",
+      "bug": "remove_pullup",
+      "detail": "removed pull-up R27 (/PIAs/JCMP to +5V)",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "open-drain-no-pullup: Open-drain/collector output(s) IC2.7 on /PIAs/JCMP have no pull-up resistor"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "ohmpi__remove_pullup__21",
+      "bug": "remove_pullup",
+      "detail": "removed pull-up R34 (SCL1 to +5V)",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "i2c-missing-pullup: I2C line SCL1 has no pull-up resistor to a supply"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "piconsole__remove_pullup__22",
+      "bug": "remove_pullup",
+      "detail": "removed pull-up R21 (/OS Sector/OS Pico/~{OS Reset} to +3V3)",
+      "detected": true,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "floating-input: U1 (OS_Raspberry_Pi_Pico) input pin(s) left floating (no net, no no-connect flag): U1.30/RUN, U1.37/3V3_EN"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "pic_programmer_pico2__remove_pullup__23",
+      "bug": "remove_pullup",
+      "detail": "removed pull-up R15 (Net-(U5B--) to VPP)",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "rp2040_nfc_login__pullup_to_ground__0",
+      "bug": "pullup_to_ground",
+      "detail": "pull-up R4 on /QSPI_SS re-tied from +3.3V to GND (now a pull-down)",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "piconsole__pullup_to_ground__1",
+      "bug": "pullup_to_ground",
+      "detail": "pull-up R3 on /OS Sector/OS QSPI_SS re-tied from +3V3 to GND (now a pull-down)",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "pf_gpsdo__pullup_to_ground__2",
+      "bug": "pullup_to_ground",
+      "detail": "pull-up R7 on /DAC/~{RESET} re-tied from +3V3 to GND (now a pull-down)",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "obc_pcb__pullup_to_ground__3",
+      "bug": "pullup_to_ground",
+      "detail": "pull-up R46 on Net-(U8-~{SHDN}) re-tied from /OBC module/Overvoltage-RP protection/3V3_OC_PROT to GND (now a pull-down)",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "usb_port_tester__pullup_to_ground__4",
+      "bug": "pullup_to_ground",
+      "detail": "pull-up R22 on /UV_N re-tied from /VBUS to /GND (now a pull-down)",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "flight_controller__pullup_to_ground__5",
+      "bug": "pullup_to_ground",
+      "detail": "pull-up R3 on /MCU/MCU_RESET re-tied from +3.3V to GND (now a pull-down)",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "open-drain-no-pullup: Open-drain/collector output(s) J1.3/~{RESET} on /MCU/MCU_RESET have no pull-up resistor"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "esp12_battery_breakout__pullup_to_ground__6",
+      "bug": "pullup_to_ground",
+      "detail": "pull-up R2 on /RST re-tied from +3V3 to GND (now a pull-down)",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "keyboard_hardware__pullup_to_ground__7",
+      "bug": "pullup_to_ground",
+      "detail": "pull-up R4 on /mcu/QSPI_SS re-tied from +3V3 to GND (now a pull-down)",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "pcba_system_i_a_rebuild_card1__pullup_to_ground__8",
+      "bug": "pullup_to_ground",
+      "detail": "pull-up R20 on Net-(U7-~{RESET}{slash}PB5) re-tied from +5V to GND (now a pull-down)",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "rs485_feeder__pullup_to_ground__9",
+      "bug": "pullup_to_ground",
+      "detail": "pull-up R1 on /MCU/RST re-tied from +3.3V to GND (now a pull-down)",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "librerouter_boards__pullup_to_ground__10",
+      "bug": "pullup_to_ground",
+      "detail": "pull-up R66 on /core_board/GPIO_18 re-tied from /3V3 to GND (now a pull-down)",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "noodleboard__pullup_to_ground__11",
+      "bug": "pullup_to_ground",
+      "detail": "pull-up R6 on /QSPI_SS re-tied from +3V3 to GND (now a pull-down)",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "simple_add_on_tester_pcbs__pullup_to_ground__12",
+      "bug": "pullup_to_ground",
+      "detail": "pull-up R11 on /QSPI_SS re-tied from +3V3 to GND (now a pull-down)",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "dragino_lgt92_fork_kicad_hardware__pullup_to_ground__13",
+      "bug": "pullup_to_ground",
+      "detail": "pull-up R31 on Net-(U2-NCS) re-tied from /mcu-prinicipal/VCC3V3_2 to GND (now a pull-down)",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "explorerbadge_rp2040__pullup_to_ground__14",
+      "bug": "pullup_to_ground",
+      "detail": "pull-up R2 on /~{RESET} re-tied from VCC to GND (now a pull-down)",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "imx6_openrex_kicad_port__pullup_to_ground__15",
+      "bug": "pullup_to_ground",
+      "detail": "pull-up R68 on RSTINn re-tied from +3V3 to GND (now a pull-down)",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "openflexure_microscope_expansion_board__pullup_to_ground__16",
+      "bug": "pullup_to_ground",
+      "detail": "pull-up R4 on USB_BOOT re-tied from +3V3 to GND (now a pull-down)",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "sarcat_main_pcb__pullup_to_ground__17",
+      "bug": "pullup_to_ground",
+      "detail": "pull-up R7 on Net-(U6-RSTb) re-tied from +3V3 to GND (now a pull-down)",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "arm_m0_wireless_sensor_and_development_board__pullup_to_ground__18",
+      "bug": "pullup_to_ground",
+      "detail": "pull-up R6 on Net-(D3-A) re-tied from +3V3_MSPM0 to GND (now a pull-down)",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "reset-floating: Reset input(s) U4.4/NRST on Net-(D3-A) have no pull-up and no driver"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "pic_programmer_pico2__pullup_to_ground__19",
+      "bug": "pullup_to_ground",
+      "detail": "pull-up R15 on Net-(U5B--) re-tied from VPP to GND (now a pull-down)",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "esp_aquarium_controller_hardware__pullup_to_ground__20",
+      "bug": "pullup_to_ground",
+      "detail": "pull-up R2 on Net-(U2-RST) re-tied from +3V3 to GND (now a pull-down)",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "reset-floating: Reset input(s) U2.5/RST on Net-(U2-RST) have no pull-up and no driver"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "blastoff__pullup_to_ground__21",
+      "bug": "pullup_to_ground",
+      "detail": "pull-up R11 on /RESET re-tied from +5V to GND (now a pull-down)",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "dragon64__pullup_to_ground__22",
+      "bug": "pullup_to_ground",
+      "detail": "pull-up R20 on Net-(IC2A--) re-tied from +5V to GND (now a pull-down)",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "picuno__pullup_to_ground__23",
+      "bug": "pullup_to_ground",
+      "detail": "pull-up R7 on QSPI_SS re-tied from +3.3V to GND (now a pull-down)",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "esp_aquarium_controller_hardware__pullup_wrong_rail__0",
+      "bug": "pullup_wrong_rail",
+      "detail": "pull-up R27 on Net-(U1-EN) moved from +3V3 to higher rail +5V",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "esp32_motherboard__pullup_wrong_rail__1",
+      "bug": "pullup_wrong_rail",
+      "detail": "pull-up R5 on Net-(U3-IO13) moved from +3V3 to higher rail +5V",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "sarcat_main_pcb__pullup_wrong_rail__2",
+      "bug": "pullup_wrong_rail",
+      "detail": "pull-up R18 on /SWITCH_7 moved from +3V3 to higher rail +5V",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "sensor_board__pullup_wrong_rail__3",
+      "bug": "pullup_wrong_rail",
+      "detail": "pull-up R6 on Net-(U1-GPIO0) moved from +3.3V to higher rail +5V",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "piconsole__pullup_wrong_rail__4",
+      "bug": "pullup_wrong_rail",
+      "detail": "pull-up R21 on /OS Sector/OS Pico/~{OS Reset} moved from +3V3 to higher rail +5V",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "librerouter_boards__pullup_wrong_rail__5",
+      "bug": "pullup_wrong_rail",
+      "detail": "pull-up R62 on Net-(U5-FB) moved from /3V3_pcie to higher rail /5V_EN",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "flight_controller__pullup_wrong_rail__6",
+      "bug": "pullup_wrong_rail",
+      "detail": "pull-up R3 on /MCU/MCU_RESET moved from +3.3V to higher rail +5V",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "arm_m0_wireless_sensor_and_development_board__pullup_wrong_rail__7",
+      "bug": "pullup_wrong_rail",
+      "detail": "pull-up R6 on Net-(D3-A) moved from +3V3_MSPM0 to higher rail +5V",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "openflexure_microscope_expansion_board__pullup_wrong_rail__8",
+      "bug": "pullup_wrong_rail",
+      "detail": "pull-up R7 on RUN moved from +3V3 to higher rail +5V",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "catch_the_light_pcb__pullup_wrong_rail__9",
+      "bug": "pullup_wrong_rail",
+      "detail": "pull-up R2 on I2C_SDA1 moved from +5V to higher rail +12V",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "dragon64__pullup_wrong_rail__10",
+      "bug": "pullup_wrong_rail",
+      "detail": "pull-up R16 on /PIAs/~{ACK} moved from +5V to higher rail +12V",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "pf_gpsdo__pullup_wrong_rail__11",
+      "bug": "pullup_wrong_rail",
+      "detail": "pull-up R3 on Net-(JP3-B) moved from +3V3 to higher rail +5V",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "eps_pcb__pullup_wrong_rail__12",
+      "bug": "pullup_wrong_rail",
+      "detail": "pull-up R97 on CE-2 moved from +3V3 to higher rail +12V",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "sensor_board_pcb__pullup_wrong_rail__13",
+      "bug": "pullup_wrong_rail",
+      "detail": "pull-up R5 on Net-(U2-E) moved from +2V8 to higher rail +6V",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "lavarand_trng__pullup_wrong_rail__14",
+      "bug": "pullup_wrong_rail",
+      "detail": "pull-up R29 on /SD_CS moved from +3V3 to higher rail +12V",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "imx6_openrex_kicad_port__pullup_wrong_rail__15",
+      "bug": "pullup_wrong_rail",
+      "detail": "pull-up R78 on /CPU-POWER/+NVCC_MIPI moved from +2V5 to higher rail +5V_LDO1",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "pcba_system_i_a_rebuild_card1__pullup_wrong_rail__16",
+      "bug": "pullup_wrong_rail",
+      "detail": "pull-up R8 on /Memory/BNK0 moved from +5V to higher rail +12V",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "mhi_ac_ctrl_pcb__pullup_wrong_rail__17",
+      "bug": "pullup_wrong_rail",
+      "detail": "pull-up R7 on /SDA moved from +3V3 to higher rail +12V",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "piwo_rx_rp2040__pullup_wrong_rail__18",
+      "bug": "pullup_wrong_rail",
+      "detail": "pull-up R51 on /RGB_R+ moved from +17V to higher rail +19V",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "dragino_lgt92_fork_kicad_hardware__pullup_wrong_rail__19",
+      "bug": "pullup_wrong_rail",
+      "detail": "pull-up R25 on BAT++ moved from +3V3 to higher rail +5V",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "esp_aquarium_controller_hardware__pullup_wrong_rail__20",
+      "bug": "pullup_wrong_rail",
+      "detail": "pull-up R5 on SCL moved from +3V3 to higher rail +5V",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "esp32_motherboard__pullup_wrong_rail__21",
+      "bug": "pullup_wrong_rail",
+      "detail": "pull-up R3 on Net-(U3-IO0) moved from +3V3 to higher rail +5V",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "sarcat_main_pcb__pullup_wrong_rail__22",
+      "bug": "pullup_wrong_rail",
+      "detail": "pull-up R15 on /SWITCH_4 moved from +3V3 to higher rail +5V",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "sensor_board__pullup_wrong_rail__23",
+      "bug": "pullup_wrong_rail",
+      "detail": "pull-up R5 on Net-(U1-REST) moved from +3.3V to higher rail +5V",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "sarcat_main_pcb__cap_undervoltage__0",
+      "bug": "cap_undervoltage",
+      "detail": "C5 voltage rating set to 4 V on +5V",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "cap-overvoltage: C5 (SMD-100nF 4V) rated 4 V sits on +5V (5 V)"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "rs485_feeder__cap_undervoltage__1",
+      "bug": "cap_undervoltage",
+      "detail": "C18 voltage rating set to 2.5 V on +3.3V",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "cap-overvoltage: C18 (100n_ 2.5V) rated 2.5 V sits on +3.3V (3.3 V)"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "lavarand_trng__cap_undervoltage__2",
+      "bug": "cap_undervoltage",
+      "detail": "C18 voltage rating set to 2.5 V on +3.3VA",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "cap-overvoltage: C18 (100n 2.5V) rated 2.5 V sits on +3.3VA (3.3 V)"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "openflexure_microscope_expansion_board__cap_undervoltage__3",
+      "bug": "cap_undervoltage",
+      "detail": "C9 voltage rating set to 2.5 V on +3V3",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "cap-overvoltage: C9 (100n 2.5V) rated 2.5 V sits on +3V3 (3.3 V)"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "piconsole__cap_undervoltage__4",
+      "bug": "cap_undervoltage",
+      "detail": "C9 voltage rating set to 2.5 V on +3V3",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "cap-overvoltage: C9 (100n 2.5V) rated 2.5 V sits on +3V3 (3.3 V)"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "catch_the_light_pcb__cap_undervoltage__5",
+      "bug": "cap_undervoltage",
+      "detail": "C45 voltage rating set to 2.5 V on +3.3V",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "cap-overvoltage: C45 (4.7uF 2.5V) rated 2.5 V sits on +3.3V (3.3 V)"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "usbc_simplepd__cap_undervoltage__6",
+      "bug": "cap_undervoltage",
+      "detail": "C5 voltage rating set to 2.5 V on 3V3",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "cap-overvoltage: C5 (1uF 2.5V) rated 2.5 V sits on 3V3 (3.3 V)"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "ohmpi__cap_undervoltage__7",
+      "bug": "cap_undervoltage",
+      "detail": "C3 voltage rating set to 4 V on +5V",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "cap-overvoltage: C3 (10uF 4V) rated 4 V sits on +5V (5 V)"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "keyboard_hardware__cap_undervoltage__8",
+      "bug": "cap_undervoltage",
+      "detail": "C12 voltage rating set to 2.5 V on +3V3",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "cap-overvoltage: C12 (C 2.5V) rated 2.5 V sits on +3V3 (3.3 V)"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "pf_gpsdo__cap_undervoltage__9",
+      "bug": "cap_undervoltage",
+      "detail": "C23 voltage rating set to 4 V on +5V",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "cap-overvoltage: C23 (10\u00b5F 4V) rated 4 V sits on +5V (5 V)"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "sensor_board_pcb__cap_undervoltage__10",
+      "bug": "cap_undervoltage",
+      "detail": "C1 voltage rating set to 3.6 V on +6V",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "cap-overvoltage: C1 (100n 3.6V) rated 3.6 V sits on +6V (6 V)"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "esp32_motherboard__cap_undervoltage__11",
+      "bug": "cap_undervoltage",
+      "detail": "C2 voltage rating set to 2.5 V on +3V3",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "cap-overvoltage: C2 (0.1u 2.5V) rated 2.5 V sits on +3V3 (3.3 V)"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "dragon64__cap_undervoltage__12",
+      "bug": "cap_undervoltage",
+      "detail": "C42 voltage rating set to 4 V on +5V",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "cap-overvoltage: C42 (10n 4V) rated 4 V sits on +5V (5 V)"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "picuno__cap_undervoltage__13",
+      "bug": "cap_undervoltage",
+      "detail": "C15 voltage rating set to 2.5 V on +3.3V",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "cap-overvoltage: C15 (100n 2.5V) rated 2.5 V sits on +3.3V (3.3 V)"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "dragino_lgt92_fork_kicad_hardware__cap_undervoltage__14",
+      "bug": "cap_undervoltage",
+      "detail": "C5 voltage rating set to 2.5 V on +3V3",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "cap-overvoltage: C5 (0.1uF 2.5V) rated 2.5 V sits on +3V3 (3.3 V)"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "librerouter_boards__cap_undervoltage__15",
+      "bug": "cap_undervoltage",
+      "detail": "C52 voltage rating set to 2.5 V on /3V3_pcie",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "cap-overvoltage: C52 (22uF, 2.5V) rated 2.5 V sits on /3V3_pcie (3.3 V)"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "pcba_system_i_a_rebuild_card1__cap_undervoltage__16",
+      "bug": "cap_undervoltage",
+      "detail": "C13 voltage rating set to 4 V on +5V",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "cap-overvoltage: C13 (0.47 4V) rated 4 V sits on +5V (5 V)"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "simple_add_on_tester_pcbs__cap_undervoltage__17",
+      "bug": "cap_undervoltage",
+      "detail": "C10 voltage rating set to 2.5 V on +3V3",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "cap-overvoltage: C10 (2.2uF 2.5V) rated 2.5 V sits on +3V3 (3.3 V)"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "sensor_board__cap_undervoltage__18",
+      "bug": "cap_undervoltage",
+      "detail": "C2 voltage rating set to 4 V on +5V",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "cap-overvoltage: C2 (22\u03bcF 4V) rated 4 V sits on +5V (5 V)"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "fakekeyboardmouse__cap_undervoltage__19",
+      "bug": "cap_undervoltage",
+      "detail": "C2 voltage rating set to 2.5 V on +3V3",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "cap-overvoltage: C2 (1uF 2.5V) rated 2.5 V sits on +3V3 (3.3 V)"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "mhi_ac_ctrl_pcb__cap_undervoltage__20",
+      "bug": "cap_undervoltage",
+      "detail": "C2 voltage rating set to 10 V on +12V",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "cap-overvoltage: C2 (10 10V) rated 10 V sits on +12V (12 V)"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "blastoff__cap_undervoltage__21",
+      "bug": "cap_undervoltage",
+      "detail": "C1 voltage rating set to 4 V on +5V",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "cap-overvoltage: C1 (100nF 4V) rated 4 V sits on +5V (5 V)"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "dspic30f4013__cap_undervoltage__22",
+      "bug": "cap_undervoltage",
+      "detail": "C6 voltage rating set to 4 V on +5V",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "cap-overvoltage: C6 (100n 4V) rated 4 V sits on +5V (5 V)"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "imx6_openrex_kicad_port__cap_undervoltage__23",
+      "bug": "cap_undervoltage",
+      "detail": "C177 voltage rating set to 2.5 V on +3V3",
+      "detected": true,
+      "strict": true,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 0,
+      "matched": [
+        "cap-overvoltage: C177 (10u 2.5V) rated 2.5 V sits on +3V3 (3.3 V)"
+      ],
+      "unmatched": []
+    },
+    {
+      "id": "lavarand_trng__short_led_resistor__0",
+      "bug": "short_led_resistor",
+      "detail": "series resistor R22 of LED D2 replaced by a wire (/LED_OK_A merged into /LED_OK)",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "explorerbadge_rp2040__short_led_resistor__1",
+      "bug": "short_led_resistor",
+      "detail": "series resistor R27 of LED CHRG1 replaced by a wire (Net-(CHRG1-K) merged into Net-(U7-STAT))",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "rp2040_nfc_login__short_led_resistor__2",
+      "bug": "short_led_resistor",
+      "detail": "series resistor R5 of LED D1 replaced by a wire (Net-(D1-A) merged into VBUS)",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "librerouter_boards__short_led_resistor__3",
+      "bug": "short_led_resistor",
+      "detail": "series resistor R146 of LED D16 replaced by a wire (Net-(D16-K) merged into /PCIe_daughter/LED_WLAN)",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "noodleboard__short_led_resistor__4",
+      "bug": "short_led_resistor",
+      "detail": "series resistor R8 of LED D1 replaced by a wire (Net-(D1-A) merged into VBUS)",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "eps_pcb__short_led_resistor__5",
+      "bug": "short_led_resistor",
+      "detail": "series resistor R103 of LED LED2 replaced by a wire (Net-(LED2-A) merged into LED)",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "piconsole__short_led_resistor__6",
+      "bug": "short_led_resistor",
+      "detail": "series resistor R13 of LED D5 replaced by a wire (Net-(D5-K) merged into /Debugging/BAT_GND)",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "fakekeyboardmouse__short_led_resistor__7",
+      "bug": "short_led_resistor",
+      "detail": "series resistor R6 of LED D1 replaced by a wire (Net-(D1-A) merged into /LED)",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "openflexure_microscope_expansion_board__short_led_resistor__8",
+      "bug": "short_led_resistor",
+      "detail": "series resistor R8 of LED D3 replaced by a wire (Net-(D3-A) merged into +5V)",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "pic_programmer_pico2__short_led_resistor__9",
+      "bug": "short_led_resistor",
+      "detail": "series resistor R44 of LED D4 replaced by a wire (Net-(D4-A) merged into LED2)",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "sarcat_main_pcb__short_led_resistor__10",
+      "bug": "short_led_resistor",
+      "detail": "series resistor R4 of LED D1 replaced by a wire (Net-(D1-K) merged into /ACTIVITY)",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "esp_aquarium_controller_hardware__short_led_resistor__11",
+      "bug": "short_led_resistor",
+      "detail": "series resistor R17 of LED D1 replaced by a wire (Net-(D1-A) merged into LED-STS)",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "can_daq__short_led_resistor__12",
+      "bug": "short_led_resistor",
+      "detail": "series resistor R2 of LED D2 replaced by a wire (/STATUS_LED merged into STATUS)",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "ch32v303cbt6_dev_board__short_led_resistor__13",
+      "bug": "short_led_resistor",
+      "detail": "series resistor R9 of LED D4 replaced by a wire (Net-(D4-K) merged into PA7{slash}ADC7)",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "piwo_rx_rp2040__short_led_resistor__14",
+      "bug": "short_led_resistor",
+      "detail": "series resistor R88 of LED D88 replaced by a wire (Net-(D88-A) merged into /RP2040/GPIO24)",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "dspic30f4013__short_led_resistor__15",
+      "bug": "short_led_resistor",
+      "detail": "series resistor R9 of LED D4 replaced by a wire (Net-(D4-A) merged into Net-(R9-Pad1))",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "simple_add_on_tester_pcbs__short_led_resistor__16",
+      "bug": "short_led_resistor",
+      "detail": "series resistor R7 of LED D3 replaced by a wire (Net-(D3-A) merged into /GPIO15)",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "esp32_motherboard__short_led_resistor__17",
+      "bug": "short_led_resistor",
+      "detail": "series resistor R9 of LED D2 replaced by a wire (Net-(D2-A) merged into Net-(U3-IO32))",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "arm_m0_wireless_sensor_and_development_board__short_led_resistor__18",
+      "bug": "short_led_resistor",
+      "detail": "series resistor R17 of LED D6 replaced by a wire (Net-(D6-A) merged into Net-(J16-Pin_2))",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "picuno__short_led_resistor__19",
+      "bug": "short_led_resistor",
+      "detail": "series resistor R8 of LED D4 replaced by a wire (Net-(D4-A) merged into 14)",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "lavarand_trng__short_led_resistor__20",
+      "bug": "short_led_resistor",
+      "detail": "series resistor R21 of LED D1 replaced by a wire (/LED_ERR_A merged into /LED_ERR)",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "librerouter_boards__short_led_resistor__21",
+      "bug": "short_led_resistor",
+      "detail": "series resistor R101 of LED D12 replaced by a wire (Net-(D12-K) merged into /PCIe_daughter1/LED_WLAN)",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "openflexure_microscope_expansion_board__short_led_resistor__22",
+      "bug": "short_led_resistor",
+      "detail": "series resistor R9 of LED D4 replaced by a wire (Net-(D4-A) merged into Vdrive)",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "pic_programmer_pico2__short_led_resistor__23",
+      "bug": "short_led_resistor",
+      "detail": "series resistor R43 of LED D3 replaced by a wire (Net-(D3-A) merged into LED1)",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "arm_m0_wireless_sensor_and_development_board__remove_crystal_caps__0",
+      "bug": "remove_crystal_caps",
+      "detail": "removed crystal X1 load capacitors C6, C7",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "obc_pcb__remove_crystal_caps__1",
+      "bug": "remove_crystal_caps",
+      "detail": "removed crystal Y4 load capacitors C43, C44",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "noodleboard__remove_crystal_caps__2",
+      "bug": "remove_crystal_caps",
+      "detail": "removed crystal Y1 load capacitors C15, C16",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "dspic30f4013__remove_crystal_caps__3",
+      "bug": "remove_crystal_caps",
+      "detail": "removed crystal Y1 load capacitors C1, C2",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "librerouter_boards__remove_crystal_caps__4",
+      "bug": "remove_crystal_caps",
+      "detail": "removed crystal Y1 load capacitors C39, C40",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "picuno__remove_crystal_caps__5",
+      "bug": "remove_crystal_caps",
+      "detail": "removed crystal Y1 load capacitors C1, C2",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "pcba_system_i_a_rebuild_card1__remove_crystal_caps__6",
+      "bug": "remove_crystal_caps",
+      "detail": "removed crystal Y1 load capacitors C1",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 1,
+      "unrelated_new": 1,
+      "matched": [],
+      "unmatched": [
+        "floating-input: U1 (8224) input pin(s) left floating (no net, no no-connect flag): U1.13/TANK, U1.14/XTAL2"
+      ]
+    },
+    {
+      "id": "rp2040_nfc_login__remove_crystal_caps__7",
+      "bug": "remove_crystal_caps",
+      "detail": "removed crystal Y1 load capacitors C1, C2",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "ch32v303cbt6_dev_board__remove_crystal_caps__8",
+      "bug": "remove_crystal_caps",
+      "detail": "removed crystal Y2 load capacitors C16, C17",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "fakekeyboardmouse__remove_crystal_caps__9",
+      "bug": "remove_crystal_caps",
+      "detail": "removed crystal Y1 load capacitors C16, C17",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "piconsole__remove_crystal_caps__10",
+      "bug": "remove_crystal_caps",
+      "detail": "removed crystal Y1 load capacitors C15, C16",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "openflexure_microscope_expansion_board__remove_crystal_caps__11",
+      "bug": "remove_crystal_caps",
+      "detail": "removed crystal Y1 load capacitors C16, C17",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "keyboard_hardware__remove_crystal_caps__12",
+      "bug": "remove_crystal_caps",
+      "detail": "removed crystal Y1 load capacitors C14, C15",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "simple_add_on_tester_pcbs__remove_crystal_caps__13",
+      "bug": "remove_crystal_caps",
+      "detail": "removed crystal Y1 load capacitors C2, C3",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "imx6_openrex_kicad_port__remove_crystal_caps__14",
+      "bug": "remove_crystal_caps",
+      "detail": "removed crystal Y3 load capacitors C175, C176",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "explorerbadge_rp2040__remove_crystal_caps__15",
+      "bug": "remove_crystal_caps",
+      "detail": "removed crystal Y1 load capacitors C14, C15",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "piwo_rx_rp2040__remove_crystal_caps__16",
+      "bug": "remove_crystal_caps",
+      "detail": "removed crystal Y3 load capacitors C17, C18",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "arm_m0_wireless_sensor_and_development_board__remove_crystal_caps__17",
+      "bug": "remove_crystal_caps",
+      "detail": "removed crystal X2 load capacitors C13, C14",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "obc_pcb__remove_crystal_caps__18",
+      "bug": "remove_crystal_caps",
+      "detail": "removed crystal Y1 load capacitors C21, C24",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "ch32v303cbt6_dev_board__remove_crystal_caps__19",
+      "bug": "remove_crystal_caps",
+      "detail": "removed crystal Y1 load capacitors C14, C15",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "imx6_openrex_kicad_port__remove_crystal_caps__20",
+      "bug": "remove_crystal_caps",
+      "detail": "removed crystal Y1 load capacitors C83, C84",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    },
+    {
+      "id": "imx6_openrex_kicad_port__remove_crystal_caps__21",
+      "bug": "remove_crystal_caps",
+      "detail": "removed crystal Y2 load capacitors C85, C86",
+      "detected": false,
+      "strict": false,
+      "excluded": null,
+      "new_findings": 0,
+      "unrelated_new": 0,
+      "matched": [],
+      "unmatched": []
+    }
+  ]
+}

@@ -16,4 +16,12 @@ jobs:
         with:
           python-version: ${{ matrix.python }}
       - run: pip install -e .[dev]
+      - run: ruff check .
+      - run: sudo apt-get update && sudo apt-get install -y ngspice   # solver cross-check
       - run: pytest -q
+      - run: python examples/demo.py
+      - name: A normal install works outside the repository
+        run: |
+          python -m venv /tmp/clean && /tmp/clean/bin/pip install -q .
+          cp examples/demo_board.net /tmp/ && cd /tmp
+          /tmp/clean/bin/kicad-review demo_board.net -o report.json && grep -q bias-overvoltage report.json

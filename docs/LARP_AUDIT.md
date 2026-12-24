@@ -50,16 +50,38 @@ Result on the unseen GitLab set (`benchmarks/PROTOCOL_PULLUPS.md`, committed as 
 pull-up faults 27/72 to 33/72, all faults 189/238 to 198/238, clean-board findings 197 to 185. The gain is
 real but small, and pull-up faults remain the weak spot. The GitLab set is now spent too.
 
+## False-alarm work
+
+The 185 clean-board findings on the first GitLab set were judged one by one (`benchmarks/clean_findings/`, AI verdicts),
+and the causes fixed in general form where one existed. Each fix has a test next to the defect that must stay.
+
+Result on 42 unseen boards (`benchmarks/PROTOCOL_FALSE_ALARMS.md`, committed with the code as `097bec5`, before
+scoring): **254 to 240 findings, recall 237/262 to 234/262.** On the tuned boards the same change gave 185 to 50. The
+fixes mostly removed the noise of particular boards. That is a mostly negative result: judging fifteen boards did
+not show what makes noise on the next 42.
+
+- The three lost faults sit on parts marked do-not-fit. They count as misses.
+- Two real mistakes were caught by re-running the tuned sets before scoring: unnamed pins (`~`) were taken for mains
+  inputs, and dropping the active-low reading of differential nets lost four faults on grounded pairs. A new check
+  for grounded differential legs covers those four.
+- The seeder shared helper code with the analyser, so changing the analyser moved the planted faults. It now uses a
+  frozen copy (`eval/seed_analysis.py`). It also depended on Python's set order: which capacitors some
+  decoupling faults removed varied from run to run. Regenerating an older set may therefore swap a few
+  decoupling variants for equivalent ones.
+- The second GitLab set has been scored, and the lost faults and the count per rule have been read. Its findings
+  have not. If they are judged and used, it becomes a tuned set too.
+
 ## Weak points in the evaluation
 
-- **Seeded bugs are not real bugs.** They are one-step edits of the author's choosing, and the rules and the
-  seeder share helper code (`analysis.py`). A net the helpers misread is invisible to both.
+- **Seeded bugs are not real bugs.** They are one-step edits of the author's choosing, and the seeder
+  uses a copy of the rules' helper code (`analysis.py`). A net the helpers misread is invisible to both.
 - **Matching is lenient.** A finding counts if it names an affected part or net.
 - **Some labels are doubtful.** One held-out variant was already excluded. Among the fresh misses, the
   DisplayPort AUX and op-amp bias variants look doubtful too. None was removed.
-- **Few boards.** Seven fresh and fifteen GitLab boards. Several GitLab boards are hobby projects.
+- **Few boards.** Seven fresh and 57 GitLab boards. Many GitLab boards are hobby projects.
 - **The LLM pass has never been evaluated.** No claim should mention it as a result.
-- **Netlist only.** Placement, routing and PCB geometry are not checked. No SPICE simulation, no hardware.
+- **Netlist only.** Placement, routing and PCB geometry are not checked. Checked against ngspice since 24 December
+  (`eval/spice_check.py`), but only the arithmetic. No hardware.
 
 ## Changes on this branch
 
@@ -70,4 +92,5 @@ real but small, and pull-up faults remain the weak spot. The GitLab set is now s
    net, quad-SPI data lines, differential pairs, I2S versus I2C, LED sinks, SD buses, named USB rails,
    stacked core supplies, TVS arrays, mistyped gate drivers, unused connector contacts.
 4. Pull-up fixes described above, with `tests/test_pullup_fixes.py`.
-5. `CLAIMS.md`, `INTERVIEW_GUIDE.md`, this audit, and a GitHub Actions test run.
+5. False-alarm fixes described above, with `tests/test_false_alarms.py`.
+6. `CLAIMS.md`, `INTERVIEW_GUIDE.md`, this audit, and a GitHub Actions test run.

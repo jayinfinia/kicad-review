@@ -9,7 +9,8 @@ the command, then explain any difference out loud. If you can't, that is the par
 line stuck low. This tool reads the schematic and flags them before the board is made.
 
 **30 seconds: cover these points in your own words.** The problem. Why connection rules alone miss things.
-What the voltage solver adds. 64% to 83% on unseen boards. What it is still bad at.
+What the voltage solver adds: 16 to 47 of 72 pull-up faults.
+60% to 89% overall on unseen boards, and why the solver does not explain all of that gap. What it is still bad at.
 
 **90 seconds: add these.** How faults are planted. Why there is a fresh board set. Why 100% was not a number
 you could quote. What the clean-board count says.
@@ -26,6 +27,9 @@ you could quote. What the clean-board count says.
 
 If something fails: malformed input raises `ValueError`, a missing `kicad-cli` gives a clear error, and a
 part not in the database falls back to limits inferred from its supply pins.
+
+Diagrams, how the parts communicate and what happens on failure: `docs/ARCHITECTURE.md`. Draw the first diagram from memory,
+then compare.
 
 ## Decisions and alternatives
 
@@ -45,6 +49,11 @@ part not in the database falls back to limits inferred from its supply pins.
 3. In `is_test_point`, return `False` always. Which tests fail, and why should a test pad not count as a driver?
 4. Make `UNKNOWN_RAIL_V` 3.3. Which findings can change, and which are suppressed anyway?
 5. Double a resistor value in a pull-up. Does any finding change? Should one?
+
+6. `python examples/demo.py` ends with zero findings on the corrected board. Predict whether that board would work, looking
+   at its supply voltage and crystal. Then read the end of `docs/BRINGUP_AND_TEST.md`.
+7. Add 1% to one conductance in `dcbias.solve`. Predict which of the three comparisons in `eval/spice_check.py` fails first.
+   Then predict what kind of solver mistake that script could never find.
 
 ## Do these yourself before claiming the project
 
@@ -67,7 +76,16 @@ part not in the database falls back to limits inferred from its supply pins.
   decoupling fault on BitAxe. The seeded regression caught it. The rule now applies only to supplies that
   nothing external feeds.
 - **Slow on large boards.** Profiling showed the same neighbourhood search repeated for every pin of a net,
-  and millions of regex calls to classify parts. Caching by net and by part fixed it. Reading more resistors later gave some of the time back.
+  and millions of regex calls to classify parts. Caching by net and by part fixed it. Later
+  fixes tripled the checking time again, and nobody noticed until the benchmark was re-run. How would you make CI notice?
+- **A claim that gave the solver too much credit.** A resume bullet said solving voltages raised detection from 60% to
+  89%. Counting by fault type showed 31 of the 77 extra faults came from the solver and 46 from LED and crystal rules.
+
+## Where it could go next
+
+Pick one and sketch it before reading the README's next steps: clock speed against supply voltage, placement checks from
+the PCB file, limits read from datasheets, or a test on real hardware. For each: what data is needed, how would you
+score it, and which boards could you still use?
 
 ## Questions to practise
 
@@ -108,3 +126,7 @@ Design and extension
 25. How does this compare with KiCad's built-in ERC?
 26. How should an LLM's dismissal of a finding be checked?
 27. Where would you put this in a hardware team's release process?
+28. The false-alarm fixes removed 73% of warnings on the boards they came from. Predict the figure for new boards, then
+    look it up in the README. Why the gap, and how would you pick boards to learn from next time?
+29. ngspice agrees with the solver on every net. What does that prove, and what does it leave open?
+30. Where is the bottleneck on the largest board now, and what would you try first?

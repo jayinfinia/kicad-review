@@ -34,5 +34,11 @@ The findings come from only fifteen boards and one of them supplies 74, so no co
 - Many of the rest: module symbols that type every pin as an input, pins with pull-ups inside the chip, and
   parts whose job the tool guessed from the reference letter or the pin name.
 
-No rule was changed because of this review. These boards have now been read finding by finding, so any later fix
-needs a new board set for a clean score.
+The rules were later changed because of this review (`../PROTOCOL_FALSE_ALARMS.md`), and 128 of the 138 false alarms no
+longer appear. These boards are therefore tuning data. The verdicts belong to the analyser at `95b9eb0`, and
+`judge.py` has to be pointed at a checkout of it:
+
+```
+git worktree add /tmp/old 95b9eb0
+python benchmarks/clean_findings/judge.py /tmp/old
+```

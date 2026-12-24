@@ -1,5 +1,5 @@
 {
-  "_doc": "Datasheet-derived constraints, matched by regex against a component's value or library part name. Pin regexes match KiCad pin names. Fields: io_voltage_max (abs-max on signal pins, V), io_relative (true: limit is the IC's own I/O rail + this margin instead), internal_pullups (pins that may be left floating), internal_load_caps (crystal needs no external load caps), open_drain (pins that need an external pull-up), require (list of {pin, rule: connected|high|low|cap_to_gnd, min_uF, why}). 'source' cites where each number comes from.",
+  "_doc": "Datasheet-derived constraints, matched by regex against a component's value or library part name. Pin regexes match KiCad pin names. Fields: io_voltage_max (abs-max on signal pins, V), io_relative (true: limit is the IC's own I/O rail + this margin instead), internal_pullups (pins that may be left floating), internal_load_caps (crystal needs no external load caps), open_drain (pins that need an external pull-up), require (list of {pin, rule: connected|high|low|cap_to_gnd, min_uF, why}). may_float (pins that may be left unconnected), high_voltage_pins (not limited by the I/O rail), reset_pulls (I/O pulled to a level at reset), internal_feedback (divider top inside). 'source' cites where each number comes from.",
   "parts": [
     {"match": "BME280|BMP280", "io_voltage_max": 4.25, "source": "Bosch BME280 datasheet, abs max VDDIO / pins 4.25 V",
      "require": [
@@ -38,7 +38,7 @@
     {"match": "^74HC(?!T)", "io_relative": 0.5, "source": "74HC family: inputs VCC+0.5 V abs max, CMOS inputs must not float"},
     {"match": "^74(LVC|AUP|LVT)", "io_voltage_max": 6.5, "source": "74LVC: 5 V tolerant inputs (abs max 6.5 V)"},
     {"match": "^74AHC(?!T)", "io_voltage_max": 7.0, "source": "74AHC: inputs tolerate up to 7 V regardless of VCC"},
-    {"match": "MAX20[2-3]|MAX232|MAX3232|ICL3232", "source": "MAX232 family: charge-pump capacitors on V+ and V-",
+    {"match": "MAX20[2-3]|MAX232|MAX3232|ICL3232|SP3232", "source": "MAX232 family: charge-pump capacitors on V+ and V-",
      "require": [
        {"pin": "^V\\+$", "rule": "cap_to_gnd", "min_uF": 0.1, "why": "V+ charge-pump reservoir capacitor"},
        {"pin": "^V-$", "rule": "cap_to_gnd", "min_uF": 0.1, "why": "V- charge-pump reservoir capacitor"}]},
@@ -50,6 +50,18 @@
      "source": "Raspberry Pi GPIO is 3.3 V logic and not 5 V tolerant (raspberrypi.com hardware docs)"},
     {"match": "ESP32", "io_voltage_max": 3.6, "internal_pullups": "^(GPIO|IO)0$",
      "source": "Espressif ESP32 datasheets: I/O not 5 V tolerant; esptool boot-mode docs: GPIO0 has an internal pull-up",
-     "require": [{"pin": "^(EN|CHIP_PU)$", "rule": "high", "why": "EN low holds the chip in reset; use RC pull-up"}]}
+     "require": [{"pin": "^(EN|CHIP_PU)$", "rule": "high", "why": "EN low holds the chip in reset; use RC pull-up"}]},
+    {"match": "RP2040", "io_relative": 0.5, "internal_pullups": "^(SWCLK|SWDIO?|SWD)$", "reset_pulls": "^GPIO", "source": "Raspberry Pi RP2040 datasheet: IO abs max IOVDD+0.5 V; SWCLK and SWD pulled up, GPIO pulled down at reset"},
+    {"match": "MK\\d\\dD[NX]", "io_voltage_max": 5.5, "internal_pullups": "RESET", "internal_load_caps": true, "source": "NXP K20 datasheet: VDIO 5.5 V max; oscillator has integrated load capacitors; RESET has an internal pull-up"},
+    {"match": "MAX961[12]", "high_voltage_pins": "^(OUT|RS[+-])$", "source": "Maxim MAX9611 datasheet: OUT and RS pins to 65 V, OUT is an open-drain output"},
+    {"match": "LTM46\\d\\d", "internal_feedback": true, "source": "Analog Devices LTM46xx datasheets: 60.4k from VOUT to FB inside the module"},
+    {"match": "Si534[0-9]", "internal_pullups": "^(RSTB?|I2C_SEL)$", "may_float": "^(RSTB?|I2C_SEL|(IN_)?SEL\\d?|IN\\d?B?)$", "source": "Skyworks Si5345/44/42 datasheet: RST and I2C_SEL pulled up, IN_SEL pulled down, unused inputs may be left open"},
+    {"match": "Si533[0-9][0-9]", "may_float": "^(DIV[AB]|SFOUT_?[AB]\\d?|OE[AB]?|VREF)$", "source": "Skyworks Si5330x datasheet: three-level pins biased to VDD/2, OE pulled up, VREF is an output"},
+    {"match": "Si59[01]", "may_float": "^OE$", "source": "Skyworks Si590/591 datasheet: 17k pull resistor on OE"},
+    {"match": "DP83867", "internal_pullups": "RESET", "may_float": "^(TX_D\\d|GTX_CLK|TX_CTRL|VDDA?_?A?_?1P?V?8)$", "source": "TI DP83867 datasheet: RGMII inputs pulled down, RESET_N pulled up, VDDA1P8 needs no supply"},
+    {"match": "SY8983[0-9]", "may_float": "^(EN|VT|VREF_?-?AC)$", "source": "Micrel SY89833L datasheet: EN has a 25k pull-up, VREF-AC is an output"},
+    {"match": "LT3652", "may_float": "^NTC$", "source": "Analog Devices LT3652 datasheet: leave NTC unconnected if not used"},
+    {"match": "FT23[0-4]X", "internal_pullups": "^(RESET|CTS|DSR|DCD|RI)#?$", "may_float": "^~?(RESET|CTS|DSR|DCD|RI)#?$", "source": "FTDI FT230X datasheet: 75k pull-ups on inputs, RESET# may be left open, 3V3OUT needs a capacitor", "require": [{"pin": "^3V3OUT$", "rule": "cap_to_gnd", "min_uF": 0.1, "why": "decoupling for the internal 3.3 V regulator"}]},
+    {"match": "RCWL-?0516", "internal_pullups": "^(CDS|ENABLE)$", "source": "RCWL-0516 module schematic: 1M pull-up on CDS"}
   ]
 }
